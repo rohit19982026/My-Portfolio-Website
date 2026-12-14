@@ -9,6 +9,13 @@ import {
   PackageCheck,
   Check,
   Sparkles,
+  Rocket,
+  ShieldAlert,
+  Wallet,
+  Megaphone,
+  Users,
+  TrendingUp,
+  Bot,
 } from "lucide-react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -58,6 +65,74 @@ const phases = [
     ai: false,
   },
 ] as const;
+
+// Work that runs alongside the phases. `from` and `to` are phase numbers (1 to 5).
+const lanes = [
+  {
+    title: "Risks & escalations",
+    Icon: ShieldAlert,
+    from: 1,
+    to: 5,
+    detail: "One risk log. First call when something blocks the team.",
+  },
+  {
+    title: "Budget & billing",
+    Icon: Wallet,
+    from: 1,
+    to: 5,
+    detail: "Forecast, burn tracking and monthly invoices.",
+  },
+  {
+    title: "Stakeholders & updates",
+    Icon: Megaphone,
+    from: 1,
+    to: 5,
+    detail: "Leadership meetings and plain, regular updates.",
+  },
+  {
+    title: "Team & capacity",
+    Icon: Users,
+    from: 2,
+    to: 5,
+    detail: "Staffing, onboarding and workload balance.",
+  },
+  {
+    title: "Sprints & releases",
+    Icon: Rocket,
+    from: 3,
+    to: 5,
+    detail: "Backlog, planning, demo, retro. Release checks and go/no-go.",
+  },
+  {
+    title: "Growth",
+    Icon: TrendingUp,
+    from: 4,
+    to: 5,
+    detail: "Spot new needs, pass them to the account team.",
+  },
+] as const;
+
+const aiLane = {
+  title: "AI agents & workflows",
+  Icon: Bot,
+  from: 2,
+  to: 5,
+  detail: "I build agents and workflows with Claude that take over the admin PMO work.",
+  chips: ["Status reports", "Budget checks", "Kickoff decks", "Briefs & alerts"],
+} as const;
+
+function Dots({ from, to }: { from: number; to: number }) {
+  return (
+    <span className="flex items-center gap-1" aria-label={`Phases ${from} to ${to}`}>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <span
+          key={n}
+          className={`h-1.5 w-5 rounded-full ${n >= from && n <= to ? "bg-accent" : "bg-fg/15"}`}
+        />
+      ))}
+    </span>
+  );
+}
 
 export default function ProgramLifecycle() {
   const reduce = useReducedMotion();
@@ -147,6 +222,130 @@ export default function ProgramLifecycle() {
           );
         })}
       </ol>
+
+      {/* Work that runs alongside the phases */}
+      <motion.div {...rise()} className="mt-14 max-w-2xl">
+        <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-accent">All along the way</p>
+        <h3 className="mt-2 font-heading text-[24px] font-bold leading-[1.15] tracking-[-0.01em] text-fg sm:text-[30px]">
+          What I run in every phase.
+        </h3>
+      </motion.div>
+
+      {/* Desktop: bars that stretch across the phases they cover */}
+      <div className="mt-7 hidden grid-cols-5 gap-3 lg:grid">
+        {lanes.map((l, i) => (
+          <motion.div
+            key={l.title}
+            {...rise(i * 0.04)}
+            className="flex items-center gap-4 rounded-2xl px-5 py-4"
+            style={{
+              gridColumn: `${l.from} / ${l.to + 1}`,
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-card-border)",
+              borderLeft: "4px solid var(--color-accent)",
+            }}
+          >
+            <span
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent"
+              style={{ color: "var(--color-surface-alt)" }}
+            >
+              <l.Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-heading text-[16px] font-bold leading-tight text-fg">{l.title}</p>
+              <p className="mt-0.5 text-[13.5px] leading-snug text-fg/65">{l.detail}</p>
+            </div>
+          </motion.div>
+        ))}
+
+        <motion.div
+          {...rise(0.1)}
+          className="relative overflow-hidden rounded-2xl p-5"
+          style={{
+            gridColumn: `${aiLane.from} / ${aiLane.to + 1}`,
+            background: `linear-gradient(135deg, ${VIOLET}26, ${VIOLET}0D)`,
+            border: `1px solid ${VIOLET}66`,
+          }}
+        >
+          <div className="flex items-center gap-4">
+            <span
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white"
+              style={{ background: VIOLET }}
+            >
+              <aiLane.Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <div>
+              <p className="flex items-center gap-2 font-heading text-[18px] font-bold leading-tight text-fg">
+                {aiLane.title}
+                <Sparkles size={15} style={{ color: "#5B4FD6" }} aria-hidden="true" />
+              </p>
+              <p className="mt-0.5 text-[14px] leading-snug text-fg/70">{aiLane.detail}</p>
+            </div>
+          </div>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {aiLane.chips.map((c) => (
+              <li
+                key={c}
+                className="rounded-full bg-white/70 px-3 py-1 text-[12.5px] font-semibold text-fg/85"
+                style={{ border: `1px solid ${VIOLET}55` }}
+              >
+                {c}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+      </div>
+
+      {/* Phones and tablets: stacked cards with a 5-step phase indicator */}
+      <ul className="mt-6 space-y-3 lg:hidden">
+        {[...lanes, aiLane].map((l, i) => {
+          const isAi = l.title === aiLane.title;
+          return (
+            <motion.li
+              key={l.title}
+              {...rise(i * 0.03)}
+              className="rounded-2xl p-4"
+              style={
+                isAi
+                  ? { background: `linear-gradient(135deg, ${VIOLET}26, ${VIOLET}0D)`, border: `1px solid ${VIOLET}66` }
+                  : { background: "var(--color-surface-alt)", border: "1px solid var(--color-card-border)" }
+              }
+            >
+              <div className="flex items-start gap-3">
+                <span
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${isAi ? "text-white" : "bg-accent"}`}
+                  style={isAi ? { background: VIOLET } : { color: "var(--color-surface-alt)" }}
+                >
+                  <l.Icon size={19} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-heading text-[16px] font-bold leading-tight text-fg">{l.title}</p>
+                  <p className="mt-1 text-[14px] leading-snug text-fg/65">{l.detail}</p>
+                </div>
+              </div>
+              {isAi && (
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {aiLane.chips.map((c) => (
+                    <li
+                      key={c}
+                      className="rounded-full bg-white/70 px-3 py-1 text-[12.5px] font-semibold text-fg/85"
+                      style={{ border: `1px solid ${VIOLET}55` }}
+                    >
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="mt-3 flex items-center gap-3">
+                <Dots from={l.from} to={l.to} />
+                <span className="text-[12px] font-medium text-fg/50">
+                  {l.from === 1 && l.to === 5 ? "Every phase" : `Phases ${l.from} to ${l.to}`}
+                </span>
+              </div>
+            </motion.li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
