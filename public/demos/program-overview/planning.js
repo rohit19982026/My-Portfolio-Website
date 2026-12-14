@@ -94,7 +94,7 @@ const PlanningTab = (() => {
   /* ---------- drawing ----------
      One calm page, six tabs. Every tab uses the same quiet list; colour is kept for status only. */
   const TABS = [['overview', 'Overview'], ['actions', 'Actions'], ['waiting', 'Waiting on'], ['growth', 'Growth'], ['risks', 'Risks'], ['decisions', 'Decisions']];
-  const isClient = x => /client a/i.test(x.on || '');
+  const isClient = x => String(x.on || '').toLowerCase().includes(CLIENT.toLowerCase());
   const ini = n => { const w = String(n || '?').replace(/\(.*?\)/g, ' ').split(/\s+/).filter(x => /^[A-Z]/.test(x)); return (w.length ? w : [String(n || '?').trim() || '?']).slice(0, 2).map(x => x[0]).join('').toUpperCase(); };
   const clip = t => {
     const s = String(t || '').trim(), m = s.length > 200 ? s.match(/^(.+?[.!?])\s+(\S[\s\S]*)$/) : null;
@@ -277,7 +277,7 @@ const PlanningTab = (() => {
   }
   function mStuck() {
     const w = openWait().sort((a, b) => (isClient(b) - isClient(a)) || (a.due || '9').localeCompare(b.due || '9'));
-    const row = x => `<li class="mm-r"><div class="mm-t"><b>${esc(x.who)} <span class="mm-to" aria-label="waiting on">→</span> ${esc(x.on)}</b><small>${esc(first(x.what))}</small></div>${isClient(x) ? '<span class="mm-tag">${CLIENT}</span>' : ''}${x.due ? dueTxt(x) : ''}</li>`;
+    const row = x => `<li class="mm-r"><div class="mm-t"><b>${esc(x.who)} <span class="mm-to" aria-label="waiting on">→</span> ${esc(x.on)}</b><small>${esc(first(x.what))}</small></div>${isClient(x) ? `<span class="mm-tag">${esc(CLIENT)}</span>` : ''}${x.due ? dueTxt(x) : ''}</li>`;
     return `${mmHead(2, w.length ? 'Client items first. Who needs a nudge?' : 'Nobody is waiting on anyone.')}${w.length ? capped('stuck', w, row, 'item') : ''}${parkForm()}`;
   }
   function mRisk() {

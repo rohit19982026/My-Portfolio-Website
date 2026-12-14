@@ -45,7 +45,7 @@ const Live = (() => {
   function facts(D, I) {
     const f = {};
     D.projects.forEach(p => {
-      const n = p.name.replace(/^Client A - /, '');
+      const n = p.name.replace(/^Harborline Group - /, '');
       f['p:' + p.id] = {kind: 'project', n, stage: p.stage, start: p.start, end: p.end, pm: p.pm, crew: p.crew.length};
     });
     const M = (I && I.money) || {};

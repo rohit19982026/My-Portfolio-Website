@@ -5,7 +5,7 @@
    Output shapes match what the other scripts expect: D (programs and contacts), I (account intelligence),
    G (where to go), ORG (company structure), PL (account planning). */
 const Gen = (() => {
-  const CLIENT = 'Client A';
+  const CLIENT = 'Harborline Group';
   const SEED0 = 20260614;
   const state = {seed: SEED0, bundle: null};
 
@@ -58,7 +58,7 @@ const Gen = (() => {
       ['ceo', 'Chairman and CEO', null, 'una', 0], ['cmo', 'CMO', 'ceo', 'una', 1], ['cco', 'Chief Compliance Officer', 'ceo', 'una', 1], ['chro', 'CHRO', 'ceo', 'una', 0],
       ['pres', 'President', 'ceo', 'una', 1], ['cso', 'Global Chief Services Officer', 'ceo', 'una', 1], ['cfo', 'CFO', 'ceo', 'una', 0],
       ['fin', 'VP, Corporate Finance, Enterprise Data Management', 'cfo', 'neu', 1], ['vped', 'VP, Enterprise Data, Corporate Finance', 'fin', 'adv', 1, 'dash'], ['avp', 'AVP, Brokerage Analytics', 'fin', 'una', 1],
-      ['po1', 'Product Owner, Finance and Workforce Data', 'vped', 'adv', 1, 'dash'], ['po2', 'Sr. Data Product Owner', 'vped', 'adv', 1], ['po3', 'Product Owner, Platform A', 'vped', 'adv', 1],
+      ['po1', 'Product Owner, Finance and Workforce Data', 'vped', 'adv', 1, 'dash'], ['po2', 'Sr. Data Product Owner', 'vped', 'adv', 1], ['po3', 'Product Owner, Platform Services', 'vped', 'adv', 1],
       ['po4', 'Data Product Owner, Operations', 'vped', 'neu', 1], ['po5', 'MDM Data Product Owner', 'vped', 'neu', 1],
       ['cio', 'CIO', 'cfo', 'neu', 1, 'dash'], ['ciso', 'Global CISO', 'cio', 'una', 1], ['vpapp', 'VP, Technology Applications', 'cio', 'una', 1], ['svpdig', 'SVP, Digital Development', 'cio', 'una', 1],
       ['prodc', 'Product Owner, Corporate Functions', 'cio', 'una', 1], ['aidir', 'Director of AI Technology', 'prodc', 'try', 1],

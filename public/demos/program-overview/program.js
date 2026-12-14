@@ -12,7 +12,7 @@
   let D, I = I0, P, PEOPLE, asof, gal;
   const STAGES = ['In progress', 'Planned', 'On hold'];
   const CODES = D0.codes;
-  const short = p => p.name.replace(/^Client A - /, '');
+  const short = p => p.name.replace(/^Harborline Group - /, '');
   const STONE = {'In progress': 't-green', 'Planned': 't-blue', 'On hold': 't-sand'};
   const byStage = st => P.filter(p => p.stage === st);
   function setData(d) {
@@ -64,7 +64,7 @@
     if (hold.length) bullets.push(`<b>${hold.length} ${plural(hold.length, 'program is', 'programs are')} on hold:</b> ${hold.map(p => esc(short(p))).join(', ')}.`);
     const fresh = P.filter(p => p.isNew);
     if (fresh.length) bullets.push(`<b>${fresh.length} new ${plural(fresh.length, 'project')} in the project records:</b> ${fresh.map(p => esc(short(p))).join(', ')}. ${plural(fresh.length, 'It needs', 'They need')} a description and a health rating.`);
-    if (D.gone && D.gone.length) bullets.push(`<b>${D.gone.length} ${plural(D.gone.length, 'project has', 'projects have')} left the live list</b> (finished or removed in the project records): ${D.gone.map(n => esc(n.replace(/^Client A - /, ''))).join(', ')}.`);
+    if (D.gone && D.gone.length) bullets.push(`<b>${D.gone.length} ${plural(D.gone.length, 'project has', 'projects have')} left the live list</b> (finished or removed in the project records): ${D.gone.map(n => esc(n.replace(/^Harborline Group - /, ''))).join(', ')}.`);
     const tc = PEOPLE.filter(x => x.tag).length;
     if (tc) bullets.push(`<b>${tc} stakeholder ${plural(tc, 'entry needs', 'entries need')} confirming</b> (partial names or a single source).`);
 
