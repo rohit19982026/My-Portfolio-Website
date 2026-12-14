@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Program Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="planning.css">
+<link rel="stylesheet" href="stake.css">
+<style>.sample-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px;border:1px solid var(--line-2);border-radius:99px;background:var(--soft);color:var(--ink-3);font-size:11px;font-weight:600;letter-spacing:.01em;white-space:nowrap}.sample-pill i{width:6px;height:6px;border-radius:50%;background:var(--c-sand,#C98A1B);flex:none}</style>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#overview"><span class="brand-tile"><svg class="brand-logo" viewBox="0 0 124 38" role="img" aria-label="Program Overview" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="34" height="34" rx="9" fill="#111F3A"/><circle cx="15" cy="19" r="6" fill="none" stroke="#A5FECA" stroke-width="2.4"/><circle cx="23" cy="19" r="6" fill="none" stroke="#A5FECA" stroke-width="2.4" opacity=".55"/><text x="44" y="24" font-family="Figtree,-apple-system,sans-serif" font-size="15" font-weight="700" fill="#111F3A" letter-spacing="-.2">Program</text></svg></span><span class="brand-sub"><b>Program Overview</b><em>Dashboard</em></span></a>
+    <nav class="nav" aria-label="Main"></nav>
+    <div class="side-foot"><span class="asof-s" id="asof"></span><span class="rf-wrap"><button class="rf" id="refresh" type="button" title="Pull today's data from your connected sources"></button><button class="rf-i" id="rf-info" type="button" aria-label="What does Refresh do?" aria-expanded="false" aria-controls="lvbar" title="What does Refresh do?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 11v6"/><path d="M12 7.2h.01"/></svg></button><div class="lvbar" id="lvbar" data-s="saved" role="status" aria-live="polite" hidden></div></span><span class="sample-pill"><i aria-hidden="true"></i>Sample data · randomly generated</span></div>
+  </aside>
+  <main class="main" id="main">
+    <section class="view" id="view-overview" aria-label="Overview"></section>
+    <section class="view" id="view-stakeholders" aria-label="Stakeholders" hidden></section>
+    <section class="view" id="view-intel" aria-label="Account intelligence" hidden></section>
+    <section class="view" id="view-planning" aria-label="Account planning" hidden></section>
+    <section class="view" id="view-guide" aria-label="Where to go" hidden></section>
+  </main>
+</div>
+<script src="core.js"></script>
+<script src="gen.js"></script>
+<script src="intel.js"></script>
+<script src="guide.js"></script>
+<script src="engine.js"></script>
+<script src="planning.js"></script>
+<script src="stake.js"></script>
+<script src="live.js"></script><script src="program.js"></script>
+
+</body></html>
