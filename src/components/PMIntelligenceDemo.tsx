@@ -3,190 +3,205 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import {
-  Activity,
-  Bot,
   Brain,
-  CalendarDays,
-  Check,
-  CircleDollarSign,
-  Columns3,
-  Database,
   Dices,
   ExternalLink,
   LayoutDashboard,
-  Mail,
-  MessageSquare,
-  NotebookPen,
+  MousePointerClick,
   Plug,
-  Send,
+  RefreshCw,
   Sparkles,
-  TriangleAlert,
   Wand2,
 } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
 
 /*
- * The two dashboards below are real working ports of the dashboards I use
- * day to day: same layout, theme and logic. They live as static pages in
- * /public/demos and are embedded here. All data inside them is generated
- * randomly in the browser. Nothing is read from any real client, project,
- * person or system.
+ * The dashboard in the window is a working copy of one I use day to day:
+ * same layout, theme and logic. It lives as a static page in
+ * /public/demos/program-overview and is embedded here. Everything inside it
+ * is generated randomly in the browser. Nothing is read from any real client,
+ * project, person or system.
  */
 
-const CARD_BG = "var(--color-card)";
-const CARD_BORDER = "var(--color-card-border)";
+const DEMO_SRC = "/demos/program-overview/index.html";
+const BORDER = "var(--color-card-border)";
 
-const DEMOS = [
-  {
-    key: "program",
-    label: "Program Overview",
-    src: "/demos/program-overview/index.html",
-    blurb:
-      "One page per program: health, people, risks, account intelligence and planning. Claude reads the sources and writes the insights.",
-  },
+const TRY_THIS = [
+  { Icon: MousePointerClick, text: "Click a row on the roadmap" },
+  { Icon: Sparkles, text: "Open Account intelligence" },
+  { Icon: RefreshCw, text: "Press Refresh for a new data set" },
 ] as const;
 
-const PIPELINE = [
+const STEPS = [
   {
-    key: "connectors",
-    title: "Connectors",
     Icon: Plug,
-    blurb: "Pull the raw signal from where work already happens.",
-    items: [
-      { Icon: MessageSquare, label: "Team chat" },
-      { Icon: Mail, label: "Email" },
-      { Icon: CalendarDays, label: "Calendar" },
-      { Icon: NotebookPen, label: "Meeting notes" },
-      { Icon: Database, label: "Finance and staffing" },
-    ],
+    title: "Connect",
+    line: "Chat, email, calendar, meeting notes, finance and staffing data.",
   },
   {
-    key: "skills",
-    title: "Skills",
     Icon: Wand2,
-    blurb: "Reusable playbooks that tell Claude how a PM would judge it.",
-    items: [
-      { Icon: Activity, label: "Health scoring" },
-      { Icon: CircleDollarSign, label: "Burn and forecast check" },
-      { Icon: TriangleAlert, label: "Risk triage" },
-      { Icon: Send, label: "Status wording" },
-    ],
+    title: "Apply skills",
+    line: "Reusable playbooks for health scoring, burn checks, risk triage and status wording.",
   },
   {
-    key: "model",
-    title: "Claude",
     Icon: Brain,
-    blurb: "Reads the evidence, applies the skills, drafts the answer.",
-    items: [
-      { Icon: Sparkles, label: "Summarize" },
-      { Icon: Bot, label: "Reason about gaps" },
-      { Icon: Check, label: "Cite the source" },
-    ],
+    title: "Claude reasons",
+    line: "Reads the evidence, spots the gaps, drafts the update and cites its source.",
   },
   {
-    key: "dash",
-    title: "Dashboard",
     Icon: LayoutDashboard,
-    blurb: "One live page the team can open, filter and act on.",
-    items: [
-      { Icon: Columns3, label: "Boards" },
-      { Icon: Activity, label: "Health and burn" },
-      { Icon: Send, label: "Briefs and drafts" },
-    ],
+    title: "One dashboard",
+    line: "Roadmap, people, risks and plans on one page I can filter, question and act on.",
   },
 ] as const;
 
 export default function PMIntelligenceDemo() {
-  const [active, setActive] = useState<(typeof DEMOS)[number]["key"]>("program");
-  const demo = DEMOS.find((d) => d.key === active) ?? DEMOS[0];
+  const [loaded, setLoaded] = useState(false);
 
   return (
-    <section id="pm-demo" className="py-24" style={{ background: "var(--color-surface)" }}>
+    <section id="pm-demo" className="relative isolate overflow-hidden py-24 sm:py-28" style={{ background: "var(--color-surface)" }}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* ---- heading ---- */}
         <SectionHeading
           eyebrow="LIVE DEMO"
           segments={[
             { text: "Project management,", style: "fill" },
             { text: "with Claude in the loop.", style: "lime" },
           ]}
-          className="mb-5"
+          className="mb-6"
         />
-        <p className="max-w-2xl text-[16px] leading-relaxed text-fg/70">
-          These are working copies of the dashboards I build as a PM: the same layout, theme and logic I use every day.
-          Click around, switch views, hit refresh.
-        </p>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-fg/15 px-3.5 py-1.5 text-[12px] text-fg/65">
-          <Dices size={14} className="text-accent" />
-          Sample data only. Every name and number is randomly generated in your browser.
-        </p>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <p className="max-w-xl text-[16px] leading-relaxed text-fg/70 sm:text-[17px]">
+            A working copy of the program dashboard I use as a PM. Same layout, same logic. Claude reads the sources and
+            writes the insights. Go ahead and use it.
+          </p>
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-4 py-2 text-[12.5px] text-fg/70">
+            <Dices size={14} className="text-accent" aria-hidden />
+            Sample data. Every name and number is made up.
+          </p>
+        </div>
 
-        <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="How the dashboards are produced">
-          {PIPELINE.map((s, i) => (
-            <li key={s.key} className="rounded-2xl p-4" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
-              <div className="flex items-center justify-between">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/15 text-accent">
-                  <s.Icon size={18} />
-                </span>
-                <span className="font-heading text-[10px] font-bold uppercase tracking-[0.14em] text-fg/40">Step {i + 1}</span>
-              </div>
-              <p className="mt-3 font-heading text-[15px] font-bold text-fg">{s.title}</p>
-              <p className="mt-1 text-[12.5px] leading-snug text-fg/60">{s.blurb}</p>
-              <ul className="mt-3 flex flex-wrap gap-1.5">
-                {s.items.map((it) => (
-                  <li key={it.label} className="inline-flex items-center gap-1.5 rounded-full border border-fg/10 px-2.5 py-1 text-[11px] text-fg/70">
-                    <it.Icon size={12} className="text-accent" />
-                    {it.label}
-                  </li>
-                ))}
-              </ul>
+        {/* ---- try this ---- */}
+        <ul className="mt-9 flex flex-wrap items-center gap-2.5" aria-label="Things to try">
+          <li className="mr-1 font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-fg/45">Try</li>
+          {TRY_THIS.map(({ Icon, text }, i) => (
+            <li
+              key={text}
+              className="inline-flex items-center gap-2 rounded-full border border-fg/12 bg-fg/[0.03] py-1.5 pl-1.5 pr-4 text-[13px] text-fg/80"
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-[11px] font-bold" style={{ color: "var(--color-surface)" }}>
+                {i + 1}
+              </span>
+              <Icon size={14} className="text-accent" aria-hidden />
+              {text}
             </li>
           ))}
-        </ol>
+        </ul>
 
-        <div className="mt-8 flex flex-wrap items-center gap-2">
-          <div role="tablist" aria-label="Demo dashboards" className={`flex flex-wrap gap-2 ${DEMOS.length < 2 ? "hidden" : ""}`}>
-            {DEMOS.map((d) => (
-              <button
-                key={d.key}
-                role="tab"
-                type="button"
-                aria-selected={active === d.key}
-                onClick={() => setActive(d.key)}
-                className={`min-h-11 rounded-full border px-5 font-heading text-[12px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                  active === d.key ? "border-accent bg-accent" : "border-fg/15 text-fg/70 hover:border-accent hover:text-accent"
-                }`}
-                style={active === d.key ? { color: "var(--color-surface)" } : undefined}
-              >
-                {d.label}
-              </button>
-            ))}
-          </div>
-          <a
-            href={demo.src}
-            target="_blank"
-            rel="noopener"
-            className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-fg/15 px-4 font-heading text-[12px] font-bold uppercase tracking-[0.08em] text-fg/70 hover:border-accent hover:text-accent"
-          >
-            Open full screen <ExternalLink size={14} />
-          </a>
-        </div>
-        <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-fg/60">{demo.blurb}</p>
-
+        {/* ---- the dashboard, in a window ---- */}
         <motion.div
-          key={demo.key}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="mt-4 overflow-hidden rounded-2xl bg-white"
-          style={{ border: `1px solid ${CARD_BORDER}`, boxShadow: "0 30px 60px -40px rgba(0,0,0,0.5)" }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="relative mt-5"
         >
-          <iframe
-            title={`${demo.label} demo dashboard (sample data)`}
-            src={demo.src}
-            loading="lazy"
-            className="block h-[78vh] min-h-[560px] w-full border-0"
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-x-4 -inset-y-10 -z-10 opacity-70 blur-3xl sm:-inset-x-10"
+            style={{
+              background:
+                "radial-gradient(55% 55% at 50% 45%, color-mix(in srgb, var(--color-accent) 24%, transparent), transparent 70%)",
+            }}
           />
+          <div
+            className="overflow-hidden rounded-2xl"
+            style={{
+              background: "var(--color-surface-alt)",
+              border: `1px solid ${BORDER}`,
+              boxShadow: "0 40px 80px -40px rgba(8,12,40,0.45), 0 2px 0 rgba(255,255,255,0.04) inset",
+            }}
+          >
+            {/* window bar */}
+            <div className="flex items-center gap-3 border-b px-4 py-2.5" style={{ borderColor: BORDER }}>
+              <span aria-hidden className="flex gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-fg/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-fg/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-fg/20" />
+              </span>
+              <span className="mx-auto hidden min-w-0 flex-1 justify-center sm:flex">
+                <span className="truncate rounded-full bg-fg/[0.06] px-4 py-1 text-[12px] text-fg/55">
+                  Program Overview · interactive demo
+                </span>
+              </span>
+              <a
+                href={DEMO_SRC}
+                target="_blank"
+                rel="noopener"
+                className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full px-3 font-heading text-[11.5px] font-bold uppercase tracking-[0.1em] text-fg/70 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:ml-0"
+              >
+                <span className="hidden sm:inline">Open full screen</span>
+                <span className="sm:hidden">Full screen</span>
+                <ExternalLink size={14} aria-hidden />
+              </a>
+            </div>
+
+            {/* the page itself */}
+            <div className="relative h-[76vh] min-h-[540px] max-h-[860px] bg-white">
+              {!loaded && (
+                <div aria-hidden className="absolute inset-0 z-10 flex flex-col gap-4 bg-[#eef1ef] p-6 motion-safe:animate-pulse">
+                  <div className="h-16 rounded-2xl bg-white" />
+                  <div className="h-40 rounded-2xl bg-white/80" />
+                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+                    {[0, 1, 2, 3, 4].map((n) => (
+                      <div key={n} className="h-16 rounded-xl bg-white/70" />
+                    ))}
+                  </div>
+                  <div className="flex-1 rounded-2xl bg-white/60" />
+                </div>
+              )}
+              <iframe
+                title="Program Overview demo dashboard (sample data)"
+                src={DEMO_SRC}
+                loading="lazy"
+                onLoad={() => setLoaded(true)}
+                className="block h-full w-full border-0"
+              />
+            </div>
+          </div>
+          <p className="mt-3 text-center text-[12.5px] text-fg/50">
+            Scroll inside the window to explore. It runs entirely in your browser.
+          </p>
+          <p className="mt-1 text-center text-[12.5px] text-accent sm:hidden">
+            Best on a larger screen. Tap Full screen for more room.
+          </p>
         </motion.div>
+
+        {/* ---- how it works ---- */}
+        <div className="mt-20">
+          <p className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-accent">How it works</p>
+          <h3 className="mt-3 max-w-xl font-heading text-[22px] font-bold leading-snug text-fg sm:text-[26px]">
+            From scattered updates to one page you can trust.
+          </h3>
+          <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map(({ Icon, title, line }, i) => (
+              <li key={title} className="relative pt-9">
+                <span aria-hidden className="absolute left-0 right-0 top-[15px] h-px bg-fg/15 lg:block" />
+                <span
+                  className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-accent font-heading text-[13px] font-bold"
+                  style={{ color: "var(--color-surface)" }}
+                >
+                  {i + 1}
+                </span>
+                <span className="flex items-center gap-2.5">
+                  <Icon size={20} className="text-accent" aria-hidden />
+                  <span className="font-heading text-[17px] font-bold text-fg">{title}</span>
+                </span>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-fg/65">{line}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

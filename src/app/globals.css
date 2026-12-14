@@ -120,6 +120,13 @@ section[id], footer[id] { scroll-margin-top: 4rem; }
 html.lenis, html.lenis body { height: auto; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Desktop-only global scale. The design was tuned for a larger canvas, so at
+   a normal 100% browser zoom it felt cropped. Scaling the whole page (type,
+   spacing, images) shows more of each section without touching mobile. */
+@media (min-width: 1024px) {
+  html { zoom: 0.85; }
+}
 a, button, [role="button"] { touch-action: manipulation; }
 
 /* Scroll progress bar */

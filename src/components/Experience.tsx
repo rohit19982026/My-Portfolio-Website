@@ -114,8 +114,9 @@ function Card({
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--sx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--sy", `${e.clientY - r.top}px`);
+    const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    e.currentTarget.style.setProperty("--sx", `${(e.clientX - r.left) / z}px`);
+    e.currentTarget.style.setProperty("--sy", `${(e.clientY - r.top) / z}px`);
   };
   return (
     <li ref={liRef} data-flow="dev" className="relative pl-[3.4rem] sm:pl-[4.2rem]">
