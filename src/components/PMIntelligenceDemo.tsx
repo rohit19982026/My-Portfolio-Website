@@ -115,8 +115,9 @@ export default function PMIntelligenceDemo() {
         />
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-xl text-[16px] leading-relaxed text-fg/70 sm:text-[17px]">
-            Working copies of the dashboards I use as a PM: one for the whole program, one for a single project, one for
-            its goals. Same layout, same logic. Go ahead and use them.
+            This is how I use AI in program and project management. It reads the project stats and turns them into
+            insight for planning. Three working dashboards: the whole program, one project, and its goals. Go ahead and
+            use them.
           </p>
           <p className="inline-flex w-fit items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-4 py-2 text-[12.5px] text-fg/70">
             <Dices size={14} className="text-accent" aria-hidden />

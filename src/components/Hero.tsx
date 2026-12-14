@@ -8,6 +8,7 @@ import { Briefcase, MessageCircle } from "lucide-react";
 import ToolsPanel from "./ToolsPanel";
 import HeroPortrait from "./HeroPortrait";
 import ValueSnapshot from "./ValueSnapshot";
+import AiCover from "./AiCover";
 
 /** Intro stagger slot (see `data-intro` in globals.css). */
 const D = (n: number) => ({ "--d": n }) as React.CSSProperties;
@@ -74,6 +75,7 @@ export default function Hero() {
       <div
         className="hidden lg:block max-w-6xl mx-auto px-6 -mt-16 pt-10 pb-20 relative z-10"
       >
+        <AiCover />
         <div className="grid grid-cols-[1.15fr_1fr] items-start gap-x-12 xl:gap-x-20">
           {/* Same hero as the phone and tablet layout: tight Inter headline
               with the lime full stop, the quieter two-tone line under it,
@@ -172,6 +174,7 @@ export default function Hero() {
           // below it.
           className="max-w-6xl mx-auto px-4 sm:px-6 -mt-16 pt-9 pb-14 sm:pb-16 relative z-10"
         >
+          <AiCover />
           <div className="grid grid-cols-[1fr_1.1fr] items-center gap-x-[clamp(0.75rem,3vw,2rem)]">
             <h1 className="font-sans">
               <span
