@@ -187,7 +187,7 @@ function CaseFile({ c, onNext, sealed }: { c: CaseStudy; onNext: () => void; sea
         {c.keep && (
           <p data-intro="wipe" data-d="11" className="mt-5 flex items-baseline gap-3">
             <span className="font-sans text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: MUTED }}>
-              The takeaway
+              What I’d keep
             </span>
             <span className="font-signature text-[26px] leading-none" style={{ color: accentText }}>
               {c.keep}
@@ -364,7 +364,7 @@ export default function CaseStudies() {
               fontSize="clamp(2.1rem, 8.5vw, 3.5rem)"
             />
             <p data-flow="ink" className="mt-3 font-sans text-[15px] sm:text-[17px]" style={{ color: MUTED }}>
-              Real situations from data and AI programs, and how a program, portfolio or project manager moves them forward. Client names are left out.
+              Real situations from data and AI programs, and how I move them forward at program, portfolio and project level. Client names are left out.
             </p>
           </div>
 

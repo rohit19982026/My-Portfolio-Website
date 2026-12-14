@@ -184,7 +184,7 @@ const DESCRIPTIONS: Record<CaseDiagramKind, string> = {
   trade:
     "Waits written down lead to the client seeing the cost. Below, the time to get the team working split into time building and time waiting on the client.",
   fork: "A new request splits three ways: in scope we do it, out of scope gets a change order, not feasible gets an alternative.",
-  board: "Five project tiles on one portfolio view, one marked as needing attention, all connected to the portfolio manager.",
+  board: "Five project tiles on one portfolio view, one marked as needing attention, all connected to me.",
 };
 
 export default function CaseDiagram({ kind, accent }: { kind: CaseDiagramKind; accent: string }) {
