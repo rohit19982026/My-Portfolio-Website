@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { BarChart3, CalendarDays, Receipt, Repeat, Siren, Sparkles } from "lucide-react";
+import ProgramLifecycle from "./ProgramLifecycle";
 
 const VIOLET = "#8B7FF0";
 
@@ -13,34 +14,13 @@ const stats = [
   { value: "4–8 hrs", label: "of PMO work automated every week" },
 ] as const;
 
-// The control loop I run on every program. Each stage names what the
-// sponsor gets out of it, not the task itself.
-const stages = [
-  {
-    title: "Mobilize",
-    detail: "Signed SOW to a running program: scope, team, plan and kickoff in place.",
-    gets: "A plan every party signs off on",
-  },
-  {
-    title: "Govern delivery",
-    detail: "US client leads and India engineering work from one plan, with risks and dependencies owned.",
-    gets: "One accountable owner across time zones",
-  },
-  {
-    title: "Control the money",
-    detail: "Monthly invoicing and burn tracking, checked on a schedule, not after the fact.",
-    gets: "Budget variance caught early",
-  },
-  {
-    title: "Report upward",
-    detail: "Status written from live project data by agents I built with Claude and Glean.",
-    gets: "Updates leaders can trust and act on",
-  },
-  {
-    title: "Brief and escalate",
-    detail: "Notifications and briefs go out on time, with decisions framed for the sponsor.",
-    gets: "Decisions made, not buried in a thread",
-  },
+// The rhythm I keep on every program, from daily-to-quarterly.
+const rhythm = [
+  { Icon: CalendarDays, every: "Every week", what: "Status report, health color, risk review" },
+  { Icon: Repeat, every: "Every sprint", what: "Planning, demo, retrospective" },
+  { Icon: Receipt, every: "Every month", what: "Timecards, rates, billing, invoice check" },
+  { Icon: BarChart3, every: "Every quarter", what: "Business review with the client" },
+  { Icon: Siren, every: "As needed", what: "Change orders and escalations" },
 ] as const;
 
 const skills = [
@@ -53,7 +33,7 @@ const aiTools = ["Claude & Claude Code", "Glean agents", "n8n", "MCP", "Jira RES
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-export default function ValueSnapshot() {
+function ValueBand() {
   const reduce = useReducedMotion();
   const rise = (delay = 0) =>
     reduce
@@ -126,53 +106,44 @@ export default function ValueSnapshot() {
           </motion.dl>
         </div>
 
-        {/* RIGHT: the program control loop */}
+        {/* RIGHT: the operating rhythm */}
         <div>
           <motion.div {...rise()} className="flex items-end justify-between gap-4">
             <div>
               <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/55">
-                The control loop on every program
+                How I keep it on track
               </p>
-              <p className="mt-1 text-[14px] text-fg/70">What each stage gives the sponsor.</p>
+              <p className="mt-1 text-[14px] text-fg/70">The routine behind every program.</p>
             </div>
             <span
               className="hidden shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold sm:inline-flex"
               style={{ background: `${VIOLET}26`, color: "#5B4FD6", border: `1px solid ${VIOLET}55` }}
             >
-              <Sparkles size={13} aria-hidden="true" /> AI-assisted from stage 3
+              <Sparkles size={13} aria-hidden="true" /> Reports and checks run by agents
             </span>
           </motion.div>
 
-          <ol className="relative mt-7">
-            {/* spine */}
-            <span
-              aria-hidden="true"
-              className="absolute bottom-6 left-[19px] top-6 w-px bg-gradient-to-b from-accent via-fg/20 to-transparent"
-            />
-            {stages.map((st, i) => (
+          <ul className="mt-6 space-y-3">
+            {rhythm.map((r, i) => (
               <motion.li
-                key={st.title}
+                key={r.every}
                 {...rise(0.05 * i)}
-                className="group relative flex gap-5 rounded-2xl py-4 pr-3 transition-colors duration-200 hover:bg-fg/[0.04] sm:pr-4"
+                className="flex items-center gap-4 rounded-2xl p-4 transition-colors duration-200 hover:bg-fg/[0.04]"
+                style={{ border: "1px solid var(--color-card-border)", background: "var(--color-card)" }}
               >
                 <span
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent"
                   style={{ color: "var(--color-surface-alt)" }}
-                  className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-fg/25 bg-accent font-heading text-[14px] font-bold transition-colors duration-200 group-hover:bg-lime group-hover:text-ink group-hover:border-fg/30"
-                  aria-hidden="true"
                 >
-                  {i + 1}
+                  <r.Icon size={20} strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-heading text-[18px] font-bold leading-tight">{st.title}</h3>
-                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-fg/65">{st.detail}</p>
-                  <p className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-[12.5px] font-semibold text-ink">
-                    <span aria-hidden="true">→</span>
-                    {st.gets}
-                  </p>
+                  <p className="font-heading text-[16px] font-bold leading-tight">{r.every}</p>
+                  <p className="mt-0.5 text-[14px] leading-snug text-fg/65">{r.what}</p>
                 </div>
               </motion.li>
             ))}
-          </ol>
+          </ul>
         </div>
       </div>
 
@@ -210,5 +181,14 @@ export default function ValueSnapshot() {
         </div>
       </motion.div>
     </section>
+  );
+}
+
+export default function ValueSnapshot() {
+  return (
+    <div className="space-y-14 sm:space-y-16">
+      <ValueBand />
+      <ProgramLifecycle />
+    </div>
   );
 }
