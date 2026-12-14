@@ -44,13 +44,6 @@ const DEMOS = [
     blurb:
       "One page per program: health, people, risks, account intelligence and planning. Claude reads the sources and writes the insights.",
   },
-  {
-    key: "el",
-    label: "Engagement Leadership",
-    src: "/demos/el-dashboard/index.html",
-    blurb:
-      "Project hygiene across a whole team: a health heatmap, a RAID log, billing and forecast checks, and drill-downs from manager to project.",
-  },
 ] as const;
 
 const PIPELINE = [
@@ -151,7 +144,7 @@ export default function PMIntelligenceDemo() {
         </ol>
 
         <div className="mt-8 flex flex-wrap items-center gap-2">
-          <div role="tablist" aria-label="Demo dashboards" className="flex flex-wrap gap-2">
+          <div role="tablist" aria-label="Demo dashboards" className={`flex flex-wrap gap-2 ${DEMOS.length < 2 ? "hidden" : ""}`}>
             {DEMOS.map((d) => (
               <button
                 key={d.key}
