@@ -21,9 +21,12 @@ export default function MagneticCursor() {
     const setX = gsap.quickTo(dot, "x", { duration: 0.5, ease: "power3.out" });
     const setY = gsap.quickTo(dot, "y", { duration: 0.5, ease: "power3.out" });
 
+    // The page is scaled with CSS zoom on desktop; mouse coordinates are in
+    // real pixels, but transforms are applied in zoomed pixels, so divide.
     const onMove = (e: MouseEvent) => {
-      setX(e.clientX);
-      setY(e.clientY);
+      const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+      setX(e.clientX / z);
+      setY(e.clientY / z);
     };
 
     const isHoverTarget = (el: EventTarget | null) =>
