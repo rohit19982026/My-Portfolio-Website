@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engagement Leadership Dashboard</title>
+<meta name="description" content="Engagement leadership project-hygiene dashboard demo with randomly generated sample data">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><svg viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Logo"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M11 28V12h8.5c3.6 0 5.5 1.6 5.5 4.3 0 2-1.1 3.3-2.9 3.9 2.3.5 3.6 1.9 3.6 4.2 0 3-2.1 4.6-6 4.6H11zm4-9.7h3.9c1.4 0 2.1-.6 2.1-1.6s-.7-1.6-2.1-1.6H15v3.2zm0 6.6h4.4c1.5 0 2.3-.6 2.3-1.8s-.8-1.8-2.3-1.8H15v3.6z" fill="#fff" transform="translate(2 0)"/></svg></div>
+      <div><div class="brand-name">Engagement Leadership Dashboard</div><div class="brand-sub" id="brandSub">Engagement Leadership</div></div>
+    </div>
+    <div class="nav-label">Overview</div>
+    <a class="nav-item" data-view="overview" onclick="go('overview')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+      <span class="lbl">Dashboard</span>
+    </a>
+    <div class="nav-label">Regions</div>
+    <div id="navTree"></div>
+    <div class="sidebar-footer" id="sideFoot"></div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div class="tb-left"><div id="personalControls" class="personal-controls"></div>
+<button id="dashboardHomeBtn" class="btn btn-primary home-btn" type="button" onclick="go('overview')" title="Dashboard home" aria-label="Dashboard home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></button>
+        <div class="breadcrumb" id="crumbs"></div>
+        <div class="divider-v"></div>
+        <div class="search" id="searchBox">
+          <button class="search-trigger" id="searchToggle" type="button" aria-label="Search team member or project" aria-expanded="false" aria-controls="searchPanel" title="Search team member or project" onclick="toggleSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+          <div class="search-panel" id="searchPanel" hidden><input type="search" placeholder="Search team member or project" aria-label="Search team member or project" id="globalSearch" /></div>
+        </div>
+      </div>
+      <div class="tb-right">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle theme"></button>
+        <button class="btn status-btn" id="statusBtn" type="button" onclick="openStatus()" title="Data status: when the sample data was generated and how each artifact refreshed" aria-label="Data status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/></svg></button>
+        <button class="btn" id="refreshBtn" type="button" onclick="refreshLive()" title="Refresh from connected sources (generates a new random sample set)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg> Refresh</button>
+        <button class="btn btn-primary" type="button" onclick="exportPdf()" title="Print this view, then choose Save as PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg> Export PDF</button>
+        <div id="managerNav" class="manager-nav" hidden>
+          <button id="myTeamBtn" aria-label="Go to my team dashboard" class="btn btn-primary" onclick="openMyTeam()" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0112 0v2M16 5a3 3 0 010 6M17 14a5 5 0 014 5v1"/></svg>My Team</button>
+          <button id="myProjectBtn" aria-label="Go to my project dashboard" class="btn btn-primary" onclick="openMyProject()" type="button" aria-describedby="managerNavHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>My Projects</button>
+          <select id="browseManager" aria-label="Choose manager to view" title="Choose manager to view" onchange="browseManagerDashboard(this.value)"><option value="">Choose Manager</option></select>
+          <select id="managerPicker" aria-label="Choose a manager for dashboard navigation" onchange="chooseNavigationManager(this.value)" hidden></select>
+          <span id="managerNavHint" class="manager-nav-hint" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <div id="liveBar" class="live-bar" hidden role="status" aria-live="polite"></div>
+    <div class="content" id="content"><div class="loading"><div class="spinner"></div><div>Opening the dashboard…</div></div></div>
+  </main>
+</div>
+<div id="personalFoot" class="personal-footer" hidden></div>
+<div id="statusModal" class="modal" hidden onclick="if(event.target===this)closeStatus()"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="statusTitle">
+  <div class="modal-head"><h2 id="statusTitle">Data status</h2><div style="display:flex;gap:8px"><button class="btn" type="button" onclick="closeStatus();refreshLive()">Refresh sample data</button><button class="btn" type="button" onclick="closeStatus()" aria-label="Close">Close ✕</button></div></div>
+  <div class="modal-body" id="statusBody"></div></div></div>
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="views.js"></script>
+<script src="views2.js"></script>
+<script src="glue.js"></script>
+</body>
+</html>
