@@ -78,12 +78,12 @@ function ValueBand() {
             className="mt-5 font-heading text-[32px] font-bold leading-[1.08] tracking-[-0.02em] sm:text-[44px]"
           >
             Senior ownership of enterprise data and AI programs,{" "}
-            <span className="text-accent">with an AI-run PMO behind it.</span>
+            <span className="text-accent">with agents handling the routine PMO work.</span>
           </motion.h2>
 
           <motion.p {...rise(0.1)} className="mt-5 max-w-[520px] text-[16px] leading-[1.65] text-fg/70">
             I&apos;m accountable for scope, budget and stakeholders on four or five programs at a time. The agents I
-            built handle the reporting, so leaders get a clear answer instead of a status chase.
+            built draft the reporting and I review it, so leaders get a clear answer instead of a status chase.
           </motion.p>
 
           <motion.dl

@@ -185,10 +185,10 @@ function AgentCard({ agent, index, flow = false, className = "" }: { agent: Agen
 // Every figure here is stated on the resume — no rounded-up or
 // estimated numbers standing in for metrics that were never measured.
 const impactStats = [
-  { Icon: Clock, value: "4–8 Hrs", label: "Saved / Week", color: "#5B9BF0" },
+  { Icon: Clock, value: "4–8 Hrs", label: "Est. Saved / Week", color: "#5B9BF0" },
   { Icon: Target, value: "17", label: "Billing Checks", color: "var(--color-accent)" },
   { Icon: Zap, value: "4–5", label: "Programs at Once", color: "var(--color-accent)" },
-  { Icon: Users, value: "7", label: "Agents Built", color: "#2DD4BF" },
+  { Icon: Users, value: "7", label: "Tools Built", color: "#2DD4BF" },
 ] as const;
 
 function ImpactStatIcon({ stat }: { stat: (typeof impactStats)[number] }) {
@@ -255,7 +255,7 @@ export default function ToolsBuilt() {
           />
           <p data-flow="ink" className="text-[16px] text-fg/70 max-w-xl leading-relaxed">
             Running four or five programs means the same reports, checks, and setup every week. I automated the
-            parts that didn&apos;t need me. Together they save{" "}
+            parts that didn&apos;t need me. Together they save an estimated{" "}
             <strong className="text-accent font-semibold">4–8 hours</strong> a week.
           </p>
         </div>

@@ -28,7 +28,7 @@ const phases = [
     name: "Pre-close",
     when: "Before the deal closes",
     Icon: Handshake,
-    does: ["Read the SOW end to end", "Confirm scope, billing and team", "Meet sales and delivery leads"],
+    does: ["Read the SOW end to end", "Confirm scope, billing and team", "Take the handover from sales"],
     result: "A clear start",
     ai: false,
   },
