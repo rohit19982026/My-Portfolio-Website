@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project objectives</title>
+<style>
+:root{--navy:#0B2A6F;--blue:#1E6BFF;--grey50:#F3F5F9;--text:#4A5568;--teal:#1ABC9C;--meadow:#D8F5EE;--amber:#E8A317;--red:#D64545;--line:#E3E8F0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;font-family:Poppins,'Segoe UI',system-ui,sans-serif;color:var(--text);overflow-x:hidden}
+.page{position:relative;min-height:100vh;padding:28px 32px 32px 44px}
+.page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--blue)}
+.banner{position:relative;background:var(--navy);border-radius:10px;padding:22px 28px 20px 38px;color:#fff;overflow:hidden}
+.banner::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--blue)}
+.banner h1{margin:0;font-size:clamp(28px,3.4vw,42px);font-weight:700;line-height:1.15}
+.summary{margin-top:8px;font-size:15px;color:#cfe0ff;font-weight:500}
+.intro{margin:20px 2px 16px;font-size:clamp(15px,1.5vw,19px);line-height:1.5;color:var(--text)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+button.refresh{font:inherit;font-size:14px;font-weight:600;color:#fff;background:var(--navy);border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
+button.refresh:hover{background:var(--blue)}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pill{font-size:13px;font-weight:500;color:var(--navy);background:var(--meadow);border-radius:999px;padding:6px 14px}
+.list{background:var(--grey50);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(11,42,111,.08);padding:16px 20px;cursor:pointer}
+.row{display:flex;align-items:center;gap:16px}
+.check{flex:none;width:40px;height:40px;border-radius:50%;background:var(--meadow);display:flex;align-items:center;justify-content:center}
+.check svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.txt{flex:1;min-width:0}
+.txt h3{margin:0 0 3px;font-size:17px;font-weight:700;color:var(--navy);line-height:1.3}
+.txt p{margin:0;font-size:15px;line-height:1.45;color:var(--text)}
+.meta{flex:none;width:240px;font-size:12.5px}
+.meta .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.chip{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.s-done{background:var(--meadow);color:#0e7a63}.s-track{background:#E3EDFF;color:var(--navy)}.s-risk{background:#FDEBD0;color:#9a5b00}.s-none{background:#E9ECF2;color:#5a6577}
+.bar{display:flex;align-items:center;gap:8px;background:none!important;color:inherit!important}
+.bar i{flex:1;height:6px;border-radius:3px;background:#E3E8F0;overflow:hidden;display:block}
+.bar b{display:block;height:100%;border-radius:3px;background:var(--blue)}
+.bar.s-done b{background:var(--teal)}.bar.s-risk b{background:var(--amber)}
+.bar span{font-weight:600;color:var(--navy);min-width:34px;text-align:right}
+.sub{margin-top:6px;color:var(--text);font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.panel{display:none;margin:12px 0 0 56px;padding:10px 14px;border-left:4px solid var(--blue);background:var(--grey50);border-radius:0 8px 8px 0;font-size:14px}
+.panel strong{color:var(--navy);font-size:13px}
+.panel ul{margin:4px 0 0;padding-left:18px}.panel li{margin:2px 0}
+.card.open .panel{display:block}
+@media (max-width:760px){
+.page{padding:18px 14px 24px 24px}
+.banner{padding:16px 16px 14px 24px}
+.row{flex-wrap:wrap}
+.meta{width:100%;margin-left:56px;width:calc(100% - 56px)}
+.panel{margin-left:0}
+.list{padding:10px}
+.card{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+ <header class="banner">
+  <h1>Project Objectives</h1>
+  <div class="summary" id="summary" aria-live="polite"></div>
+ </header>
+ <p class="intro">By the end of this engagement, Harborline Group will have a cloud data platform that is trusted, governed, and operable by the Harborline Group platform team.</p>
+ <div class="tools">
+  <button class="refresh" id="refresh" type="button">Refresh sample data</button>
+  <span class="pill">Sample data · randomly generated</span>
+ </div>
+ <main class="list" id="list"></main>
+</div>
+<script>
+(function(){
+var OBJ=[
+{t:"Primary Data Source",d:"The business uses the cloud warehouse as its primary data source, reducing the need to query source systems directly.",o:["Platform lead","Data architect","Analytics lead"],n:["Publish a short guide on which datasets are certified for reporting.","Retire direct reporting connections to the first two source systems.","Review warehouse usage metrics with business stakeholders.","Agree a freshness target for the most-used reporting tables."]},
+{t:"Information Architecture",d:"A clear structure of databases, schemas and environments that fits today and extends to future use cases.",o:["Data architect","Solution architect"],n:["Finalise naming conventions for databases and schemas.","Walk through the environment layout with the platform team.","Document how a new domain is onboarded into the structure.","Review the layout against two upcoming use cases."]},
+{t:"RBAC Model",d:"A small documented set of roles replacing an overlapping, undocumented role set, with clear ownership of who can access what.",o:["Security lead","Platform lead"],n:["Map existing roles to the proposed role set.","Agree data owners for each domain.","Run an access review with the security team.","Publish the role matrix to the shared wiki."]},
+{t:"Managed Ingestion",d:"Managed connectors replacing a mix of legacy pipelines and manual spreadsheet loads for the key source systems.",o:["Data engineer","Integration lead"],n:["Cut over the next source system to managed ingestion.","Add alerting for failed or delayed loads.","Decommission one legacy pipeline after a parallel run.","Replace a recurring spreadsheet load with a scheduled feed."]},
+{t:"Transformation Standard",d:"One SQL-based transformation framework with environments, patterns and CI/CD so teams have one consistent way to build.",o:["Analytics engineer","Data engineer"],n:["Add automated tests to the core models.","Move two existing transformations onto the shared pattern.","Enable CI checks on every pull request.","Hold a code-review walkthrough for new contributors."]},
+{t:"Automation & Provisioning",d:"Repeatable workflows for adding users, roles and resources, reducing manual effort for the platform team.",o:["DevOps engineer","Platform lead"],n:["Automate new-user onboarding end to end.","Template the request flow for new schemas.","Add an audit log for provisioning changes.","Dry-run the workflow with the platform team."]},
+{t:"Documentation & Enablement",d:"Delivered through the engagement so the Harborline Group platform team can own and operate the environment after the delivery team rolls off.",o:["Delivery manager","Platform lead"],n:["Draft the operations runbook with the platform team.","Schedule hands-on enablement sessions.","Record short walkthroughs of common tasks.","Agree the support model for after hand-off."]}
+];
+var STATUS={done:["Done","s-done"],track:["On track","s-track"],risk:["At risk","s-risk"],none:["Not started","s-none"]};
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function generate(seed,today){
+ var r=mulberry32(seed),ri=function(a,b){return a+Math.floor(r()*(b-a+1))};
+ var n=OBJ.length,doneN=ri(0,3),nonStart=ri(0,2),st=[];
+ for(var i=0;i<n;i++){
+  if(i<doneN)st.push("done");
+  else if(i>=n-nonStart)st.push("none");
+  else st.push("track");
+ }
+ var riskN=ri(0,2),cand=[];
+ for(i=doneN;i<n-nonStart;i++)cand.push(i);
+ while(riskN-->0&&cand.length){st[cand.splice(ri(0,cand.length-1),1)[0]]="risk"}
+ var cur=-doneN-ri(0,1),out=[],prev=-99;
+ for(i=0;i<n;i++){
+  var s=st[i],pct=s=="done"?100:s=="track"?ri(55,90):s=="risk"?ri(25,60):ri(0,10);
+  cur+=ri(1,2);
+  var off=cur;
+  if(s=="done")off=Math.min(off,0); else if(s=="none")off=Math.max(off,1); else off=Math.max(off,0);
+  off=Math.max(off,prev);prev=off;
+  var d=new Date(today.getFullYear(),today.getMonth()+off,1);
+  var pool=OBJ[i].n.slice(),steps=[],k=ri(2,3);
+  while(k-->0)steps.push(pool.splice(ri(0,pool.length-1),1)[0]);
+  out.push({status:s,pct:pct,owner:OBJ[i].o[ri(0,OBJ[i].o.length-1)],target:MON[d.getMonth()]+" "+d.getFullYear(),steps:steps});
+ }
+ return out;
+}
+function summarize(c){
+ var sum=0,on=0,rk=0,dn=0;
+ c.forEach(function(x){sum+=x.pct;if(x.status=="track")on++;if(x.status=="risk")rk++;if(x.status=="done")dn++});
+ return "Overall "+Math.round(sum/c.length)+"% · "+dn+" done · "+on+" of "+c.length+" on track · "+rk+" at risk";
+}
+window.__gen={generate:generate,summarize:summarize,mulberry32:mulberry32};
+var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function render(seed){
+ var data=generate(seed,new Date()),list=document.getElementById("list");
+ list.innerHTML="";
+ data.forEach(function(c,i){
+  var o=OBJ[i],s=STATUS[c.status],el=document.createElement("div");
+  el.className="card";el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-expanded","false");
+  el.dataset.status=c.status;el.dataset.pct=c.pct;
+  el.innerHTML='<div class="row"><div class="check">'+CHECK+'</div><div class="txt"><h3></h3><p></p></div>'+
+  '<div class="meta"><div class="top"><span class="chip '+s[1]+'">'+s[0]+'</span><span class="own"></span></div>'+
+  '<div class="bar '+s[1]+'"><i><b style="width:'+c.pct+'%"></b></i><span>'+c.pct+'%</span></div>'+
+  '<div class="sub"><span>Target: '+c.target+'</span></div></div></div>'+
+  '<div class="panel"><strong>Next steps</strong><ul></ul></div>';
+  el.querySelector("h3").textContent=o.t;
+  el.querySelector(".txt p").textContent=o.d;
+  el.querySelector(".own").textContent=c.owner;
+  el.querySelector(".own").style.cssText="color:#4A5568;font-size:12px";
+  var ul=el.querySelector("ul");
+  c.steps.forEach(function(t){var li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
+  function tg(){var op=el.classList.toggle("open");el.setAttribute("aria-expanded",op)}
+  el.addEventListener("click",tg);
+  el.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();tg()}});
+  list.appendChild(el);
+ });
+ document.getElementById("summary").textContent=summarize(data);
+}
+document.getElementById("refresh").addEventListener("click",function(){render(Math.floor(Math.random()*4294967295))});
+render(20260614);
+})();
+</script>
+</body>
+</html>

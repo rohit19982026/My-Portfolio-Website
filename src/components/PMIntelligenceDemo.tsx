@@ -4,7 +4,10 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import {
   Brain,
+  Building2,
   Dices,
+  Layers,
+  Target,
   ExternalLink,
   LayoutDashboard,
   MousePointerClick,
@@ -16,20 +19,57 @@ import {
 import SectionHeading from "./ui/SectionHeading";
 
 /*
- * The dashboard in the window is a working copy of one I use day to day:
- * same layout, theme and logic. It lives as a static page in
- * /public/demos/program-overview and is embedded here. Everything inside it
+ * The dashboards in the window are working copies of ones I use day to day:
+ * same layout, theme and logic. Each lives as a static page in
+ * /public/demos/<name> and is embedded here. Everything inside it
  * is generated randomly in the browser. Nothing is read from any real client,
  * project, person or system.
  */
 
-const DEMO_SRC = "/demos/program-overview/index.html";
 const BORDER = "var(--color-card-border)";
 
-const TRY_THIS = [
-  { Icon: MousePointerClick, text: "Click a row on the roadmap" },
-  { Icon: Sparkles, text: "Open Account intelligence" },
-  { Icon: RefreshCw, text: "Press Refresh for a new data set" },
+// Three views, from the whole program down to one project's goals. Each one is
+// a static page under /public/demos, filled with randomly generated data.
+const DEMOS = [
+  {
+    id: "program",
+    label: "Program view",
+    hint: "All projects for one client",
+    Icon: Building2,
+    src: "/demos/program-overview/index.html",
+    title: "Program Overview",
+    tries: [
+      { Icon: MousePointerClick, text: "Click a row on the roadmap" },
+      { Icon: Sparkles, text: "Open Account intelligence" },
+      { Icon: RefreshCw, text: "Press Refresh for a new data set" },
+    ],
+  },
+  {
+    id: "project",
+    label: "Project view",
+    hint: "One project, in depth",
+    Icon: Layers,
+    src: "/demos/project-hub/index.html",
+    title: "Project Hub",
+    tries: [
+      { Icon: MousePointerClick, text: "Open each tab on the left" },
+      { Icon: Sparkles, text: "Look at health, budget and risks" },
+      { Icon: RefreshCw, text: "Press Refresh for a new data set" },
+    ],
+  },
+  {
+    id: "goals",
+    label: "Project goals",
+    hint: "What success looks like",
+    Icon: Target,
+    src: "/demos/project-objectives/index.html",
+    title: "Project Objectives",
+    tries: [
+      { Icon: MousePointerClick, text: "Click a goal to see next steps" },
+      { Icon: Sparkles, text: "Check status and progress" },
+      { Icon: RefreshCw, text: "Press Refresh for a new data set" },
+    ],
+  },
 ] as const;
 
 const STEPS = [
@@ -56,7 +96,10 @@ const STEPS = [
 ] as const;
 
 export default function PMIntelligenceDemo() {
-  const [loaded, setLoaded] = useState(false);
+  const [active, setActive] = useState(0);
+  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
+  const demo = DEMOS[active];
+  const isLoaded = !!loaded[demo.id];
 
   return (
     <section id="pm-demo" className="relative isolate overflow-hidden py-24 sm:py-28" style={{ background: "var(--color-surface)" }}>
@@ -72,8 +115,8 @@ export default function PMIntelligenceDemo() {
         />
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-xl text-[16px] leading-relaxed text-fg/70 sm:text-[17px]">
-            A working copy of the program dashboard I use as a PM. Same layout, same logic. Claude reads the sources and
-            writes the insights. Go ahead and use it.
+            Working copies of the dashboards I use as a PM: one for the whole program, one for a single project, one for
+            its goals. Same layout, same logic. Go ahead and use them.
           </p>
           <p className="inline-flex w-fit items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-4 py-2 text-[12.5px] text-fg/70">
             <Dices size={14} className="text-accent" aria-hidden />
@@ -81,10 +124,42 @@ export default function PMIntelligenceDemo() {
           </p>
         </div>
 
+        {/* ---- view switcher ---- */}
+        <div role="tablist" aria-label="Choose a dashboard view" className="mt-9 grid gap-2.5 sm:grid-cols-3">
+          {DEMOS.map((d, i) => {
+            const on = i === active;
+            return (
+              <button
+                key={d.id}
+                role="tab"
+                id={`demo-tab-${d.id}`}
+                aria-selected={on}
+                aria-controls="demo-panel"
+                onClick={() => setActive(i)}
+                className={`group flex min-h-14 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  on ? "border-transparent bg-accent shadow-lg" : "border-fg/15 bg-fg/[0.03] hover:border-accent/50 hover:bg-fg/[0.05]"
+                }`}
+                style={on ? { color: "var(--color-surface-alt)" } : undefined}
+              >
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${on ? "bg-white/20" : "bg-accent"}`}
+                  style={on ? undefined : { color: "var(--color-surface-alt)" }}
+                >
+                  <d.Icon size={18} aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-heading text-[15px] font-bold leading-tight">{d.label}</span>
+                  <span className={`block text-[12.5px] leading-snug ${on ? "opacity-80" : "text-fg/55"}`}>{d.hint}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* ---- try this ---- */}
-        <ul className="mt-9 flex flex-wrap items-center gap-2.5" aria-label="Things to try">
+        <ul className="mt-5 flex flex-wrap items-center gap-2.5" aria-label="Things to try">
           <li className="mr-1 font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-fg/45">Try</li>
-          {TRY_THIS.map(({ Icon, text }, i) => (
+          {demo.tries.map(({ Icon, text }, i) => (
             <li
               key={text}
               className="inline-flex items-center gap-2 rounded-full border border-fg/12 bg-fg/[0.03] py-1.5 pl-1.5 pr-4 text-[13px] text-fg/80"
@@ -115,6 +190,9 @@ export default function PMIntelligenceDemo() {
             }}
           />
           <div
+            id="demo-panel"
+            role="tabpanel"
+            aria-labelledby={`demo-tab-${demo.id}`}
             className="overflow-hidden rounded-2xl"
             style={{
               background: "var(--color-surface-alt)",
@@ -131,11 +209,11 @@ export default function PMIntelligenceDemo() {
               </span>
               <span className="mx-auto hidden min-w-0 flex-1 justify-center sm:flex">
                 <span className="truncate rounded-full bg-fg/[0.06] px-4 py-1 text-[12px] text-fg/55">
-                  Program Overview · interactive demo
+                  {demo.title} · interactive demo
                 </span>
               </span>
               <a
-                href={DEMO_SRC}
+                href={demo.src}
                 target="_blank"
                 rel="noopener"
                 className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full px-3 font-heading text-[11.5px] font-bold uppercase tracking-[0.1em] text-fg/70 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:ml-0"
@@ -148,7 +226,7 @@ export default function PMIntelligenceDemo() {
 
             {/* the page itself */}
             <div className="relative h-[76vh] min-h-[540px] max-h-[860px] bg-white">
-              {!loaded && (
+              {!isLoaded && (
                 <div aria-hidden className="absolute inset-0 z-10 flex flex-col gap-4 bg-[#eef1ef] p-6 motion-safe:animate-pulse">
                   <div className="h-16 rounded-2xl bg-white" />
                   <div className="h-40 rounded-2xl bg-white/80" />
@@ -161,10 +239,11 @@ export default function PMIntelligenceDemo() {
                 </div>
               )}
               <iframe
-                title="Program Overview demo dashboard (sample data)"
-                src={DEMO_SRC}
+                key={demo.id}
+                title={`${demo.title} demo dashboard (sample data)`}
+                src={demo.src}
                 loading="lazy"
-                onLoad={() => setLoaded(true)}
+                onLoad={() => setLoaded((l) => ({ ...l, [demo.id]: true }))}
                 className="block h-full w-full border-0"
               />
             </div>

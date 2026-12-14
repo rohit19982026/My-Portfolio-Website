@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>People Data Hub</title>
+<meta name="description" content="Sample project status dashboard for a fictional HR data project. All data is randomly generated in the browser.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="top-row">
+    <a class="brand" href="#overview" aria-label="People Data Hub, Intelligent Project Dashboard, overview">
+      <span class="logo"><svg viewBox="0 0 56 56" role="img" aria-label="Harborline monogram"><rect x="2" y="2" width="52" height="52" rx="14" fill="#0A183C"/><circle cx="23" cy="29" r="11" fill="none" stroke="#A5FECB" stroke-width="3.2"/><circle cx="34" cy="29" r="11" fill="none" stroke="#1ABC9C" stroke-width="3.2" opacity=".8"/><path d="M14 17h6M36 17h6" stroke="#E2F1EA" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="bt"><b>People Data Hub</b><small>Intelligent Project Dashboard</small></span>
+    </a>
+    <div class="top-act">
+      <span class="sample-pill d"><i aria-hidden="true"></i>Sample data · randomly generated</span>
+      <span id="asof" class="stamp"></span>
+      <button class="rf" id="rf-top" data-rf type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0014.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>Refresh</span></button>
+      <button class="ib" id="info" type="button" aria-expanded="false" aria-controls="infopop" aria-label="How this page updates">i</button>
+      <div class="pop" id="infopop" hidden>
+        <b>How this page updates</b>
+        <p>This is a demo with sample data only. Every name, date, number and note is randomly generated in your browser for a fictional client, Harborline Group.</p>
+        <p>Press Refresh to generate a new random set. Nothing is read from, or sent to, any outside system.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sample-strip"><span class="sample-pill"><i aria-hidden="true"></i>Sample data · randomly generated</span></div>
+  <nav class="nav" aria-label="Pages"></nav>
+</header>
+<main id="main">
+  <div id="view-overview"></div><div id="view-open" hidden></div><div id="view-discovery" hidden></div><div id="view-risks" hidden></div><div id="view-standup" hidden></div><div id="view-financials" hidden></div><div id="view-updates" hidden></div><div id="view-history" hidden></div>
+</main>
+</div>
+<script src="core.js"></script><script src="fin.js"></script><script src="gen.js"></script><script src="hub.js"></script>
+</body>
+</html>
