@@ -4,6 +4,7 @@ import Experience from "@/components/Experience";
 import CaseStudies from "@/components/CaseStudies";
 import Credentials from "@/components/Credentials";
 import ToolsBuilt from "@/components/ToolsBuilt";
+import PMIntelligenceDemo from "@/components/PMIntelligenceDemo";
 import DeliveryExposure from "@/components/DeliveryExposure";
 import Resume from "@/components/Resume";
 import Footer from "@/components/Footer";
@@ -19,6 +20,7 @@ export default function Home() {
       <CaseStudies />
       <Credentials />
       <ToolsBuilt />
+      <PMIntelligenceDemo />
       <DeliveryExposure />
       <Footer />
     </>
