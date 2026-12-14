@@ -16,11 +16,11 @@ const stats = [
 
 // The rhythm I keep on every program, from daily-to-quarterly.
 const rhythm = [
-  { Icon: CalendarDays, every: "Every week", what: "Status report, health color, risk review" },
-  { Icon: Repeat, every: "Every sprint", what: "Planning, demo, retrospective" },
-  { Icon: Receipt, every: "Every month", what: "Timecards, rates, billing, invoice check" },
-  { Icon: BarChart3, every: "Every quarter", what: "Business review with the client" },
-  { Icon: Siren, every: "As needed", what: "Change orders and escalations" },
+  { Icon: CalendarDays, every: "Every week", short: "Weekly", what: "Status report, health color, risk review", agent: true },
+  { Icon: Repeat, every: "Every sprint", short: "Each sprint", what: "Planning, demo, retrospective", agent: false },
+  { Icon: Receipt, every: "Every month", short: "Monthly", what: "Timecards, rates, billing, invoice check", agent: true },
+  { Icon: BarChart3, every: "Every quarter", short: "Quarterly", what: "Business review with the client", agent: false },
+  { Icon: Siren, every: "As needed", short: "As needed", what: "Change orders and escalations", agent: false },
 ] as const;
 
 const skills = [
@@ -107,7 +107,7 @@ function ValueBand() {
         </div>
 
         {/* RIGHT: the operating rhythm */}
-        <div>
+        <div className="flex flex-col">
           <motion.div {...rise()} className="flex items-end justify-between gap-4">
             <div>
               <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/55">
@@ -119,31 +119,44 @@ function ValueBand() {
               className="hidden shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold sm:inline-flex"
               style={{ background: `${VIOLET}26`, color: "#5B4FD6", border: `1px solid ${VIOLET}55` }}
             >
-              <Sparkles size={13} aria-hidden="true" /> Reports and checks run by agents
+              <Sparkles size={13} aria-hidden="true" /> Automated with Claude
             </span>
           </motion.div>
 
-          <ul className="mt-6 space-y-3">
+          <ul
+            className="mt-6 flex flex-1 flex-col overflow-hidden rounded-2xl"
+            style={{ border: "1px solid var(--color-card-border)", background: "var(--color-surface-alt)" }}
+          >
             {rhythm.map((r, i) => (
               <motion.li
-                key={r.every}
+                key={r.short}
                 {...rise(0.05 * i)}
-                className="flex items-center gap-4 rounded-2xl p-4 transition-colors duration-200 hover:bg-fg/[0.04]"
-                style={{ border: "1px solid var(--color-card-border)", background: "var(--color-card)" }}
+                className="flex flex-1 items-center gap-4 px-4 py-4 transition-colors duration-200 hover:bg-fg/[0.03] sm:px-5"
+                style={i > 0 ? { borderTop: "1px solid var(--color-card-border)" } : undefined}
               >
                 <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent"
+                  className="flex w-[112px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-accent px-3 py-1.5 font-heading text-[12px] font-bold"
                   style={{ color: "var(--color-surface-alt)" }}
                 >
-                  <r.Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+                  <r.Icon size={14} strokeWidth={2} aria-hidden="true" />
+                  {r.short}
                 </span>
-                <div className="min-w-0">
-                  <p className="font-heading text-[16px] font-bold leading-tight">{r.every}</p>
-                  <p className="mt-0.5 text-[14px] leading-snug text-fg/65">{r.what}</p>
-                </div>
+                <p className="min-w-0 flex-1 text-[14.5px] leading-snug text-fg/80">{r.what}</p>
+                {r.agent && (
+                  <span
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
+                    style={{ background: `${VIOLET}26`, color: "#5B4FD6" }}
+                    title="Run by agents"
+                  >
+                    <Sparkles size={14} aria-label="Run by agents" />
+                  </span>
+                )}
               </motion.li>
             ))}
           </ul>
+          <p className="mt-3 flex items-center gap-2 text-[12.5px] text-fg/55">
+            <Sparkles size={13} style={{ color: "#5B4FD6" }} aria-hidden="true" /> Agents run these routines
+          </p>
         </div>
       </div>
 

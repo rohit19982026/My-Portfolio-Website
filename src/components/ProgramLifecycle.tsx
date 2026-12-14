@@ -231,70 +231,96 @@ export default function ProgramLifecycle() {
         </h3>
       </motion.div>
 
-      {/* Desktop: bars that stretch across the phases they cover */}
-      <div className="mt-7 hidden grid-cols-5 gap-3 lg:grid">
-        {lanes.map((l, i) => (
-          <motion.div
-            key={l.title}
-            {...rise(i * 0.04)}
-            className="flex items-center gap-4 rounded-2xl px-5 py-4"
-            style={{
-              gridColumn: `${l.from} / ${l.to + 1}`,
-              background: "var(--color-surface-alt)",
-              border: "1px solid var(--color-card-border)",
-              borderLeft: "4px solid var(--color-accent)",
-            }}
-          >
-            <span
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent"
-              style={{ color: "var(--color-surface-alt)" }}
-            >
-              <l.Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="font-heading text-[16px] font-bold leading-tight text-fg">{l.title}</p>
-              <p className="mt-0.5 text-[13.5px] leading-snug text-fg/65">{l.detail}</p>
-            </div>
-          </motion.div>
-        ))}
-
-        <motion.div
-          {...rise(0.1)}
-          className="relative overflow-hidden rounded-2xl p-5"
-          style={{
-            gridColumn: `${aiLane.from} / ${aiLane.to + 1}`,
-            background: `linear-gradient(135deg, ${VIOLET}26, ${VIOLET}0D)`,
-            border: `1px solid ${VIOLET}66`,
-          }}
+      {/* Desktop: a roadmap grid. Phases run across the top, each duty is a bar
+          stretching over the phases it covers. */}
+      <motion.div
+        {...rise()}
+        className="mt-7 hidden overflow-hidden rounded-2xl lg:block"
+        style={{ background: "var(--color-surface-alt)", border: "1px solid var(--color-card-border)" }}
+      >
+        <div
+          className="grid grid-cols-[230px_1fr]"
+          style={{ background: "var(--color-card)", borderBottom: "1px solid var(--color-card-border)" }}
         >
-          <div className="flex items-center gap-4">
-            <span
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white"
-              style={{ background: VIOLET }}
-            >
-              <aiLane.Icon size={22} strokeWidth={1.75} aria-hidden="true" />
-            </span>
-            <div>
-              <p className="flex items-center gap-2 font-heading text-[18px] font-bold leading-tight text-fg">
-                {aiLane.title}
-                <Sparkles size={15} style={{ color: "#5B4FD6" }} aria-hidden="true" />
-              </p>
-              <p className="mt-0.5 text-[14px] leading-snug text-fg/70">{aiLane.detail}</p>
-            </div>
-          </div>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {aiLane.chips.map((c) => (
-              <li
-                key={c}
-                className="rounded-full bg-white/70 px-3 py-1 text-[12.5px] font-semibold text-fg/85"
-                style={{ border: `1px solid ${VIOLET}55` }}
+          <p className="flex items-center px-5 py-3 font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/55">
+            Runs alongside
+          </p>
+          <div className="grid grid-cols-5">
+            {phases.map((p, i) => (
+              <p
+                key={p.name}
+                className="px-3 py-3 font-heading text-[12px] font-bold text-fg/70"
+                style={{ borderLeft: "1px solid var(--color-card-border)" }}
               >
-                {c}
-              </li>
+                <span className="mr-1.5 text-accent">0{i + 1}</span>
+                {p.name}
+              </p>
             ))}
-          </ul>
-        </motion.div>
-      </div>
+          </div>
+        </div>
+
+        {[...lanes, aiLane].map((l) => {
+          const isAi = l.title === aiLane.title;
+          return (
+            <div
+              key={l.title}
+              className="group grid grid-cols-[230px_1fr] transition-colors duration-200 hover:bg-fg/[0.025]"
+              style={{
+                borderTop: "1px solid var(--color-card-border)",
+                background: isAi ? `${VIOLET}0F` : undefined,
+              }}
+            >
+              <div className="flex items-center gap-3 px-5 py-4">
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${isAi ? "text-white" : "bg-accent"}`}
+                  style={isAi ? { background: VIOLET } : { color: "var(--color-surface-alt)" }}
+                >
+                  <l.Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <p className="font-heading text-[15px] font-bold leading-tight text-fg">{l.title}</p>
+              </div>
+
+              <div className="relative grid grid-cols-5 items-center">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <span
+                    key={n}
+                    aria-hidden="true"
+                    className="h-full"
+                    style={{ gridColumn: n, gridRow: 1, borderLeft: "1px solid var(--color-card-border)" }}
+                  />
+                ))}
+                <div
+                  className={`relative z-10 my-3 rounded-xl px-4 py-3 shadow-sm transition-transform duration-200 group-hover:-translate-y-px ${
+                    isAi ? "text-white" : "bg-accent"
+                  }`}
+                  style={{
+                    gridColumn: `${l.from} / ${l.to + 1}`,
+                    gridRow: 1,
+                    margin: "12px 8px",
+                    ...(isAi
+                      ? { background: `linear-gradient(110deg, ${VIOLET}, #6F63E0)` }
+                      : { color: "var(--color-surface-alt)" }),
+                  }}
+                >
+                  <p className="text-[13.5px] font-medium leading-snug">{l.detail}</p>
+                  {isAi && (
+                    <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                      {aiLane.chips.map((c) => (
+                        <li
+                          key={c}
+                          className="rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-semibold text-white"
+                        >
+                          {c}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </motion.div>
 
       {/* Phones and tablets: stacked cards with a 5-step phase indicator */}
       <ul className="mt-6 space-y-3 lg:hidden">
