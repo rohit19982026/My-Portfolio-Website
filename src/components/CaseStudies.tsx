@@ -23,10 +23,9 @@ const EASE = [0.2, 0.7, 0.2, 1] as const;
 
 // three tones of foil per case, from the case colours
 const FOIL: Record<string, FoilPalette> = {
-  "platform-build": ["#d9ccff", "#b9a6f2", "#f0c6e6"],
-  migration: ["#fbe3b6", "#e9b66a", "#f0c0a0"],
-  scope: ["#c9efd2", "#9fcfae", "#c4dfd6"],
-  escalation: ["#cfe1ff", "#a7bdf0", "#d6dcee"],
+  "program-manager": ["#d9ccff", "#b9a6f2", "#f0c6e6"],
+  "portfolio-manager": ["#cfe1ff", "#a7bdf0", "#d6dcee"],
+  "project-manager": ["#fbe3b6", "#e9b66a", "#f0c0a0"],
 };
 const OPENED_KEY = "case-opened";
 const subscribeNever = () => () => {};
@@ -188,7 +187,7 @@ function CaseFile({ c, onNext, sealed }: { c: CaseStudy; onNext: () => void; sea
         {c.keep && (
           <p data-intro="wipe" data-d="11" className="mt-5 flex items-baseline gap-3">
             <span className="font-sans text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: MUTED }}>
-              What I&apos;d keep
+              The takeaway
             </span>
             <span className="font-signature text-[26px] leading-none" style={{ color: accentText }}>
               {c.keep}
@@ -354,18 +353,18 @@ export default function CaseStudies() {
           <div className="mb-9 sm:mb-12">
             <SectionHeading
               variant="sans"
-              eyebrow="Case studies"
+              eyebrow="Driving success"
               segments={[
-                { text: "A few", style: "fill" },
-                { text: "programs", style: "lime" },
-                { text: "I\u2019ve run", style: "fill" },
+                { text: "Driving", style: "fill" },
+                { text: "success", style: "lime" },
+                { text: "in practice", style: "fill" },
               ]}
               ink={INK}
               accent={BLUE}
               fontSize="clamp(2.1rem, 8.5vw, 3.5rem)"
             />
             <p data-flow="ink" className="mt-3 font-sans text-[15px] sm:text-[17px]" style={{ color: MUTED }}>
-              From my work at phData, a data and AI consulting firm, where I run client programs. Client names are left out.
+              Real situations from data and AI programs, and how a program, portfolio or project manager moves them forward. Client names are left out.
             </p>
           </div>
 
@@ -376,7 +375,7 @@ export default function CaseStudies() {
               role="tablist"
               aria-label="Case studies"
               onKeyDown={onTabKey}
-              className="grid scroll-mt-28 grid-cols-4 gap-1 rounded-2xl bg-white p-1.5"
+              className="grid scroll-mt-28 grid-cols-3 gap-1 rounded-2xl bg-white p-1.5"
               style={{ border: "1px solid rgba(13,13,31,0.08)", boxShadow: "0 12px 30px -26px rgba(40,30,120,.45)" }}
             >
               {caseStudies.map((cs, i) => {

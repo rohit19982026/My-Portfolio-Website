@@ -1,8 +1,8 @@
-// Case studies from real phData work. Client names, industries, systems,
-// figures and phData's internal tools stay out. An ending is only shown where
-// it has been confirmed. Cases 03 and 04 describe how Rohit handles situations
-// that come up across his programs, so they are written as "how I handle it",
-// not as one dated project.
+// Case studies drawn from real delivery retrospectives and playbooks. Client
+// names, company names, figures and internal tools stay out; a technology tag
+// is fine. Each case follows one role (program, portfolio, project manager)
+// and shows how that role moved a project forward. Endings are only stated
+// where a retrospective confirms them.
 
 export type OwnerKind = "me" | "eng" | "client" | "lead";
 export type CaseDiagramKind = "lanes" | "trade" | "fork" | "board";
@@ -30,110 +30,94 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: "platform-build",
+    id: "program-manager",
     number: "01",
-    tab: "Platform setup",
-    title: "Finding exposed sensitive data during a platform setup",
+    tab: "Program manager",
+    title: "Finding the real need behind a migration request",
     accent: "#6d3fe0",
     tint: "#f3efff",
-    chips: ["Enterprise client", "Cloud data platform"],
+    chips: ["Program manager", "Snowflake migration"],
     opening:
-      "A client had two linked projects with us. One set up the foundations of their cloud data platform, the system that will hold their company data. The other brought in data from several of their business systems.",
+      "A client asked for their older reports to be moved onto a new cloud data platform. The contract said to convert the SQL. What they really needed was reports their teams could trust.",
     challenge:
-      "I led both for the same leadership group. We didn't yet know what was already in the account, or who could see it.",
+      "The source data the client owned didn't arrive in time, and the problems showed up late in the plan. Fixing that data was out of scope. But hiding the gaps would have hurt the client more.",
     owners: [
-      { who: "Me", kind: "me", items: ["Plan and budget for both projects", "Risks and decisions", "Updates to their leadership"] },
-      { who: "Our engineers and architects", kind: "eng", items: ["How it was designed and built"] },
-      { who: "The client", kind: "client", items: ["Access in their own systems", "Knowing their business systems"] },
+      { who: "Program manager", kind: "me", items: ["Plan, status and risks", "Who owns what, in writing", "The extension conversation"] },
+      { who: "Delivery team", kind: "eng", items: ["Converting each report", "Proof for every result"] },
+      { who: "The client", kind: "client", items: ["Source data", "Testing and final sign-off"] },
     ],
+    stepsLabel: "What the program manager did",
     steps: [
-      "Before any design work, we mapped how the account was set up and who had access to what. That showed sensitive personal data with no masking. Anyone with access could read it.",
-      "I took it to their leadership at the next status meeting. We logged it as a decision and wrote it into the design document. How to protect the data was agreed before we built anything on top of it.",
-      "Some steps only the client could do in their own systems, like creating user accounts and system logins for our tools. I tracked those with an owner and a date, the same as our own tasks.",
-      "When an engineer moved off mid-project, the handover was finished before they left, and the replacement was already onboarding. I told the client in the same update, with what it meant for the timeline.",
+      "Wrote down who owns what before work began. The client owns source data, testing and sign-off. The team owns conversion and evidence. When a gap appeared, it already had an owner.",
+      "Showed the approach to the client's team early, and tried it on a small set first. Every report then went through the same checks and came with proof of its result.",
+      "When the source data fell short, wrote the problems up in plain words and moved the status to at risk, with reasons. Kept converting and recorded every gap, so the work never stopped.",
+      "Offered extra time on one condition: the client fixes the data by an agreed date. Said clearly that without it, full checking couldn't be promised.",
+      "Reported delivered, in testing, blocked and out of scope as separate counts every week. A big total never hid how deep the checks went.",
     ],
+    ending:
+      "The client agreed to the extension and gave the team their top score. Their product owner said hearing about blockers early mattered most. They kept the checking method for their next migration.",
+    keep: "Tell the truth early.",
     diagram: "lanes",
   },
   {
-    id: "migration",
+    id: "portfolio-manager",
     number: "02",
-    tab: "Migration",
-    title: "Getting a busy engineering team to keep Jira current",
-    accent: "#d97a00",
-    tint: "#fff4e2",
-    chips: ["Engineering team", "Platform migration"],
-    opening:
-      "A client was moving its data from one cloud data platform to another. Every week I reported progress to them, and those reports came from Jira, the team's task tracker.",
-    challenge:
-      "The tickets weren't kept up to date, so my reports couldn't show what was really done or stuck. When I raised it, the engineering lead pushed back. The team was stretched on the migration, and Jira felt like extra admin.",
-    owners: [
-      { who: "Me", kind: "me", items: ["Delivery", "Weekly reporting", "The client relationship"] },
-      { who: "Engineering lead", kind: "eng", items: ["Their team and how they worked"] },
-      { who: "The client", kind: "client", items: ["Access, data and approvals our work depended on"] },
-    ],
-    steps: [
-      "Instead of pushing harder, I asked the lead what was taking the team's time that wasn't engineering. The answer was status meetings.",
-      "So I offered a trade. If the team kept their tickets current, I'd produce the status reports from Jira and drop the meetings.",
-      "I built the tool myself with Google Apps Script and the Jira API. On a schedule, it pulls the open tickets, shows which ones block others and counts the days each has been stuck.",
-    ],
-    ending:
-      "Its reports replaced the weekly status meetings, and the engineers got that time back. Later, once they could see how long their work sat waiting on others, they asked me to track more.",
-    keep: "Give before you ask.",
-    diagram: "trade",
-  },
-  {
-    id: "scope",
-    number: "03",
-    tab: "Scope changes",
-    title: "Handling scope changes mid-project",
-    accent: "#1f9d4a",
-    tint: "#eaf8ec",
-    chips: ["Migrations", "Contracts"],
-    opening:
-      "Every program I run has a statement of work (SOW), the signed contract that lists what we'll deliver, by when and for how much. On migrations, the work sometimes turns out bigger than estimated when the deal was sold, and clients ask for more along the way.",
-    challenge:
-      "If we quietly absorb the extra work, the budget runs out before the job is done. If we just say no, the client stops trusting us. And some requests can't be built the way they're asked.",
-    owners: [
-      { who: "Me", kind: "me", items: ["The SOW", "The budget", "The client relationship"] },
-      { who: "Our architects", kind: "eng", items: ["Estimates, which I review with them before the SOW is signed"] },
-      { who: "Our leadership", kind: "lead", items: ["Deciding who covers a gap in the original estimate"] },
-    ],
-    stepsLabel: "How I handle it",
-    steps: [
-      "I check every new request against the SOW first. If it's in scope, we do it, with no back and forth.",
-      "If it's out of scope, I raise a change order: a short add-on to the contract with the extra cost and time written down. The client decides with the numbers in front of them, and I log the decision.",
-      "If engineering says a request isn't feasible as asked, we work out together what is possible. I take it to the client as options, not as a no.",
-      "When the gap comes from the original estimate, I take it to our engineering directors early, with the numbers. We agree who covers it before it becomes a problem, and I feed it back to sales so the next estimate is better.",
-    ],
-    ending:
-      "Going through these problems openly with client sponsors in our quarterly reviews has led to follow-on work and larger accounts.",
-    endingLabel: "What it's led to",
-    diagram: "fork",
-  },
-  {
-    id: "escalation",
-    number: "04",
-    tab: "Escalations",
-    title: "Keeping other programs moving during an escalation",
+    tab: "Portfolio manager",
+    title: "Giving one client a single view across many projects",
     accent: "#2563eb",
     tint: "#e9f0ff",
-    chips: ["Several programs at once", "Across time zones"],
+    chips: ["Portfolio manager", "Many projects, one client"],
     opening:
-      "I run several client programs at a time. Each one has its own engineering team, and I'm the one person shared across all of them.",
+      "One client had many projects running with us at the same time. Each had its own team, its own plan and its own status report.",
     challenge:
-      "When a client escalates, they're unhappy enough to take a problem to senior people and want it fixed now. It can take all of my time. The other programs still need their PM.",
+      "Their leaders kept asking the same two questions: where do things stand, and where is the money going. Each project answered a little differently, so the answers didn't add up.",
     owners: [
-      { who: "Me", kind: "me", items: ["Every client relationship", "Keeping all the programs on track"] },
-      { who: "Our engineers", kind: "eng", items: ["The fix for the escalated issue"] },
-      { who: "Other clients", kind: "client", items: ["Knowing where my time is going"] },
+      { who: "Portfolio manager", kind: "me", items: ["One communication plan", "Status and spend across projects", "Leadership meetings with the client"] },
+      { who: "Project managers and leads", kind: "eng", items: ["Plan and delivery for their own project"] },
+      { who: "Client sponsors", kind: "client", items: ["Setting priorities across projects"] },
     ],
-    stepsLabel: "How I handle it",
+    stepsLabel: "What the portfolio manager did",
     steps: [
-      "I work out which programs need me this week and which can run on their own routine. I tell those clients plainly where my time is going.",
-      "On the escalated program, I go to our engineers first to learn what we can actually do. Then I go back to the client with options and dates.",
-      "If we can't agree on a way forward, I bring in our engineering directors and leadership for a second view.",
-      "A weekly health check I built scores every program and posts the summary to Slack. If a quieter program starts to slip, I see it early.",
+      "Listed every project, who leads it, and how each one reports status and spend. Side by side, the differences were easy to see.",
+      "Agreed one communication plan with the account team and the project managers: what gets reported, how often, and who sees it.",
+      "Moved every project to the same status and budget format, and read them together before anything went to the client. Agents draft the reports, and a person checks each one before it goes out.",
+      "Tracked what depends on what across projects, and raised it before one project's delay became another's.",
+      "Ran the leadership meeting with the client's sponsors. Progress, risks and spend for every project came up in one conversation.",
     ],
+    ending: "Clients responded well to the clearer, steadier updates.",
+    endingLabel: "What it led to",
+    keep: "One account, one story.",
     diagram: "board",
+  },
+  {
+    id: "project-manager",
+    number: "03",
+    tab: "Project manager",
+    title: "Making client-side waits visible before they sink the timeline",
+    accent: "#d97a00",
+    tint: "#fff4e2",
+    chips: ["Project manager", "Snowflake and dbt"],
+    opening:
+      "A short project had to put a first dashboard into production and hand a new data model to the client's own developer. Both needed access, roles and approvals from the client's side.",
+    challenge:
+      "Each wait was small on its own: tool access, database roles, a change request for production. Together they ate the time the team needed to build and test.",
+    owners: [
+      { who: "Project manager", kind: "me", items: ["Daily stand-ups and weekly status", "A record of every wait", "Escalating early"] },
+      { who: "Delivery team", kind: "eng", items: ["Building and testing"] },
+      { who: "The client", kind: "client", items: ["Access, roles and change approvals"] },
+    ],
+    stepsLabel: "What the project manager did",
+    steps: [
+      "Logged each wait as it happened: what it was, who owned it, and how many days it had been open. Facts only, no blame.",
+      "Put the waits in the weekly status report next to the delivery plan, so the client's leaders could see what the delay cost in build and test time.",
+      "Called out open dependencies at daily stand-ups, like the production change number and the right test data, so both teams heard them at the same time.",
+      "When a plan changed late, such as switching the data model, wrote down what the rework cost and why.",
+      "Closed with a blameless retrospective that paired every wait with a better practice, so the next project doesn't pay the same cost.",
+    ],
+    ending:
+      "Get access and environment readiness signed off before kickoff. Raise the production change request in week one. Agree who owns test data. Plan around the client's month-end and freeze dates.",
+    endingLabel: "What to do from day one",
+    keep: "Write the wait down.",
+    diagram: "trade",
   },
 ];
