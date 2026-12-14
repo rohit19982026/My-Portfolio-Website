@@ -1,7 +1,6 @@
 import Hero from "@/components/Hero";
 import Marquee from "@/components/ui/Marquee";
 import Experience from "@/components/Experience";
-import CaseStudies from "@/components/CaseStudies";
 import Credentials from "@/components/Credentials";
 import ToolsBuilt from "@/components/ToolsBuilt";
 import PMIntelligenceDemo from "@/components/PMIntelligenceDemo";
@@ -17,7 +16,6 @@ export default function Home() {
       <Marquee items={skillMarqueeItems} variant="lime" tilt />
       <Resume />
       <Experience />
-      <CaseStudies />
       <Credentials />
       <ToolsBuilt />
       <PMIntelligenceDemo />
