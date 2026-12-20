@@ -1,22 +1,27 @@
 import Hero from "@/components/Hero";
 import Work from "@/components/Work";
+import HowIRun from "@/components/HowIRun";
 import PMIntelligenceDemo from "@/components/PMIntelligenceDemo";
+import Resume from "@/components/Resume";
 import Experience from "@/components/Experience";
 import Credentials from "@/components/Credentials";
+import DeliveryExposure from "@/components/DeliveryExposure";
 import Footer from "@/components/Footer";
 
-// Six blocks, in the order a hiring manager asks: who, what came of it, can I
-// see it, where, is it verified, how do I reach you. Older sections (case
-// studies, tools built, the journey landscape, the lifecycle and stack cards)
-// stay in the repo but are off the page.
+// Order: who, what came of it, how, try it, resume, where, credentials, stack,
+// contact. Every image and diagram from the earlier page is still here. The
+// case studies and tools-built sections stay switched off (components kept).
 export default function Home() {
   return (
     <>
       <Hero />
       <Work />
+      <HowIRun />
       <PMIntelligenceDemo />
+      <Resume />
       <Experience />
       <Credentials />
+      <DeliveryExposure />
       <Footer />
     </>
   );

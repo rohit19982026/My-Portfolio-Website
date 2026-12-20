@@ -169,7 +169,7 @@ export default function Resume() {
     <section id="resume" data-flow="sheet" className="relative overflow-hidden py-14 bg-surface border-t-2 border-fg/10 sm:py-24">
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         <SectionHeading
-          eyebrow="01 / RESUME & GITHUB"
+          eyebrow="RESUME & GITHUB"
           segments={[
             { text: "Resume", style: "fill" },
             { text: "and GitHub.", style: "lime" },

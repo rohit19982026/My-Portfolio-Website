@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
+import Script from "next/script";
 import { useState, type CSSProperties } from "react";
 import { BadgeCheck, Download, Eye, Mail, MapPin } from "lucide-react";
 import HeroPortrait from "./HeroPortrait";
@@ -9,6 +10,23 @@ import { credentials, hero, links } from "@/lib/content";
 
 /** Intro stagger slot (see `data-intro` in globals.css). */
 const D = (n: number) => ({ "--d": n }) as CSSProperties;
+
+// Credly's public badge embed: embed.js swaps each div for a 150x270 iframe.
+function CredlyBadge({ badgeId }: { badgeId: string }) {
+  return (
+    <div className="inline-flex shrink-0 flex-col items-center gap-2 rounded-2xl border border-card-border bg-card p-3">
+      <p className="whitespace-nowrap font-heading text-[9px] font-bold uppercase tracking-[0.14em] text-accent">
+        Verified Credential
+      </p>
+      <div
+        data-iframe-width="150"
+        data-iframe-height="270"
+        data-share-badge-id={badgeId}
+        data-share-badge-host="https://www.credly.com"
+      />
+    </div>
+  );
+}
 
 /*
  * The first screen answers what a hiring manager asks first, in order:
@@ -36,24 +54,17 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:pt-14">
-        <div className="grid items-center gap-x-12 lg:grid-cols-[1.35fr_0.65fr]">
-          <div>
-            <div className="flex items-center gap-4">
-              {/* phones and tablets: a small portrait beside the role line */}
-              <div data-intro="arch" className="relative aspect-[5/7] w-[68px] shrink-0 sm:w-[84px] lg:hidden">
-                <HeroPortrait />
-              </div>
-              <p
-                data-intro="wipe"
-                style={D(0)}
-                className="font-heading text-[12px] font-bold uppercase tracking-[0.16em] text-accent sm:text-[13px]"
-              >
-                {hero.role}
-              </p>
-            </div>
-
-            <h1 id="hero-name" className="mt-4 font-sans font-extrabold leading-[1.02] tracking-[-0.04em] text-fg lg:mt-5">
-              <span className="intro-line" style={{ fontSize: "clamp(2.5rem, 7vw, 4.6rem)" }}>
+        <div className="grid grid-cols-[1fr_0.95fr] items-center gap-x-4 sm:gap-x-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-x-14">
+          <div className="col-start-1 row-start-1 lg:self-end">
+            <p
+              data-intro="wipe"
+              style={D(0)}
+              className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-accent sm:text-[13px]"
+            >
+              {hero.role}
+            </p>
+            <h1 id="hero-name" className="mt-3 font-sans font-extrabold leading-[1.02] tracking-[-0.04em] text-fg lg:mt-5">
+              <span className="intro-line" style={{ fontSize: "clamp(2rem, 8.5vw, 4.6rem)" }}>
                 <span data-intro="rise" style={D(1)}>
                   {hero.name}
                   <span data-intro="stamp" style={D(4)} className="text-lime">
@@ -62,11 +73,21 @@ export default function Hero() {
                 </span>
               </span>
             </h1>
+          </div>
 
+          {/* the arch portrait, full size */}
+          <div
+            data-intro="arch"
+            className="relative col-start-2 row-start-1 aspect-[5/7] w-full max-w-[460px] justify-self-end lg:row-span-2"
+          >
+            <HeroPortrait />
+          </div>
+
+          <div className="col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-2">
             <p
               data-intro="wipe"
               style={D(3)}
-              className="mt-5 max-w-[620px] text-[18px] leading-[1.55] text-fg/75 sm:text-[21px]"
+              className="mt-5 max-w-[620px] text-[17px] leading-[1.55] text-fg/75 sm:text-[21px]"
             >
               {hero.pitch}
             </p>
@@ -124,11 +145,14 @@ export default function Hero() {
                 {links.location}
               </li>
             </ul>
-          </div>
 
-          {/* laptops and up: the arch portrait */}
-          <div data-intro="arch" className="relative hidden aspect-[5/7] w-full max-w-[340px] justify-self-end lg:block">
-            <HeroPortrait />
+            <div data-intro="wipe" style={D(7)} className="mt-6 flex flex-wrap items-start gap-3">
+              <p className="basis-full font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-fg/55">
+                My certification credentials via Credly
+              </p>
+              <CredlyBadge badgeId="a388e87c-806c-4686-ad52-6b0703386abe" />
+              <CredlyBadge badgeId="dbedad99-3dcb-4d10-b727-53574049235d" />
+            </div>
           </div>
         </div>
 
@@ -138,7 +162,7 @@ export default function Hero() {
             <div
               key={s.label}
               data-intro="wipe"
-              style={D(7 + i)}
+              style={D(8 + i)}
               className={`flex flex-col-reverse justify-end p-5 sm:p-6 ${i % 2 === 1 ? "border-l border-card-border" : ""} ${
                 i > 1 ? "border-t border-card-border lg:border-t-0" : ""
               } ${i === 2 ? "lg:border-l" : ""}`}
@@ -151,6 +175,8 @@ export default function Hero() {
           ))}
         </dl>
       </div>
+
+      <Script src="https://cdn.credly.com/assets/utilities/embed.js" strategy="lazyOnload" />
 
       <AnimatePresence>
         {previewOpen && (

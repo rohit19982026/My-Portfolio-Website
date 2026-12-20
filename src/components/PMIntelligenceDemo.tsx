@@ -1,9 +1,22 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useState } from "react";
-import { Building2, Dices, Layers, Target, ExternalLink, MousePointerClick, RefreshCw, Sparkles } from "lucide-react";
+import {
+  Brain,
+  Building2,
+  Dices,
+  Layers,
+  Target,
+  ExternalLink,
+  LayoutDashboard,
+  MousePointerClick,
+  Plug,
+  RefreshCw,
+  Sparkles,
+  Wand2,
+} from "lucide-react";
 import SectionTitle from "./ui/SectionTitle";
-import Reveal from "./ui/Reveal";
 import { demo as copy } from "@/lib/content";
 
 /*
@@ -60,6 +73,28 @@ const DEMOS = [
   },
 ] as const;
 
+const STEPS = [
+  {
+    Icon: Plug,
+    title: "Connect",
+    line: "Chat, email, calendar, meeting notes, finance and staffing data.",
+  },
+  {
+    Icon: Wand2,
+    title: "Apply skills",
+    line: "Reusable playbooks for health scoring, burn checks, risk triage and status wording.",
+  },
+  {
+    Icon: Brain,
+    title: "Claude reasons",
+    line: "Reads the evidence, spots the gaps, drafts the update and cites its source.",
+  },
+  {
+    Icon: LayoutDashboard,
+    title: "One dashboard",
+    line: "Roadmap, people, risks and plans on one page I can filter, question and act on.",
+  },
+] as const;
 
 export default function PMIntelligenceDemo() {
   const [active, setActive] = useState(0);
@@ -68,7 +103,7 @@ export default function PMIntelligenceDemo() {
   const isLoaded = !!loaded[demo.id];
 
   return (
-    <section id="pm-demo" aria-labelledby="demo-title" className="relative isolate overflow-hidden bg-surface-alt py-20 sm:py-24">
+    <section id="pm-demo" aria-labelledby="demo-title" className="relative isolate overflow-hidden bg-surface py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* ---- heading ---- */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -131,7 +166,13 @@ export default function PMIntelligenceDemo() {
         </ul>
 
         {/* ---- the dashboard, in a window ---- */}
-        <Reveal className="relative mt-5">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="relative mt-5"
+        >
           <div
             aria-hidden
             className="pointer-events-none absolute -inset-x-4 -inset-y-10 -z-10 opacity-70 blur-3xl sm:-inset-x-10"
@@ -205,13 +246,33 @@ export default function PMIntelligenceDemo() {
           <p className="mt-1 text-center text-[12.5px] text-accent sm:hidden">
             Best on a larger screen. Tap Full screen for more room.
           </p>
-        </Reveal>
+        </motion.div>
 
-        {/* ---- how it works, in one line ---- */}
-        <p className="mx-auto mt-8 flex max-w-3xl items-start gap-3 text-[14.5px] leading-relaxed text-fg/65">
-          <Sparkles size={18} className="mt-[3px] shrink-0 text-accent" aria-hidden />
-          {copy.how}
-        </p>
+        {/* ---- how it works ---- */}
+        <div className="mt-20">
+          <p className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-accent">How it works</p>
+          <h3 className="mt-3 max-w-xl font-heading text-[22px] font-bold leading-snug text-fg sm:text-[26px]">
+            From scattered updates to one page you can trust.
+          </h3>
+          <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map(({ Icon, title, line }, i) => (
+              <li key={title} className="relative pt-9">
+                <span aria-hidden className="absolute left-0 right-0 top-[15px] h-px bg-fg/15 lg:block" />
+                <span
+                  className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-accent font-heading text-[13px] font-bold"
+                  style={{ color: "var(--color-surface)" }}
+                >
+                  {i + 1}
+                </span>
+                <span className="flex items-center gap-2.5">
+                  <Icon size={20} className="text-accent" aria-hidden />
+                  <span className="font-heading text-[17px] font-bold text-fg">{title}</span>
+                </span>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-fg/65">{line}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

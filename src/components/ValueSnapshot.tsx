@@ -33,7 +33,7 @@ const aiTools = ["Claude & Claude Code", "Glean agents", "n8n", "MCP", "Jira RES
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-function ValueBand() {
+function ValueBand({ showStats }: { showStats: boolean }) {
   const reduce = useReducedMotion();
   const rise = (delay = 0) =>
     reduce
@@ -77,8 +77,8 @@ function ValueBand() {
             {...rise(0.05)}
             className="mt-5 font-heading text-[32px] font-bold leading-[1.08] tracking-[-0.02em] sm:text-[44px]"
           >
-            Senior ownership of enterprise data and AI programs,{" "}
-            <span className="text-accent">with an AI-run PMO behind it.</span>
+            How I keep four or five programs{" "}
+            <span className="text-accent">on track at once.</span>
           </motion.h2>
 
           <motion.p {...rise(0.1)} className="mt-5 max-w-[520px] text-[16px] leading-[1.65] text-fg/70">
@@ -86,6 +86,7 @@ function ValueBand() {
             built handle the reporting, so leaders get a clear answer instead of a status chase.
           </motion.p>
 
+          {showStats && (
           <motion.dl
             style={{ borderColor: "var(--color-card-border)" }}
             {...rise(0.15)}
@@ -104,6 +105,7 @@ function ValueBand() {
               </div>
             ))}
           </motion.dl>
+          )}
         </div>
 
         {/* RIGHT: the operating rhythm */}
@@ -197,10 +199,11 @@ function ValueBand() {
   );
 }
 
-export default function ValueSnapshot() {
+/** `showStats` is off on the home page, where the hero already shows the numbers. */
+export default function ValueSnapshot({ showStats = true }: { showStats?: boolean }) {
   return (
     <div className="space-y-14 sm:space-y-16">
-      <ValueBand />
+      <ValueBand showStats={showStats} />
       <ProgramLifecycle />
     </div>
   );

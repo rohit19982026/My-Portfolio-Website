@@ -9,6 +9,7 @@ export const navLinks = [
   { label: "Demo", href: "#pm-demo" },
   { label: "Experience", href: "#experience" },
   { label: "Credentials", href: "#credentials" },
+  { label: "Stack", href: "#stack" },
   { label: "Contact", href: "#contact" },
 ];
 
