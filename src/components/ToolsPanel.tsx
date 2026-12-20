@@ -38,7 +38,7 @@ export default function ToolsPanel() {
           <h3
             id="tools-panel-title"
             className="mt-4 font-sans font-extrabold leading-[1.1] tracking-[-0.03em]"
-            style={{ fontSize: "clamp(1.55rem, 5.2vw, 2.7rem)" }}
+            style={{ fontSize: "clamp(1.4rem, 4vw, 2rem)" }}
           >
             The tools I work with <span style={{ color: BLUE }}>every day</span>
             <span style={{ color: "#d7ff3f" }}>.</span>

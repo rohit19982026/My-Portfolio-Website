@@ -30,10 +30,10 @@ export default function Work() {
                 as="li"
                 key={a.key}
                 delay={i * 90}
-                className="flex flex-col rounded-2xl border border-card-border bg-surface-alt p-6 transition-shadow duration-300 hover:shadow-[0_18px_40px_-26px_rgba(13,13,15,0.4)] sm:p-7"
+                className="work-card flex flex-col rounded-2xl border border-card-border bg-surface-alt p-6 transition-[box-shadow,border-color] duration-300 hover:border-accent/30 hover:shadow-[0_18px_40px_-26px_rgba(13,13,15,0.4)] sm:p-7"
               >
                 <p className="flex items-center gap-2.5 font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-accent">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-surface-alt">
+                  <span className="wc-icon flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-surface-alt">
                     <Icon size={18} strokeWidth={2} aria-hidden />
                   </span>
                   {a.kicker}
@@ -43,8 +43,8 @@ export default function Work() {
                 </h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-fg/70">{a.body}</p>
                 <p className="mt-auto pt-5">
-                  <span className="flex items-start gap-2 rounded-xl bg-lime/70 px-3.5 py-2.5 text-[14px] font-semibold leading-snug text-ink">
-                    <ArrowRight size={16} className="mt-[2px] shrink-0" aria-hidden />
+                  <span className="flex items-start gap-2 rounded-xl bg-lime px-3.5 py-2.5 text-[14px] font-semibold leading-snug text-ink">
+                    <ArrowRight size={16} className="wc-arrow mt-[2px] shrink-0" aria-hidden />
                     {a.proof}
                   </span>
                 </p>

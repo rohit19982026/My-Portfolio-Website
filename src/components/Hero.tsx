@@ -5,6 +5,7 @@ import Script from "next/script";
 import { useState, type CSSProperties } from "react";
 import { BadgeCheck, Download, Eye, Mail, MapPin } from "lucide-react";
 import HeroPortrait from "./HeroPortrait";
+import CountUp from "./ui/CountUp";
 import ResumePreview from "./ResumePreview";
 import { credentials, hero, links } from "@/lib/content";
 
@@ -14,8 +15,8 @@ const D = (n: number) => ({ "--d": n }) as CSSProperties;
 // Credly's public badge embed: embed.js swaps each div for a 150x270 iframe.
 function CredlyBadge({ badgeId }: { badgeId: string }) {
   return (
-    <div className="inline-flex shrink-0 flex-col items-center gap-2 rounded-2xl border border-card-border bg-card p-3">
-      <p className="whitespace-nowrap font-heading text-[9px] font-bold uppercase tracking-[0.14em] text-accent">
+    <div className="credly-badge inline-flex shrink-0 flex-col items-center gap-2 rounded-2xl border border-card-border bg-card p-3 transition-transform duration-300 motion-safe:hover:-translate-y-1">
+      <p className="whitespace-nowrap font-heading text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
         Verified Credential
       </p>
       <div
@@ -98,11 +99,14 @@ export default function Hero() {
               style={D(4)}
               className="mt-7 grid max-w-[640px] grid-cols-2 gap-px overflow-hidden rounded-2xl border border-card-border bg-card-border sm:grid-cols-4"
             >
-              {hero.stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse justify-end bg-surface px-4 py-3.5 sm:px-4 sm:py-4">
-                  <dt className="mt-1.5 text-[12.5px] leading-snug text-fg/65">{s.label}</dt>
+              {hero.stats.map((s, i) => (
+                <div
+                  key={s.label}
+                  className="group flex flex-col-reverse justify-end bg-surface px-4 py-3.5 transition-colors duration-300 hover:bg-card sm:px-4 sm:py-4"
+                >
+                  <dt className="mt-1.5 text-balance text-[12.5px] leading-snug text-fg/65">{s.label}</dt>
                   <dd className="font-heading text-[26px] font-bold leading-none tracking-tight text-fg sm:text-[28px]">
-                    {s.value}
+                    <CountUp value={s.value} delay={650 + i * 120} />
                   </dd>
                 </div>
               ))}
@@ -112,9 +116,9 @@ export default function Hero() {
               <a
                 href={links.resume}
                 download={links.resumeFile}
-                className="inline-flex min-h-12 items-center gap-2 rounded-pill bg-lime px-6 font-heading text-[14px] font-bold text-ink transition hover:brightness-95 motion-safe:hover:-translate-y-0.5"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-pill bg-lime px-6 font-heading text-[14px] font-bold text-ink shadow-[0_10px_24px_-12px_rgba(180,220,0,0.9)] transition hover:brightness-95 motion-safe:hover:-translate-y-0.5"
               >
-                <Download size={16} aria-hidden /> Download resume
+                <Download size={16} aria-hidden className="transition-transform duration-300 motion-safe:group-hover:translate-y-0.5" /> Download resume
               </a>
               <button
                 type="button"
