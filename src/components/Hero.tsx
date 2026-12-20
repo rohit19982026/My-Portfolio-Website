@@ -166,8 +166,8 @@ export default function Hero() {
         </div>
 
         {/* verified badges, full size, below the first screen */}
-        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 rounded-2xl border border-card-border bg-surface px-5 py-5 sm:mt-12 sm:px-7">
-          <div className="min-w-[200px] flex-1">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 rounded-2xl border border-card-border bg-surface px-5 py-5 sm:mt-12 sm:justify-start sm:px-8">
+          <div className="max-w-[320px]">
             <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-accent">Verified on Credly</p>
             <p className="mt-1.5 max-w-[300px] text-[14.5px] leading-snug text-fg/70">
               Claude Certified Architect from Anthropic, and Professional Scrum Master from Scrum.org.

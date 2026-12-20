@@ -449,11 +449,11 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .flow-on .reveal:not(.is-in) { opacity: 0; translate: 0 14px; }
 
 /* Billing audit bars (components/Work.tsx), drawn to scale. When the panel is
-   first seen, the "before" bar fills, then the "after" bar shrinks from the
-   full 10 hours to its true share. */
+   first seen, the "before" bar fills to 10 hours, then the "after" bar grows
+   to its true, tiny share, so the gap reads at once. */
 .audit-before { transform-origin: left center; }
 .audit-after { transform-origin: left center; scale: var(--to, 0.05) 1; }
 .flow-on .audit .audit-before { transition: scale 0.9s var(--ease-signature) 0.15s; }
-.flow-on .audit .audit-after { transition: scale 1.5s cubic-bezier(0.65, 0, 0.25, 1) 1s; }
+.flow-on .audit .audit-after { transition: scale 0.7s var(--ease-signature) 1.1s; }
 .flow-on .audit:not(.is-in) .audit-before { scale: 0 1; }
-.flow-on .audit:not(.is-in) .audit-after { scale: 1 1; }
+.flow-on .audit:not(.is-in) .audit-after { scale: 0 1; }
