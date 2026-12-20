@@ -29,7 +29,7 @@ export const hero = {
   role: "Technical Project Manager · Data & AI",
   // One sentence a hiring manager can repeat to someone else.
   pitch:
-    "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses to cut the admin.",
+    "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
   stats: [
     { value: "6+", label: "years in IT delivery" },
     { value: "4–5", label: "programs at once, $500K–$2M each" },
@@ -53,7 +53,7 @@ export const work = {
       kicker: "Delivery",
       title: "Data migrations, kickoff to go-live",
       body: "My programs move clients' legacy systems to Snowflake and AWS, and their reporting to Tableau and Sigma. I own scope, timeline and budget through to production. Engineering leads own the design; I run the plan, the risks and the dependencies.",
-      proof: "Run in Agile sprints or a hybrid sprint-and-milestone plan, whichever fits the client.",
+      proof: "Engineers on my programs build with Claude Code and Snowflake Cortex Code.",
     },
     {
       key: "clients",

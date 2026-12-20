@@ -1,9 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useState } from "react";
 import { Building2, Dices, Layers, Target, ExternalLink, MousePointerClick, RefreshCw, Sparkles } from "lucide-react";
 import SectionTitle from "./ui/SectionTitle";
+import Reveal from "./ui/Reveal";
 import { demo as copy } from "@/lib/content";
 
 /*
@@ -131,13 +131,7 @@ export default function PMIntelligenceDemo() {
         </ul>
 
         {/* ---- the dashboard, in a window ---- */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="relative mt-5"
-        >
+        <Reveal className="relative mt-5">
           <div
             aria-hidden
             className="pointer-events-none absolute -inset-x-4 -inset-y-10 -z-10 opacity-70 blur-3xl sm:-inset-x-10"
@@ -211,7 +205,7 @@ export default function PMIntelligenceDemo() {
           <p className="mt-1 text-center text-[12.5px] text-accent sm:hidden">
             Best on a larger screen. Tap Full screen for more room.
           </p>
-        </motion.div>
+        </Reveal>
 
         {/* ---- how it works, in one line ---- */}
         <p className="mx-auto mt-8 flex max-w-3xl items-start gap-3 text-[14.5px] leading-relaxed text-fg/65">

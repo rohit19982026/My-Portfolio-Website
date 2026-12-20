@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rohit Kumar Singh — Technical Project Manager, Data & AI",
     description:
-      "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses to cut the admin.",
+      "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
     type: "website",
     locale: "en_US",
   },
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Rohit Kumar Singh — Technical Project Manager, Data & AI",
     description:
-      "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses to cut the admin.",
+      "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
   },
 };
 
