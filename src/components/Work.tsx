@@ -47,7 +47,7 @@ export default function Work() {
                     <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/45">Result</p>
                     <p className="mt-1.5 flex items-start gap-2 text-[15px] font-semibold leading-snug text-fg">
                       <ArrowRight size={16} strokeWidth={2.4} className="wc-arrow mt-[3px] shrink-0 text-accent" aria-hidden />
-                      {a.proof}
+                      {a.proof.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2")}
                     </p>
                   </div>
                 </div>

@@ -171,7 +171,6 @@ export default function ProgramLifecycle() {
         />
 
         {phases.map((p, i) => {
-          const last = i === phases.length - 1;
           return (
             <motion.li
               key={p.name}
@@ -182,9 +181,9 @@ export default function ProgramLifecycle() {
               <div className="flex items-center justify-between">
                 <span
                   className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-2xl ${
-                    last ? "bg-lime text-ink" : "bg-accent"
+                    "bg-accent"
                   }`}
-                  style={last ? undefined : { color: "var(--color-surface-alt)" }}
+                  style={{ color: "var(--color-surface-alt)" }}
                 >
                   <p.Icon size={24} strokeWidth={1.75} aria-hidden="true" />
                 </span>
@@ -212,7 +211,7 @@ export default function ProgramLifecycle() {
                     <Sparkles size={12} aria-hidden="true" /> Agent-assisted
                   </span>
                 )}
-                <p className="rounded-xl bg-lime px-3 py-2 text-[13px] font-bold leading-snug text-ink">
+                <p className="border-t border-card-border pt-3 text-[13.5px] font-bold leading-snug text-accent">
                   <span aria-hidden="true">→ </span>
                   {p.result}
                 </p>
@@ -290,13 +289,13 @@ export default function ProgramLifecycle() {
                 ))}
                 <div
                   className={`relative z-10 my-3 rounded-xl px-4 py-3 transition-transform duration-200 group-hover:-translate-y-px ${
-                    isAi ? "" : "border border-accent/20 bg-accent/[0.07] text-fg"
+                    isAi ? "" : "border border-accent/20 text-fg"
                   }`}
                   style={{
                     gridColumn: `${l.from} / ${l.to + 1}`,
                     gridRow: 1,
                     margin: "12px 8px",
-                    ...(isAi ? { background: "var(--color-lime)", color: "var(--color-ink)" } : { boxShadow: "inset 3px 0 0 var(--color-accent)" }),
+                    ...(isAi ? { background: "var(--color-lime)", color: "var(--color-ink)" } : { boxShadow: "inset 3px 0 0 var(--color-accent)", background: "color-mix(in srgb, var(--color-accent) 7%, var(--color-surface-alt))" }),
                   }}
                 >
                   <p className="text-[13.5px] font-medium leading-snug">{l.detail}</p>

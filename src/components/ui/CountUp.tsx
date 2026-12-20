@@ -50,8 +50,11 @@ export default function CountUp({
   }, [value, delay, duration]);
 
   return (
-    <span ref={ref} className={`tabular-nums ${className}`}>
-      {value}
-    </span>
+    <>
+      <span className="sr-only">{value}</span>
+      <span ref={ref} aria-hidden className={`tabular-nums ${className}`}>
+        {value}
+      </span>
+    </>
   );
 }
