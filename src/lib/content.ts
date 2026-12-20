@@ -4,12 +4,12 @@
  * on the site. Nothing is rounded up.
  */
 
-// In page order: proof, history, method, demo, credentials, contact.
+// In page order: proof, history, demo, method, credentials, contact.
 export const navLinks = [
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "How I work", href: "#how" },
   { label: "Demo", href: "#pm-demo" },
+  { label: "How I work", href: "#how" },
   { label: "Credentials", href: "#credentials" },
   { label: "Contact", href: "#contact" },
 ];
