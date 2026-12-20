@@ -5,7 +5,7 @@
    for the section's own sheet effect.) */
 
 .cl {
-  --gx: clamp(20px, 5vw, 84px);
+  --gx: max(clamp(20px, 5vw, 84px), calc((100vw - 72rem) / 2 + 1.5rem));
   --ink: #0d0d0f;
   --paper: #efeee8;
   --lime: #d7ff3f;

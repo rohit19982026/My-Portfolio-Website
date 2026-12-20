@@ -24,14 +24,14 @@ export default function ToolsPanel() {
       className="rounded-[1.75rem] p-5 sm:rounded-[2rem] sm:p-10"
       style={{
         background: "#fffefd",
-        border: "1px solid rgba(40,30,90,0.07)",
-        boxShadow: "0 28px 50px -34px rgba(110,90,200,0.4)",
+        border: "1px solid rgba(13,13,15,0.09)",
+        boxShadow: "0 18px 40px -32px rgba(13,13,15,0.35)",
         color: INK,
       }}
     >
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
         <div className="min-w-0 flex-1 basis-[22rem]">
-          <p className="flex items-center gap-4 font-sans text-[11px] font-semibold uppercase tracking-[0.28em]" style={{ color: "#4a4766" }}>
+          <p className="flex items-center gap-4 font-sans text-[11px] font-semibold uppercase tracking-[0.28em]" style={{ color: "#5f6477" }}>
             Tools I use daily
             <span aria-hidden className="h-[3px] w-12 rounded-full" style={{ background: BLUE }} />
           </p>
@@ -43,7 +43,7 @@ export default function ToolsPanel() {
             The tools I work with <span style={{ color: BLUE }}>every day</span>
             <span style={{ color: "#d7ff3f" }}>.</span>
           </h3>
-          <p className="mt-3 max-w-3xl font-sans leading-relaxed" style={{ color: "#6b6880", fontSize: "clamp(0.88rem, 2.6vw, 1.15rem)" }}>
+          <p className="mt-3 max-w-3xl font-sans leading-relaxed" style={{ color: "#5f6477", fontSize: "clamp(0.88rem, 2.6vw, 1.15rem)" }}>
             The platforms I plan, track, build and report in.
           </p>
         </div>
@@ -54,7 +54,7 @@ export default function ToolsPanel() {
           <li
             key={t.name}
             className="flex flex-col items-center justify-start gap-2 rounded-2xl px-1.5 pb-3 pt-3 text-center sm:gap-3 sm:pb-4 sm:pt-4"
-            style={{ background: "#fcfbfa", border: "1px solid rgba(40,30,90,0.07)" }}
+            style={{ background: "#fcfbfa", border: "1px solid rgba(13,13,15,0.08)" }}
           >
             <Image
               src={t.src}

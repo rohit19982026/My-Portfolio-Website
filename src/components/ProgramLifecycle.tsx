@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const VIOLET = "#8B7FF0";
 
 // The five phases every program moves through, and what I own in each.
 // Kept short on purpose: three actions and one result per phase.
@@ -142,7 +141,7 @@ export default function ProgramLifecycle() {
       : {
           initial: { opacity: 0, y: 18 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: "-60px" },
+          viewport: { once: true, margin: "0px" },
           transition: { duration: 0.55, ease: EASE, delay },
         };
 
@@ -208,7 +207,7 @@ export default function ProgramLifecycle() {
                 {p.ai && (
                   <span
                     className="mb-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-semibold"
-                    style={{ background: `${VIOLET}22`, color: "#5B4FD6", border: `1px solid ${VIOLET}55` }}
+                    style={{ background: "var(--color-lime)", color: "var(--color-ink)" }}
                   >
                     <Sparkles size={12} aria-hidden="true" /> Agent-assisted
                   </span>
@@ -267,13 +266,13 @@ export default function ProgramLifecycle() {
               className="group grid grid-cols-[230px_1fr] transition-colors duration-200 hover:bg-fg/[0.025]"
               style={{
                 borderTop: "1px solid var(--color-card-border)",
-                background: isAi ? `${VIOLET}0F` : undefined,
+                background: isAi ? "color-mix(in srgb, var(--color-lime) 10%, transparent)" : undefined,
               }}
             >
               <div className="flex items-center gap-3 px-5 py-4">
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${isAi ? "text-white" : "bg-accent"}`}
-                  style={isAi ? { background: VIOLET } : { color: "var(--color-surface-alt)" }}
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${isAi ? "" : "bg-accent"}`}
+                  style={isAi ? { background: "var(--color-lime)", color: "var(--color-ink)" } : { color: "var(--color-surface-alt)" }}
                 >
                   <l.Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                 </span>
@@ -290,16 +289,14 @@ export default function ProgramLifecycle() {
                   />
                 ))}
                 <div
-                  className={`relative z-10 my-3 rounded-xl px-4 py-3 shadow-sm transition-transform duration-200 group-hover:-translate-y-px ${
-                    isAi ? "text-white" : "bg-accent"
+                  className={`relative z-10 my-3 rounded-xl px-4 py-3 transition-transform duration-200 group-hover:-translate-y-px ${
+                    isAi ? "" : "border border-accent/20 bg-accent/[0.07] text-fg"
                   }`}
                   style={{
                     gridColumn: `${l.from} / ${l.to + 1}`,
                     gridRow: 1,
                     margin: "12px 8px",
-                    ...(isAi
-                      ? { background: `linear-gradient(110deg, ${VIOLET}, #6F63E0)` }
-                      : { color: "var(--color-surface-alt)" }),
+                    ...(isAi ? { background: "var(--color-lime)", color: "var(--color-ink)" } : { boxShadow: "inset 3px 0 0 var(--color-accent)" }),
                   }}
                 >
                   <p className="text-[13.5px] font-medium leading-snug">{l.detail}</p>
@@ -308,7 +305,7 @@ export default function ProgramLifecycle() {
                       {aiLane.chips.map((c) => (
                         <li
                           key={c}
-                          className="rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-semibold text-white"
+                          className="rounded-full bg-black/10 px-2.5 py-0.5 text-[12px] font-semibold"
                         >
                           {c}
                         </li>
@@ -333,14 +330,14 @@ export default function ProgramLifecycle() {
               className="rounded-2xl p-4"
               style={
                 isAi
-                  ? { background: `linear-gradient(135deg, ${VIOLET}26, ${VIOLET}0D)`, border: `1px solid ${VIOLET}66` }
+                  ? { background: "color-mix(in srgb, var(--color-lime) 16%, var(--color-surface-alt))", border: "1px solid color-mix(in srgb, var(--color-lime) 70%, transparent)" }
                   : { background: "var(--color-surface-alt)", border: "1px solid var(--color-card-border)" }
               }
             >
               <div className="flex items-start gap-3">
                 <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${isAi ? "text-white" : "bg-accent"}`}
-                  style={isAi ? { background: VIOLET } : { color: "var(--color-surface-alt)" }}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${isAi ? "" : "bg-accent"}`}
+                  style={isAi ? { background: "var(--color-lime)", color: "var(--color-ink)" } : { color: "var(--color-surface-alt)" }}
                 >
                   <l.Icon size={19} strokeWidth={1.75} aria-hidden="true" />
                 </span>
@@ -355,7 +352,7 @@ export default function ProgramLifecycle() {
                     <li
                       key={c}
                       className="rounded-full bg-white/70 px-3 py-1 text-[12.5px] font-semibold text-fg/85"
-                      style={{ border: `1px solid ${VIOLET}55` }}
+                      style={{ border: "1px solid var(--color-card-border)" }}
                     >
                       {c}
                     </li>

@@ -12,9 +12,9 @@ const PHONE = links.phone;
 const LINKEDIN = links.linkedin;
 const GITHUB = links.github;
 
-const INK = "#0d0d1f";
-const MUTED = "#6b6880";
-const LINE = "rgba(60,50,120,0.14)";
+const INK = "#0d0d0f";
+const MUTED = "#5f6477";
+const LINE = "rgba(13,13,15,0.12)";
 
 
 const FEATHER =
@@ -36,11 +36,6 @@ export default function Footer() {
         aria-hidden
         className="pointer-events-none absolute right-0 top-0 w-[46%] max-w-[420px] select-none sm:w-[34%]"
         style={{ mixBlendMode: "multiply", ...maskOf(FEATHER) }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-0 left-0 h-[46%] w-[60%] max-w-[560px]"
-        style={{ background: "radial-gradient(70% 90% at 0% 100%, rgba(255,224,170,.55), rgba(255,214,200,.25) 55%, transparent 80%)" }}
       />
       <Image
         src="/footer/blob-bottom-left.png"
@@ -68,8 +63,8 @@ export default function Footer() {
                 { text: "connect", style: "lime" },
               ]}
               ink={INK}
-              accent="#1a1aff"
-              tail={{ text: ".", color: "#a8ff1a" }}
+              accent="#0d22ee"
+              tail={{ text: ".", color: "#d7ff3f" }}
               fontSize="clamp(2.4rem, 7.5vw, 4.4rem)"
             />
             <p className="mt-4 max-w-md font-sans leading-relaxed" style={{ color: MUTED, fontSize: "clamp(1rem, 3.4vw, 1.3rem)" }}>
@@ -78,7 +73,7 @@ export default function Footer() {
             <a
               href={EMAIL}
              
-              className="group mt-8 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full border bg-white/60 pl-7 pr-2.5 font-sans text-[18px] font-medium transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(60,50,160,.45)] sm:h-[68px]"
+              className="group mt-8 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full border bg-white/60 pl-7 pr-2.5 font-sans text-[18px] font-medium transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(13,13,15,.35)] sm:h-[68px]"
               style={{ borderColor: LINE }}
             >
               <Mail size={24} strokeWidth={1.8} />
@@ -88,7 +83,7 @@ export default function Footer() {
               </span>
               <span
                 className="flex h-12 w-12 items-center justify-center rounded-full transition-transform group-hover:translate-x-0.5 sm:h-[52px] sm:w-[52px]"
-                style={{ background: "#e8e5fd" }}
+                style={{ background: "#eceeff" }}
               >
                 <ArrowRight size={22} />
               </span>
@@ -96,7 +91,7 @@ export default function Footer() {
             <a
               href={PHONE}
              
-              className="group mt-4 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full border bg-white/60 pl-7 pr-2.5 font-sans text-[18px] font-medium transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(60,50,160,.45)] sm:h-[68px]"
+              className="group mt-4 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full border bg-white/60 pl-7 pr-2.5 font-sans text-[18px] font-medium transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(13,13,15,.35)] sm:h-[68px]"
               style={{ borderColor: LINE }}
             >
               <Phone size={24} strokeWidth={1.8} />
@@ -106,7 +101,7 @@ export default function Footer() {
               </span>
               <span
                 className="flex h-12 w-12 items-center justify-center rounded-full transition-transform group-hover:translate-x-0.5 sm:h-[52px] sm:w-[52px]"
-                style={{ background: "#e8e5fd" }}
+                style={{ background: "#eceeff" }}
               >
                 <ArrowRight size={22} />
               </span>
@@ -129,7 +124,7 @@ export default function Footer() {
 
           {/* right */}
           <div className="lg:pt-6">
-            <p className="font-sans text-[13px] font-semibold uppercase tracking-[0.22em]" style={{ color: "#4a4766" }}>
+            <p className="font-sans text-[13px] font-semibold uppercase tracking-[0.22em]" style={{ color: "#5f6477" }}>
               Find me on
             </p>
             <div className="mt-5 flex items-center gap-5">
@@ -152,7 +147,7 @@ export default function Footer() {
 
             <div className="mt-9 h-px" style={{ background: LINE }} />
 
-            <p className="mt-8 font-sans text-[13px] font-semibold uppercase tracking-[0.22em]" style={{ color: "#4a4766" }}>
+            <p className="mt-8 font-sans text-[13px] font-semibold uppercase tracking-[0.22em]" style={{ color: "#5f6477" }}>
               Location
             </p>
             <p className="mt-4 flex items-center gap-4 font-sans text-[17px]" style={{ color: MUTED }}>
@@ -174,7 +169,7 @@ export default function Footer() {
           >
             <span
               className="flex h-11 w-11 items-center justify-center rounded-full transition-transform group-hover:-translate-y-0.5"
-              style={{ background: "#e8e5fd", color: "#1a1aff" }}
+              style={{ background: "#eceeff", color: "#0d22ee" }}
             >
               <ArrowUp size={20} />
             </span>

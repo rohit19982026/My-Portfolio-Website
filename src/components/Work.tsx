@@ -42,12 +42,15 @@ export default function Work() {
                   {a.title}
                 </h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-fg/70">{a.body}</p>
-                <p className="mt-auto pt-5">
-                  <span className="flex items-start gap-2 rounded-xl bg-lime px-3.5 py-2.5 text-[14px] font-semibold leading-snug text-ink">
-                    <ArrowRight size={16} className="wc-arrow mt-[2px] shrink-0" aria-hidden />
-                    {a.proof}
-                  </span>
-                </p>
+                <div className="mt-auto pt-6">
+                  <div className="border-t border-card-border pt-4">
+                    <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/45">Result</p>
+                    <p className="mt-1.5 flex items-start gap-2 text-[15px] font-semibold leading-snug text-fg">
+                      <ArrowRight size={16} strokeWidth={2.4} className="wc-arrow mt-[3px] shrink-0 text-accent" aria-hidden />
+                      {a.proof}
+                    </p>
+                  </div>
+                </div>
               </Reveal>
             );
           })}

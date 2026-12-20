@@ -18,11 +18,11 @@ const GITHUB_URL = "https://github.com/rohit19982026?tab=repositories";
 // (public/cards/*.png) and sit on a near-white card with multiply blending so
 // their white background disappears and only the soft shadows remain.
 const CARD_BG = "linear-gradient(180deg, #fffefd 0%, #faf7f6 100%)";
-const LAVENDER = "#e9e5fb";
+const LAVENDER = "#eceeff";
 const INK = "#0d0d0f";
 const FEATHER =
   "linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%)";
-const MUTED = "#6b6880";
+const MUTED = "#5f6477";
 
 function Card({
   icon,
@@ -65,8 +65,8 @@ function Card({
       className="relative flex flex-col overflow-hidden rounded-[1.5rem] p-3.5 sm:rounded-[2rem] sm:p-7"
       style={{
         background: CARD_BG,
-        border: "1px solid rgba(40,30,90,0.06)",
-        boxShadow: "0 28px 50px -30px rgba(110,90,200,0.45), 0 2px 0 rgba(255,255,255,0.9) inset",
+        border: "1px solid rgba(13,13,15,0.08)",
+        boxShadow: "0 28px 50px -30px rgba(13,13,15,0.35), 0 2px 0 rgba(255,255,255,0.9) inset",
         color: INK,
       }}
     >
@@ -74,13 +74,13 @@ function Card({
       <span
         aria-hidden
         className="pointer-events-none absolute -right-8 -top-6 h-24 w-24 rounded-full sm:-right-14 sm:-top-10 sm:h-52 sm:w-52"
-        style={{ background: "#ebe6fc" }}
+        style={{ background: "#eceeff" }}
       />
       {blobBottomLeft && (
         <span
           aria-hidden
           className="pointer-events-none absolute -left-10 bottom-14 h-24 w-24 rounded-full sm:-left-16 sm:bottom-28 sm:h-44 sm:w-44"
-          style={{ background: "#eeeafd" }}
+          style={{ background: "#f1f2ff" }}
         />
       )}
 
@@ -126,15 +126,15 @@ function Card({
           onClick={onPreview}
           aria-haspopup="dialog"
           aria-label={previewLabel ?? "Preview"}
-          className="group relative mb-2 flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.04em] transition-[transform,box-shadow,border-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[#bdb3ee] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d36f5] sm:mb-3 sm:h-14 sm:gap-3 sm:text-[13.5px] sm:tracking-[0.06em]"
+          className="group relative mb-2 flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.04em] transition-[transform,box-shadow,border-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[#0d22ee] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d22ee] sm:mb-3 sm:h-14 sm:gap-3 sm:text-[13.5px] sm:tracking-[0.06em]"
           style={{
             background: "rgba(255,255,255,0.85)",
-            border: "1.5px solid #dcd5f3",
-            boxShadow: "0 10px 22px -16px rgba(110,90,200,0.55)",
+            border: "1.5px solid rgba(13,13,15,0.14)",
+            boxShadow: "0 10px 22px -16px rgba(13,13,15,0.3)",
             color: INK,
           }}
         >
-          <Eye className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" style={{ color: "#4a2fc4" }} />
+          <Eye className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" style={{ color: "#0d22ee" }} />
           Preview
         </button>
       )}
@@ -174,7 +174,7 @@ export default function Resume() {
 
         <div className="mx-auto grid max-w-3xl grid-cols-2 gap-3 sm:gap-6">
           <Card
-            icon={<FileText strokeWidth={2} className="h-5 w-5 sm:h-7 sm:w-7" style={{ color: "#2a1f8f" }} />}
+            icon={<FileText strokeWidth={2} className="h-5 w-5 sm:h-7 sm:w-7" style={{ color: "#0d22ee" }} />}
             title="Resume"
             subtitle="Download my resume"
             image="/cards/resume-illustration.png"

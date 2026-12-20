@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { BarChart3, CalendarDays, Check, Receipt, Repeat, Siren, Sparkles } from "lucide-react";
 import ProgramLifecycle from "./ProgramLifecycle";
 
-const VIOLET = "#8B7FF0";
 
 // Every figure is one stated on the resume. Nothing is rounded up.
 const stats = [
@@ -48,7 +47,7 @@ function ValueBand({ showStats, showToolkit }: { showStats: boolean; showToolkit
       : {
           initial: { opacity: 0, y: 18 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: "-60px" },
+          viewport: { once: true, margin: "0px" },
           transition: { duration: 0.55, ease: EASE, delay },
         };
 
@@ -137,7 +136,7 @@ function ValueBand({ showStats, showToolkit }: { showStats: boolean; showToolkit
             </div>
             <span
               className="hidden shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold sm:inline-flex"
-              style={{ background: `${VIOLET}26`, color: "#5B4FD6", border: `1px solid ${VIOLET}55` }}
+              style={{ background: "var(--color-lime)", color: "var(--color-ink)" }}
             >
               <Sparkles size={13} aria-hidden="true" /> Automated with Claude
             </span>
@@ -165,7 +164,7 @@ function ValueBand({ showStats, showToolkit }: { showStats: boolean; showToolkit
                 {r.agent && (
                   <span
                     className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
-                    style={{ background: `${VIOLET}26`, color: "#5B4FD6" }}
+                    style={{ background: "var(--color-lime)", color: "var(--color-ink)" }}
                     title="Run by agents"
                   >
                     <Sparkles size={14} aria-label="Run by agents" />
@@ -175,7 +174,7 @@ function ValueBand({ showStats, showToolkit }: { showStats: boolean; showToolkit
             ))}
           </ul>
           <p className="mt-3 flex items-center gap-2 text-[12.5px] text-fg/55">
-            <Sparkles size={13} style={{ color: "#5B4FD6" }} aria-hidden="true" /> Marked rows are run by my agents
+            <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full" style={{ background: "var(--color-lime)", color: "var(--color-ink)" }}><Sparkles size={11} /></span> Marked rows are run by my agents
           </p>
         </div>
       </div>
@@ -206,7 +205,7 @@ function ValueBand({ showStats, showToolkit }: { showStats: boolean; showToolkit
               <li
                 key={s}
                 className="rounded-full px-3 py-1.5 text-[13px] text-fg/90"
-                style={{ background: `${VIOLET}22`, border: `1px solid ${VIOLET}55` }}
+                style={{ background: "var(--color-lime)", color: "var(--color-ink)" }}
               >
                 {s}
               </li>

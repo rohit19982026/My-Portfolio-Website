@@ -15,10 +15,7 @@ const D = (n: number) => ({ "--d": n }) as CSSProperties;
 // Credly's public badge embed: embed.js swaps each div for a 150x270 iframe.
 function CredlyBadge({ badgeId }: { badgeId: string }) {
   return (
-    <div className="credly-badge inline-flex shrink-0 flex-col items-center gap-2 rounded-2xl border border-card-border bg-card p-3 transition-transform duration-300 motion-safe:hover:-translate-y-1">
-      <p className="whitespace-nowrap font-heading text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
-        Verified Credential
-      </p>
+    <div className="credly-badge h-[236px] w-[150px] shrink-0 overflow-hidden rounded-2xl border border-card-border bg-white shadow-[0_14px_30px_-22px_rgba(13,13,15,0.45)] transition-transform duration-300 motion-safe:hover:-translate-y-1">
       <div
         data-iframe-width="150"
         data-iframe-height="270"
@@ -97,15 +94,15 @@ export default function Hero() {
             <dl
               data-intro="wipe"
               style={D(4)}
-              className="mt-7 grid max-w-[640px] grid-cols-2 gap-px overflow-hidden rounded-2xl border border-card-border bg-card-border sm:grid-cols-4"
+              className="mt-8 grid max-w-[640px] grid-cols-2 gap-y-5 border-t border-card-border pt-5 sm:grid-cols-4"
             >
               {hero.stats.map((s, i) => (
                 <div
                   key={s.label}
-                  className="group flex flex-col-reverse justify-end bg-surface px-4 py-3.5 transition-colors duration-300 hover:bg-card sm:px-4 sm:py-4"
+                  className={`flex flex-col-reverse justify-end pr-4 ${i % 2 ? "border-l border-card-border pl-4 sm:pl-5" : ""} ${i === 2 ? "border-card-border sm:border-l sm:pl-5" : ""}`}
                 >
-                  <dt className="mt-1.5 text-balance text-[12.5px] leading-snug text-fg/65">{s.label}</dt>
-                  <dd className="font-heading text-[26px] font-bold leading-none tracking-tight text-fg sm:text-[28px]">
+                  <dt className="mt-1.5 max-w-[15ch] text-[13px] leading-snug text-fg/60">{s.label}</dt>
+                  <dd className="font-heading text-[30px] font-bold leading-none tracking-[-0.02em] text-fg sm:text-[34px]">
                     <CountUp value={s.value} delay={650 + i * 120} />
                   </dd>
                 </div>
@@ -170,14 +167,17 @@ export default function Hero() {
         </div>
 
         {/* verified badges, full size, below the first screen */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 rounded-2xl border border-card-border bg-surface px-5 py-5 sm:mt-12 sm:justify-start sm:px-8">
-          <div className="max-w-[320px]">
-            <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-accent">Verified on Credly</p>
-            <p className="mt-1.5 max-w-[300px] text-[14.5px] leading-snug text-fg/70">
-              Claude Certified Architect from Anthropic, and Professional Scrum Master from Scrum.org.
+        <div className="mt-12 grid items-center gap-6 border-t border-card-border pt-8 sm:mt-14 md:grid-cols-[1fr_auto] md:gap-10">
+          <div className="max-w-[440px]">
+            <p className="font-heading text-[12px] font-bold uppercase tracking-[0.16em] text-accent">Verified on Credly</p>
+            <p className="mt-2 font-sans text-[22px] font-bold leading-snug tracking-[-0.02em] text-fg sm:text-[26px]">
+              Certified by Anthropic and Scrum.org.
+            </p>
+            <p className="mt-2 text-[15px] leading-relaxed text-fg/65">
+              Claude Certified Architect and Professional Scrum Master. Click a badge to check it on Credly.
             </p>
           </div>
-          <div className="flex flex-wrap items-start gap-3">
+          <div className="flex flex-wrap items-start gap-4">
             <CredlyBadge badgeId="a388e87c-806c-4686-ad52-6b0703386abe" />
             <CredlyBadge badgeId="dbedad99-3dcb-4d10-b727-53574049235d" />
           </div>

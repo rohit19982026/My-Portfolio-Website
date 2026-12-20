@@ -14,7 +14,7 @@ import SectionTitle from "./ui/SectionTitle";
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 
 // Each icon image has its own colour; the card's wash and icon tile take that colour, so they match.
-const ICON_HUE: Record<number, string> = { 1: "#6d3fe0", 2: "#d98a00", 3: "#1f9d4a", 4: "#e0334f", 5: "#2563eb", 6: "#6d3fe0", 7: "#1f9d4a" };
+const ICON_HUE: Record<number, string> = {}; // one brand accent for every icon
 
 type Point = { title: string; text: string; icon: number };
 
@@ -65,8 +65,8 @@ const TENURE = ["Four years", "About two years"];
 
 const INK = "#0d0d1f";
 const MUTED = "#5f6477";
-const BLUE = "#3d36f5";
-const ACCENT = "#6d3fe0";
+const BLUE = "#0d22ee";
+const ACCENT = "#0d22ee";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
@@ -80,10 +80,10 @@ function Node({ n, t, fill }: { n: number; t: number; fill: MotionValue<number> 
     <span
       aria-hidden
       className="absolute left-0 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white font-sans text-[12.5px] font-bold tabular-nums sm:top-5 sm:h-11 sm:w-11"
-      style={{ border: "1.5px solid #d9d2ee" }}
+      style={{ border: "1.5px solid #e2e1db" }}
     >
       <motion.span className="absolute -inset-[1.5px] rounded-full" style={{ background: ACCENT, opacity: on }} />
-      <motion.span className="relative" style={{ color: "#8f8aa8", opacity: off }}>
+      <motion.span className="relative" style={{ color: "#9a9aa3", opacity: off }}>
         {label}
       </motion.span>
       <motion.span className="absolute inset-0 flex items-center justify-center text-white" style={{ opacity: on }}>
@@ -120,7 +120,7 @@ function Card({
       <Node n={i + 1} t={t} fill={fill} />
       <div
         onPointerMove={onMove}
-        className="group relative overflow-hidden rounded-[1.25rem] border bg-white p-4 transition-[transform,box-shadow,border-color] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--hue)_38%,#e6e2f2)] hover:shadow-[0_1px_2px_rgba(13,13,31,.05),0_18px_34px_-18px_rgba(13,13,31,.2)] active:scale-[0.995] sm:rounded-[1.4rem] sm:p-6"
+        className="group relative overflow-hidden rounded-[1.25rem] border bg-white p-4 transition-[transform,box-shadow,border-color] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--hue)_38%,#e5e4de)] hover:shadow-[0_1px_2px_rgba(13,13,31,.05),0_18px_34px_-18px_rgba(13,13,31,.2)] active:scale-[0.995] sm:rounded-[1.4rem] sm:p-6"
         style={
           {
             "--hue": hue,
@@ -207,13 +207,13 @@ function Role({ role, index }: { role: (typeof roles)[number]; index: number }) 
     <article className="grid gap-9 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
       <header data-flow="ink" className="lg:sticky lg:top-28 lg:self-start">
         <div className="flex flex-wrap items-center gap-3">
-          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: "#5b5878" }}>
+          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: "#5f6477" }}>
             {role.period}
           </p>
           {role.current && (
             <span
               className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.14em]"
-              style={{ background: "#f1ecff", color: ACCENT }}
+              style={{ background: "#eceeff", color: ACCENT }}
             >
               <span className="relative flex h-1.5 w-1.5">
                 {!reduce && (
@@ -245,7 +245,7 @@ function Role({ role, index }: { role: (typeof roles)[number]; index: number }) 
             </>
           )}
         </h3>
-        <p className="mt-3 font-sans text-[11.5px] font-semibold uppercase tracking-[0.2em]" style={{ color: "#6b6880" }}>
+        <p className="mt-3 font-sans text-[11.5px] font-semibold uppercase tracking-[0.2em]" style={{ color: "#5f6477" }}>
           {role.org}
         </p>
 
@@ -254,7 +254,7 @@ function Role({ role, index }: { role: (typeof roles)[number]; index: number }) 
             <li
               key={tag}
               className="rounded-full px-3 py-1.5 font-sans text-[11.5px] font-semibold"
-              style={{ background: "#f7f5fd", border: "1px solid #e9e4f7", color: "#5a3bc0" }}
+              style={{ background: "#f5f5f2", border: "1px solid #e5e4de", color: "#2b2b36" }}
             >
               {tag}
             </li>
@@ -266,7 +266,7 @@ function Role({ role, index }: { role: (typeof roles)[number]; index: number }) 
           <span className="relative inline-block h-[1.4em] w-[1.6em] overflow-hidden font-sans text-[20px] font-bold tabular-nums" style={{ color: INK }}>
 <span className="absolute inset-0 block">{String(shown).padStart(2, "0")}</span>
           </span>
-          <span className="font-sans text-[13px] font-medium tabular-nums" style={{ color: "#9a96b3" }}>
+          <span className="font-sans text-[13px] font-medium tabular-nums" style={{ color: "#9a9aa3" }}>
             / {String(role.points.length).padStart(2, "0")}
           </span>
         </div>
@@ -274,7 +274,7 @@ function Role({ role, index }: { role: (typeof roles)[number]; index: number }) 
 
       <ol ref={listRef} className="relative grid gap-4 sm:gap-5">
         {/* the rail: a hairline, and a line in the brand colour that follows the scroll exactly */}
-        <span aria-hidden className="absolute bottom-0 left-[19px] top-0 w-px sm:left-[21.5px]" style={{ background: "#e6e1f4" }} />
+        <span aria-hidden className="absolute bottom-0 left-[19px] top-0 w-px sm:left-[21.5px]" style={{ background: "#e5e4de" }} />
         <motion.span
           aria-hidden
           className="absolute bottom-0 left-[18.5px] top-0 w-[2px] origin-top sm:left-[21px]"
@@ -308,7 +308,7 @@ export default function Trajectory() {
         data-flow="sheet" data-sheet="corners"
         className="relative overflow-x-clip py-20 sm:py-24"
         style={{
-          background: "radial-gradient(60% 38% at 92% 0%, rgba(109,63,224,.055), transparent 70%), #fefdfd",
+          background: "radial-gradient(60% 38% at 92% 0%, rgba(13,34,238,.035), transparent 70%), #fefdfd",
           color: INK,
           borderTop: "2px solid rgba(13,13,31,0.06)",
         }}
@@ -325,11 +325,11 @@ export default function Trajectory() {
             <div key={role.titleMain}>
               {i > 0 && (
                 <div className="my-14 flex items-center gap-4 sm:my-20" aria-hidden>
-                  <span className="h-px flex-1" style={{ background: "linear-gradient(90deg, transparent, #d9d3ee)" }} />
-                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: "#6b6880" }}>
+                  <span className="h-px flex-1" style={{ background: "linear-gradient(90deg, transparent, #dddcd5)" }} />
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: "#5f6477" }}>
                     Before phData
                   </span>
-                  <span className="h-px flex-1" style={{ background: "linear-gradient(270deg, transparent, #d9d3ee)" }} />
+                  <span className="h-px flex-1" style={{ background: "linear-gradient(270deg, transparent, #dddcd5)" }} />
                 </div>
               )}
               <Role role={role} index={i} />
