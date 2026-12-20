@@ -458,9 +458,9 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .flow-on .audit:not(.is-in) .audit-before { scale: 0 1; }
 .flow-on .audit:not(.is-in) .audit-after { scale: 0 1; }
 
-/* Credly's badge iframe follows the page's colour scheme and turns its own
-   text dark-on-dark in dark mode. Keep it light, as Credly designed it. */
-.credly-badge iframe { color-scheme: light; border-radius: 10px; }
+/* Credly's badge iframe is transparent with dark text, so in dark mode its
+   text sat dark-on-dark. Give it the white card Credly designed it for. */
+.credly-badge iframe { color-scheme: light; background: #fff; border-radius: 10px; }
 
 /* Section titles (components/ui/SectionTitle.tsx): the eyebrow rule draws in,
    then the title rises, the first time a section is seen. */
