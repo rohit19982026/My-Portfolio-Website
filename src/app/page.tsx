@@ -1,25 +1,22 @@
 import Hero from "@/components/Hero";
-import Marquee from "@/components/ui/Marquee";
+import Work from "@/components/Work";
+import PMIntelligenceDemo from "@/components/PMIntelligenceDemo";
 import Experience from "@/components/Experience";
 import Credentials from "@/components/Credentials";
-import PMIntelligenceDemo from "@/components/PMIntelligenceDemo";
-import DeliveryExposure from "@/components/DeliveryExposure";
-import Resume from "@/components/Resume";
 import Footer from "@/components/Footer";
-import { skillMarqueeItems } from "@/lib/content";
 
-// The case studies and the "small agents" (tools built) sections are switched
-// off for now. Their components stay in the repo (CaseStudies, ToolsBuilt).
+// Six blocks, in the order a hiring manager asks: who, what came of it, can I
+// see it, where, is it verified, how do I reach you. Older sections (case
+// studies, tools built, the journey landscape, the lifecycle and stack cards)
+// stay in the repo but are off the page.
 export default function Home() {
   return (
     <>
       <Hero />
-      <Marquee items={skillMarqueeItems} variant="lime" tilt />
+      <Work />
       <PMIntelligenceDemo />
-      <Resume />
       <Experience />
       <Credentials />
-      <DeliveryExposure />
       <Footer />
     </>
   );

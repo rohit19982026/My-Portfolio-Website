@@ -5,10 +5,8 @@ import Navbar from "@/components/Navbar";
 import ScrollToTop from "@/components/ScrollToTop";
 import ScrollProgress from "@/components/ScrollProgress";
 import GrainOverlay from "@/components/effects/GrainOverlay";
-import MagneticCursor from "@/components/cursor/MagneticCursor";
 import SmoothScrollProvider from "@/components/scroll/SmoothScrollProvider";
 import ScrollFlow from "@/components/scroll/ScrollFlow";
-import ChapterSpine from "@/components/scroll/ChapterSpine";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -44,7 +42,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Rohit Kumar Singh — Technical Project Manager, Data & AI",
   description:
-    "Technical Project Manager at phData, running data and AI programs for US Fortune 500 clients. Six years in delivery. Claude Certified Architect. Based in Bengaluru.",
+    "Technical Project Manager at phData. I run data and AI programs for US Fortune 500 clients, 4–5 at a time, and build the AI agents a 70-member PM team uses. Claude Certified Architect, PSM I.",
   keywords: [
     "Technical Project Manager",
     "Data Delivery",
@@ -56,13 +54,13 @@ export const metadata: Metadata = {
     "PSM I",
     "Claude Certified Architect",
     "ITIL",
-    "Bengaluru",
+    "Kolkata",
   ],
   authors: [{ name: "Rohit Kumar Singh" }],
   openGraph: {
     title: "Rohit Kumar Singh — Technical Project Manager, Data & AI",
     description:
-      "I run data and AI programs for US Fortune 500 clients at phData, usually four or five at once. Along the way I've built the agents that take the repetitive reporting off my plate.",
+      "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses to cut the admin.",
     type: "website",
     locale: "en_US",
   },
@@ -70,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Rohit Kumar Singh — Technical Project Manager, Data & AI",
     description:
-      "I run data and AI programs for US Fortune 500 clients at phData, usually four or five at once, and build the agents that take the repetitive reporting off my plate.",
+      "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses to cut the admin.",
   },
 };
 
@@ -103,13 +101,11 @@ export default function RootLayout({
         <SmoothScrollProvider>
           <ScrollProgress />
           <ScrollFlow />
-          <ChapterSpine />
           <Navbar />
           <main className="flex-1 relative z-[2]">{children}</main>
           <ScrollToTop />
         </SmoothScrollProvider>
         <GrainOverlay />
-        <MagneticCursor />
       </body>
     </html>
   );

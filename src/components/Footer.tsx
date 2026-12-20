@@ -4,12 +4,13 @@ import SectionHeading from "./ui/SectionHeading";
 import { scrollToTop } from "@/lib/scrollTo";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUp, Download, Mail, MapPin, Phone } from "lucide-react";
+import { links } from "@/lib/content";
 
-const EMAIL = "mailto:singhrohit.25119@gmail.com";
-const PHONE = "tel:+918967725119";
-const LINKEDIN = "https://www.linkedin.com/in/rohit-kumar-singh-a61746156/";
-const GITHUB = "https://github.com/rohit19982026?tab=repositories";
+const EMAIL = links.email;
+const PHONE = links.phone;
+const LINKEDIN = links.linkedin;
+const GITHUB = links.github;
 
 const INK = "#0d0d1f";
 const MUTED = "#6b6880";
@@ -26,7 +27,7 @@ const maskOf = (m: string) => ({ WebkitMaskImage: m, maskImage: m, WebkitMaskCom
 // (public/footer/); text, lines and small glyphs are real elements.
 export default function Footer() {
   return (
-    <footer id="contact" data-flow="sheet" className="relative overflow-hidden border-t-2 border-fg/10" style={{ background: "#fefdfb", color: INK }}>
+    <footer id="contact" className="relative overflow-hidden border-t-2 border-fg/10" style={{ background: "#fefdfb", color: INK }}>
       <Image
         src="/footer/blob-top-right.png"
         alt=""
@@ -71,17 +72,20 @@ export default function Footer() {
               tail={{ text: ".", color: "#a8ff1a" }}
               fontSize="clamp(2.4rem, 7.5vw, 4.4rem)"
             />
-            <p data-flow="ink" className="mt-4 max-w-md font-sans leading-relaxed" style={{ color: MUTED, fontSize: "clamp(1rem, 3.4vw, 1.3rem)" }}>
-              Always open to interesting conversations and opportunities around data, AI and program delivery.
+            <p className="mt-4 max-w-md font-sans leading-relaxed" style={{ color: MUTED, fontSize: "clamp(1rem, 3.4vw, 1.3rem)" }}>
+              Open to conversations about data and AI program delivery. Email is the fastest way to reach me.
             </p>
             <a
               href={EMAIL}
-              data-flow="dev"
+             
               className="group mt-8 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full border bg-white/60 pl-7 pr-2.5 font-sans text-[18px] font-medium transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(60,50,160,.45)] sm:h-[68px]"
               style={{ borderColor: LINE }}
             >
               <Mail size={24} strokeWidth={1.8} />
-              <span className="flex-1">Get in touch</span>
+              <span className="flex min-w-0 flex-1 flex-col leading-tight">
+                Email me
+                <span className="truncate text-[14px] font-normal" style={{ color: MUTED }}>{links.emailText}</span>
+              </span>
               <span
                 className="flex h-12 w-12 items-center justify-center rounded-full transition-transform group-hover:translate-x-0.5 sm:h-[52px] sm:w-[52px]"
                 style={{ background: "#e8e5fd" }}
@@ -91,14 +95,14 @@ export default function Footer() {
             </a>
             <a
               href={PHONE}
-              data-flow="dev"
+             
               className="group mt-4 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full border bg-white/60 pl-7 pr-2.5 font-sans text-[18px] font-medium transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(60,50,160,.45)] sm:h-[68px]"
               style={{ borderColor: LINE }}
             >
               <Phone size={24} strokeWidth={1.8} />
               <span className="flex flex-1 flex-col leading-tight sm:flex-row sm:items-baseline">
                 Call me
-                <span className="text-[14px] font-normal sm:ml-3 sm:text-[15px]" style={{ color: MUTED }}>+91 89677 25119</span>
+                <span className="text-[14px] font-normal sm:ml-3 sm:text-[15px]" style={{ color: MUTED }}>{links.phoneText}</span>
               </span>
               <span
                 className="flex h-12 w-12 items-center justify-center rounded-full transition-transform group-hover:translate-x-0.5 sm:h-[52px] sm:w-[52px]"
@@ -107,12 +111,24 @@ export default function Footer() {
                 <ArrowRight size={22} />
               </span>
             </a>
+            <a
+              href={links.resume}
+              download={links.resumeFile}
+              className="group mt-4 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full pl-7 pr-2.5 font-sans text-[18px] font-semibold transition-[filter] hover:brightness-95 sm:h-[68px]"
+              style={{ background: "#d7ff3f", color: INK }}
+            >
+              <Download size={24} strokeWidth={1.8} />
+              <span className="flex-1">Download resume</span>
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/60 transition-transform group-hover:translate-x-0.5 sm:h-[52px] sm:w-[52px]">
+                <ArrowRight size={22} />
+              </span>
+            </a>
           </div>
 
           <span aria-hidden className="hidden lg:block" style={{ background: LINE }} />
 
           {/* right */}
-          <div data-flow="ink" className="lg:pt-6">
+          <div className="lg:pt-6">
             <p className="font-sans text-[13px] font-semibold uppercase tracking-[0.22em]" style={{ color: "#4a4766" }}>
               Find me on
             </p>
@@ -141,7 +157,7 @@ export default function Footer() {
             </p>
             <p className="mt-4 flex items-center gap-4 font-sans text-[17px]" style={{ color: MUTED }}>
               <MapPin size={24} strokeWidth={1.6} style={{ color: INK }} />
-              <span>Bengaluru, India</span>
+              <span>{links.location}</span>
               <span aria-hidden className="h-6 w-px" style={{ background: LINE }} />
               <span>IST</span>
             </p>

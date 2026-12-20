@@ -2,21 +2,9 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import {
-  Brain,
-  Building2,
-  Dices,
-  Layers,
-  Target,
-  ExternalLink,
-  LayoutDashboard,
-  MousePointerClick,
-  Plug,
-  RefreshCw,
-  Sparkles,
-  Wand2,
-} from "lucide-react";
-import SectionHeading from "./ui/SectionHeading";
+import { Building2, Dices, Layers, Target, ExternalLink, MousePointerClick, RefreshCw, Sparkles } from "lucide-react";
+import SectionTitle from "./ui/SectionTitle";
+import { demo as copy } from "@/lib/content";
 
 /*
  * The dashboards in the window are working copies of ones I use day to day:
@@ -72,28 +60,6 @@ const DEMOS = [
   },
 ] as const;
 
-const STEPS = [
-  {
-    Icon: Plug,
-    title: "Connect",
-    line: "Chat, email, calendar, meeting notes, finance and staffing data.",
-  },
-  {
-    Icon: Wand2,
-    title: "Apply skills",
-    line: "Reusable playbooks for health scoring, burn checks, risk triage and status wording.",
-  },
-  {
-    Icon: Brain,
-    title: "Claude reasons",
-    line: "Reads the evidence, spots the gaps, drafts the update and cites its source.",
-  },
-  {
-    Icon: LayoutDashboard,
-    title: "One dashboard",
-    line: "Roadmap, people, risks and plans on one page I can filter, question and act on.",
-  },
-] as const;
 
 export default function PMIntelligenceDemo() {
   const [active, setActive] = useState(0);
@@ -102,24 +68,14 @@ export default function PMIntelligenceDemo() {
   const isLoaded = !!loaded[demo.id];
 
   return (
-    <section id="pm-demo" className="relative isolate overflow-hidden py-24 sm:py-28" style={{ background: "var(--color-surface)" }}>
+    <section id="pm-demo" aria-labelledby="demo-title" className="relative isolate overflow-hidden bg-surface-alt py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* ---- heading ---- */}
-        <SectionHeading
-          eyebrow="LIVE DEMO"
-          segments={[
-            { text: "Project management,", style: "fill" },
-            { text: "with Claude in the loop.", style: "lime" },
-          ]}
-          className="mb-6"
-        />
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <p className="max-w-xl text-[16px] leading-relaxed text-fg/70 sm:text-[17px]">
-            This is how I use AI in program and project management. It reads the project stats and turns them into
-            insight for planning. Three working dashboards: the whole program, one project, and its goals. Go ahead and
-            use them.
-          </p>
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-4 py-2 text-[12.5px] text-fg/70">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <SectionTitle id="demo-title" eyebrow={copy.eyebrow} title={copy.title}>
+            <p>{copy.intro}</p>
+          </SectionTitle>
+          <p className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-4 py-2 text-[12.5px] text-fg/70">
             <Dices size={14} className="text-accent" aria-hidden />
             Sample data. Every name and number is made up.
           </p>
@@ -257,31 +213,11 @@ export default function PMIntelligenceDemo() {
           </p>
         </motion.div>
 
-        {/* ---- how it works ---- */}
-        <div className="mt-20">
-          <p className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-accent">How it works</p>
-          <h3 className="mt-3 max-w-xl font-heading text-[22px] font-bold leading-snug text-fg sm:text-[26px]">
-            From scattered updates to one page you can trust.
-          </h3>
-          <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map(({ Icon, title, line }, i) => (
-              <li key={title} className="relative pt-9">
-                <span aria-hidden className="absolute left-0 right-0 top-[15px] h-px bg-fg/15 lg:block" />
-                <span
-                  className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-accent font-heading text-[13px] font-bold"
-                  style={{ color: "var(--color-surface)" }}
-                >
-                  {i + 1}
-                </span>
-                <span className="flex items-center gap-2.5">
-                  <Icon size={20} className="text-accent" aria-hidden />
-                  <span className="font-heading text-[17px] font-bold text-fg">{title}</span>
-                </span>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-fg/65">{line}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+        {/* ---- how it works, in one line ---- */}
+        <p className="mx-auto mt-8 flex max-w-3xl items-start gap-3 text-[14.5px] leading-relaxed text-fg/65">
+          <Sparkles size={18} className="mt-[3px] shrink-0 text-accent" aria-hidden />
+          {copy.how}
+        </p>
       </div>
     </section>
   );

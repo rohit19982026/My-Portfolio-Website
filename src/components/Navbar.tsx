@@ -9,7 +9,7 @@ import Star from "./ui/Star";
 import Button from "./ui/Button";
 import ThemeToggle from "./ui/ThemeToggle";
 import GithubMark from "./icons/GithubMark";
-import { navLinks } from "@/lib/content";
+import { links, navLinks } from "@/lib/content";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { subscribeScroll } from "@/lib/scrollBus";
 
@@ -154,8 +154,8 @@ export default function Navbar() {
             <GithubMark className="w-[18px] h-[18px]" />
           </a>
           <ThemeToggle className="ml-1" />
-          <Button href="/#contact" size="sm" className="ml-3 min-h-11 whitespace-nowrap">
-            Get in touch
+          <Button href={links.resume} download={links.resumeFile} size="sm" className="ml-3 min-h-11 whitespace-nowrap">
+            Resume
           </Button>
         </nav>
 
@@ -220,8 +220,8 @@ export default function Navbar() {
                 <GithubMark className="w-5 h-5" />
               </a>
               <ThemeToggle />
-              <Button href="/#contact" onClick={() => setMenuOpen(false)} className="flex-1 justify-center">
-                Get in touch
+              <Button href={links.resume} download={links.resumeFile} className="flex-1 justify-center">
+                Download resume
               </Button>
             </div>
           </motion.div>
