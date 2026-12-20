@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 
 // Logos are cropped straight from the supplied reference design
 // (public/tools/*.png), not redrawn, so they match it exactly.
@@ -45,17 +44,9 @@ export default function ToolsPanel() {
             <span style={{ color: "#d7ff3f" }}>.</span>
           </h3>
           <p className="mt-3 max-w-3xl font-sans leading-relaxed" style={{ color: "#6b6880", fontSize: "clamp(0.88rem, 2.6vw, 1.15rem)" }}>
-            These are the platforms I use regularly to plan, collaborate, build and deliver projects.
+            The platforms I plan, track, build and report in.
           </p>
         </div>
-        <a
-          href="#stack"
-          className="group inline-flex h-11 items-center gap-3 rounded-full px-5 font-sans text-[15px] font-medium transition-transform motion-safe:hover:-translate-y-0.5 sm:h-12 sm:px-6 sm:text-[17px]"
-          style={{ background: "#ebe9fc", color: BLUE }}
-        >
-          View All Tools
-          <ArrowRight size={18} className="transition-transform motion-safe:group-hover:translate-x-1" />
-        </a>
       </div>
 
       <ul className="mt-6 grid grid-cols-4 gap-2.5 sm:mt-9 sm:grid-cols-8 sm:gap-3">

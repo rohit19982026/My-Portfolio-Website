@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  AnimatePresence,
   motion,
   MotionConfig,
   useMotionValueEvent,
@@ -11,7 +10,7 @@ import {
 } from "framer-motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import Image from "next/image";
-import SectionHeading from "./ui/SectionHeading";
+import SectionTitle from "./ui/SectionTitle";
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 
 // Each icon image has its own colour; the card's wash and icon tile take that colour, so they match.
@@ -35,14 +34,14 @@ const roles: {
     titleSub: "Data & AI",
     org: "phData · Remote",
     points: [
-      { title: "Program Delivery", icon: 1, text: "Own 4–5 data programs at once ($500K–$2M each) for US Fortune 500 clients, each with a team of 12–15 engineers. I'm accountable for scope, timeline, budget and the client relationship." },
-      { title: "Planning", icon: 2, text: "After kickoff, estimate the engagement and plan the backlog with the engineering leads who own the technical design. Then take each workstream from development to production, in sprints or a hybrid sprint-and-milestone plan." },
-      { title: "Risks and Dependencies", icon: 3, text: "Keep the risk register and decision log, log open dependencies before the first sprint, and track blocked work across programs in Jira dashboards. When a date is at risk, go to client leadership early with options and a revised plan." },
-      { title: "Client and Stakeholder Management", icon: 4, text: "Main contact for client VPs, directors and C-level sponsors, with weekly updates, executive dashboards and QBRs across a 10–12 hour India–US time gap. 3 clients extended into analytics and AI/ML work after their data migration." },
-      { title: "Scope and Change Orders", icon: 5, text: "When a request goes past the SOW, assess its impact and options with engineering, re-plan the timeline and agree a change order with the client." },
-      { title: "Commercial and Reporting", icon: 6, text: "Own the budget, forecast and monthly invoicing for every program. Track actuals and burn-down against forecast, and flag variance early." },
-      { title: "Process Automation", icon: 7, text: "Built a Jira dependency tracker with Google Apps Script and the Jira REST API. It pulls active stories on a schedule, maps which tickets block each other and counts days blocked. Its reports replaced one team's weekly status meeting." },
-      { title: "AI Agents", icon: 1, text: "Built a month-end billing audit agent that runs 17 checks on timesheets, billing rates and holidays, and cut a 10-hour review to under 30 minutes. Built agents for project setup, weekly status and dependency tracking, used by a 70-member PM team and saving 4–8 hours a week. They earned phData's Innovation Award." },
+      { title: "Program Delivery", icon: 1, text: "4–5 data programs at once, $500K–$2M each, for US Fortune 500 clients, with 12–15 engineers on each. I own scope, timeline, budget and the client relationship through to go-live." },
+      { title: "Planning", icon: 2, text: "After kickoff, I estimate the work and plan the backlog with the engineering leads, then run each workstream to production in sprints or a sprint-and-milestone plan." },
+      { title: "Risks and Dependencies", icon: 3, text: "I keep the risk register and decision log, list dependencies before the first sprint and track blocked work in Jira. When a date is at risk, I go to client leadership early with options and a revised plan." },
+      { title: "Client and Stakeholder Management", icon: 4, text: "Main contact for client VPs, directors and C-level sponsors, through weekly updates, executive dashboards and QBRs. 3 clients extended into analytics and AI/ML work after their data migration." },
+      { title: "Scope and Change Orders", icon: 5, text: "When a request goes past the SOW, I size it with engineering, re-plan the timeline and agree a change order with the client." },
+      { title: "Commercial and Reporting", icon: 6, text: "I own the budget, forecast and monthly invoicing for every program, track burn against forecast and flag variance early." },
+      { title: "Process Automation", icon: 7, text: "Built a Jira dependency tracker with Google Apps Script and the Jira REST API. It maps which tickets block each other and counts days blocked. Its reports replaced one team's weekly status meeting." },
+      { title: "AI Agents", icon: 1, text: "A billing audit agent runs 17 checks and cut a 10-hour month-end review to under 30 minutes. Agents for project setup, weekly status and dependencies save a 70-member PM team 4–8 hours a week, and earned phData's Innovation Award." },
     ],
     tags: ["Program Delivery", "Budget Tracking", "Stakeholder Management", "Change Orders", "Scrum (PSM I)", "AI Agents"],
   },
@@ -68,7 +67,6 @@ const INK = "#0d0d1f";
 const MUTED = "#5f6477";
 const BLUE = "#3d36f5";
 const ACCENT = "#6d3fe0";
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
@@ -266,18 +264,7 @@ function Role({ role, index }: { role: (typeof roles)[number]; index: number }) 
         {/* where you are in the list, following the scroll */}
         <div className="mt-7 hidden items-baseline gap-2 lg:flex" aria-hidden>
           <span className="relative inline-block h-[1.4em] w-[1.6em] overflow-hidden font-sans text-[20px] font-bold tabular-nums" style={{ color: INK }}>
-            <AnimatePresence initial={false} mode="popLayout">
-              <motion.span
-                key={shown}
-                className="absolute inset-0 block"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.3, ease: EASE }}
-              >
-                {String(shown).padStart(2, "0")}
-              </motion.span>
-            </AnimatePresence>
+<span className="absolute inset-0 block">{String(shown).padStart(2, "0")}</span>
           </span>
           <span className="font-sans text-[13px] font-medium tabular-nums" style={{ color: "#9a96b3" }}>
             / {String(role.points.length).padStart(2, "0")}
@@ -317,6 +304,7 @@ export default function Trajectory() {
     <MotionConfig reducedMotion="user">
       <section
         id="experience"
+        aria-labelledby="experience-title"
         data-flow="sheet" data-sheet="corners"
         className="relative overflow-x-clip py-20 sm:py-24"
         style={{
@@ -326,22 +314,11 @@ export default function Trajectory() {
         }}
       >
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-12 sm:mb-16">
-            <SectionHeading
-              variant="sans"
-              eyebrow="Experience"
-              segments={[
-                { text: "Role history.", style: "fill" },
-                { text: "What shipped.", style: "lime" },
-              ]}
-              ink={INK}
-              accent={BLUE}
-              fontSize="clamp(2.1rem, 8.5vw, 3.5rem)"
-            />
-            <p data-flow="ink" className="mt-4 max-w-xl font-sans text-[16px] leading-relaxed" style={{ color: MUTED }}>
-              Six years in IT delivery: four at phData running data and AI programs, and two before that
-              managing infrastructure changes at British Telecom.
-            </p>
+          {/* fixed light section in both themes, so pin the title colours too */}
+          <div className="mb-12 sm:mb-16" style={{ "--color-fg": INK, "--color-accent": BLUE } as CSSProperties}>
+            <SectionTitle id="experience-title" eyebrow="Experience" title="Six years in IT delivery, four of them at phData.">
+              Before phData, two years managing changes to live IT systems at British Telecom.
+            </SectionTitle>
           </div>
 
           {roles.map((role, i) => (

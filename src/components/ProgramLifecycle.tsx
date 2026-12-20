@@ -154,7 +154,7 @@ export default function ProgramLifecycle() {
         </p>
         <h2
           id="lifecycle-heading"
-          className="mt-2 font-heading text-[28px] font-bold leading-[1.1] tracking-[-0.02em] text-fg sm:text-[38px]"
+          className="mt-2 font-sans text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] text-fg sm:text-[38px]"
         >
           Where I step in, from signed deal to clean handover.
         </h2>

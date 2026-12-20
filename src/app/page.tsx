@@ -8,20 +8,21 @@ import Credentials from "@/components/Credentials";
 import DeliveryExposure from "@/components/DeliveryExposure";
 import Footer from "@/components/Footer";
 
-// Order: who, what came of it, how, try it, resume, where, credentials, stack,
-// contact. Every image and diagram from the earlier page is still here. The
-// case studies and tools-built sections stay switched off (components kept).
+// Order follows a hiring manager's questions: who is this, what came of their
+// work, where have they worked, how do they run a program, can I see it,
+// what are they certified in, what do they know, how do I reach them.
+// Every image and diagram from the earlier page is still here.
 export default function Home() {
   return (
     <>
       <Hero />
       <Work />
+      <Experience />
       <HowIRun />
       <PMIntelligenceDemo />
-      <Resume />
-      <Experience />
       <Credentials />
       <DeliveryExposure />
+      <Resume />
       <Footer />
     </>
   );

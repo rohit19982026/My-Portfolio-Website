@@ -32,7 +32,7 @@ function CredlyBadge({ badgeId }: { badgeId: string }) {
  * The first screen answers what a hiring manager asks first, in order:
  * who is this, at what level, why them, and what do I do next. Name, role,
  * a one-sentence pitch, four numbers from the resume and the resume itself,
- * all above the fold on a laptop.
+ * all above the fold on a laptop. The Credly badges sit just below, full size.
  */
 export default function Hero() {
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -92,7 +92,23 @@ export default function Hero() {
               {hero.pitch}
             </p>
 
-            <div data-intro="wipe" style={D(5)} className="mt-7 flex flex-wrap items-center gap-3">
+            {/* the four numbers, from the resume, on the first screen */}
+            <dl
+              data-intro="wipe"
+              style={D(4)}
+              className="mt-7 grid max-w-[640px] grid-cols-2 gap-px overflow-hidden rounded-2xl border border-card-border bg-card-border sm:grid-cols-4"
+            >
+              {hero.stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse justify-end bg-surface px-4 py-3.5 sm:px-4 sm:py-4">
+                  <dt className="mt-1.5 text-[12.5px] leading-snug text-fg/65">{s.label}</dt>
+                  <dd className="font-heading text-[26px] font-bold leading-none tracking-tight text-fg sm:text-[28px]">
+                    {s.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div data-intro="wipe" style={D(5)} className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={links.resume}
                 download={links.resumeFile}
@@ -146,34 +162,22 @@ export default function Hero() {
               </li>
             </ul>
 
-            <div data-intro="wipe" style={D(7)} className="mt-6 flex flex-wrap items-start gap-3">
-              <p className="basis-full font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-fg/55">
-                My certification credentials via Credly
-              </p>
-              <CredlyBadge badgeId="a388e87c-806c-4686-ad52-6b0703386abe" />
-              <CredlyBadge badgeId="dbedad99-3dcb-4d10-b727-53574049235d" />
-            </div>
           </div>
         </div>
 
-        {/* the four numbers, from the resume */}
-        <dl className="mt-10 grid grid-cols-2 overflow-hidden rounded-2xl border border-card-border bg-surface sm:mt-12 lg:grid-cols-4">
-          {hero.stats.map((s, i) => (
-            <div
-              key={s.label}
-              data-intro="wipe"
-              style={D(8 + i)}
-              className={`flex flex-col-reverse justify-end p-5 sm:p-6 ${i % 2 === 1 ? "border-l border-card-border" : ""} ${
-                i > 1 ? "border-t border-card-border lg:border-t-0" : ""
-              } ${i === 2 ? "lg:border-l" : ""}`}
-            >
-              <dt className="mt-2 text-[13.5px] leading-snug text-fg/65 sm:text-[14.5px]">{s.label}</dt>
-              <dd className="font-heading text-[32px] font-bold leading-none tracking-tight text-fg sm:text-[42px]">
-                {s.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {/* verified badges, full size, below the first screen */}
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 rounded-2xl border border-card-border bg-surface px-5 py-5 sm:mt-12 sm:px-7">
+          <div className="min-w-[200px] flex-1">
+            <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-accent">Verified on Credly</p>
+            <p className="mt-1.5 max-w-[300px] text-[14.5px] leading-snug text-fg/70">
+              Claude Certified Architect from Anthropic, and Professional Scrum Master from Scrum.org.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-start gap-3">
+            <CredlyBadge badgeId="a388e87c-806c-4686-ad52-6b0703386abe" />
+            <CredlyBadge badgeId="dbedad99-3dcb-4d10-b727-53574049235d" />
+          </div>
+        </div>
       </div>
 
       <Script src="https://cdn.credly.com/assets/utilities/embed.js" strategy="lazyOnload" />

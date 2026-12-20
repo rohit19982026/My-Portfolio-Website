@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { BarChart3, CalendarDays, Receipt, Repeat, Siren, Sparkles } from "lucide-react";
+import { BarChart3, CalendarDays, Check, Receipt, Repeat, Siren, Sparkles } from "lucide-react";
 import ProgramLifecycle from "./ProgramLifecycle";
 
 const VIOLET = "#8B7FF0";
@@ -23,6 +23,13 @@ const rhythm = [
   { Icon: Siren, every: "As needed", short: "As needed", what: "Change orders and escalations", agent: false },
 ] as const;
 
+// What a client can count on, each one stated on the resume.
+const promises = [
+  "Risks go to client leadership early, with options and a revised plan.",
+  "Every request past the SOW gets sized and agreed as a change order.",
+  "Budget, burn and invoices are checked every month.",
+] as const;
+
 const skills = [
   "Stakeholder management",
   "Executive communication",
@@ -33,7 +40,7 @@ const aiTools = ["Claude & Claude Code", "Glean agents", "n8n", "MCP", "Jira RES
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-function ValueBand({ showStats }: { showStats: boolean }) {
+function ValueBand({ showStats, showToolkit }: { showStats: boolean; showToolkit: boolean }) {
   const reduce = useReducedMotion();
   const rise = (delay = 0) =>
     reduce
@@ -75,16 +82,27 @@ function ValueBand({ showStats }: { showStats: boolean }) {
           <motion.h2
             id="value-heading"
             {...rise(0.05)}
-            className="mt-5 font-heading text-[32px] font-bold leading-[1.08] tracking-[-0.02em] sm:text-[44px]"
+            className="mt-5 font-sans text-[30px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[42px]"
           >
-            How I keep four or five programs{" "}
-            <span className="text-accent">on track at once.</span>
+            The same routine{" "}
+            <span className="text-accent">on every program.</span>
           </motion.h2>
 
           <motion.p {...rise(0.1)} className="mt-5 max-w-[520px] text-[16px] leading-[1.65] text-fg/70">
-            I&apos;m accountable for scope, budget and stakeholders on four or five programs at a time. The agents I
-            built handle the reporting, so leaders get a clear answer instead of a status chase.
+            Running several programs at once only works with a fixed rhythm. My agents run the reporting parts, so
+            client leaders get a clear answer without chasing anyone for status.
           </motion.p>
+
+          <motion.ul {...rise(0.15)} className="mt-7 space-y-3">
+            {promises.map((p) => (
+              <li key={p} className="flex items-start gap-3 text-[15px] leading-snug text-fg/85">
+                <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+                  <Check size={13} strokeWidth={3} aria-hidden="true" />
+                </span>
+                {p}
+              </li>
+            ))}
+          </motion.ul>
 
           {showStats && (
           <motion.dl
@@ -157,12 +175,13 @@ function ValueBand({ showStats }: { showStats: boolean }) {
             ))}
           </ul>
           <p className="mt-3 flex items-center gap-2 text-[12.5px] text-fg/55">
-            <Sparkles size={13} style={{ color: "#5B4FD6" }} aria-hidden="true" /> Agents run these routines
+            <Sparkles size={13} style={{ color: "#5B4FD6" }} aria-hidden="true" /> Marked rows are run by my agents
           </p>
         </div>
       </div>
 
-      {/* Toolkit footer */}
+      {/* Toolkit footer (off on the home page, where the stack section lists every tool) */}
+      {showToolkit && (
       <motion.div
         {...rise()}
         style={{ borderColor: "var(--color-card-border)" }}
@@ -195,15 +214,22 @@ function ValueBand({ showStats }: { showStats: boolean }) {
           </ul>
         </div>
       </motion.div>
+      )}
     </section>
   );
 }
 
 /** `showStats` is off on the home page, where the hero already shows the numbers. */
-export default function ValueSnapshot({ showStats = true }: { showStats?: boolean }) {
+export default function ValueSnapshot({
+  showStats = true,
+  showToolkit = false,
+}: {
+  showStats?: boolean;
+  showToolkit?: boolean;
+}) {
   return (
     <div className="space-y-14 sm:space-y-16">
-      <ValueBand showStats={showStats} />
+      <ValueBand showStats={showStats} showToolkit={showToolkit} />
       <ProgramLifecycle />
     </div>
   );

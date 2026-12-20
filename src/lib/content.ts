@@ -4,12 +4,13 @@
  * on the site. Nothing is rounded up.
  */
 
+// In page order: proof, history, method, demo, credentials, contact.
 export const navLinks = [
   { label: "Work", href: "#work" },
-  { label: "Demo", href: "#pm-demo" },
   { label: "Experience", href: "#experience" },
+  { label: "How I work", href: "#how" },
+  { label: "Demo", href: "#pm-demo" },
   { label: "Credentials", href: "#credentials" },
-  { label: "Stack", href: "#stack" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -34,8 +35,8 @@ export const hero = {
   stats: [
     { value: "6+", label: "years in IT delivery" },
     { value: "4–5", label: "programs at once, $500K–$2M each" },
-    { value: "12–15", label: "engineers on each program" },
-    { value: "3", label: "clients extended into analytics and AI/ML" },
+    { value: "12–15", label: "engineers per program" },
+    { value: "70", label: "PMs use the agents I built" },
   ],
 };
 
@@ -53,22 +54,22 @@ export const work = {
       key: "delivery",
       kicker: "Delivery",
       title: "Data migrations, kickoff to go-live",
-      body: "My programs move clients' legacy systems to Snowflake and AWS, and their reporting to Tableau and Sigma. I own scope, timeline and budget through to production. Engineering leads own the design; I run the plan, the risks and the dependencies.",
-      proof: "Engineers on my programs build with Claude Code and Snowflake Cortex Code.",
+      body: "My programs move clients' legacy systems to Snowflake and AWS, and their reporting to Tableau and Sigma. Engineering leads own the design. I own scope, timeline and budget, and run the plan, the risks and the dependencies.",
+      proof: "4–5 programs at once, each with 12–15 engineers, through to go-live.",
     },
     {
       key: "clients",
       kicker: "Clients and budget",
       title: "Clients who stay",
-      body: "I'm the main contact for client VPs, directors and C-level sponsors, across a 10–12 hour time gap. I run the budget, forecast and monthly invoicing, and agree a change order when a request goes past the SOW.",
+      body: "I'm the main contact for client VPs, directors and C-level sponsors. I run the budget, forecast and monthly invoicing, raise risks early with options, and agree a change order when a request goes past the SOW.",
       proof: "3 clients extended into analytics and AI/ML work after their data migration.",
     },
     {
       key: "ai",
       kicker: "AI for project work",
       title: "Agents my team actually uses",
-      body: "I build agents in Claude and Glean that take over routine project admin: project setup, weekly status updates and dependency tracking. A 70-member project management team uses them, and they earned phData's Innovation Award.",
-      proof: "4–8 hours of admin saved a week.",
+      body: "I build agents in Claude and Glean that take over routine project admin: project setup, weekly status updates and dependency tracking. They earned phData's Innovation Award.",
+      proof: "Used by a 70-member PM team, saving 4–8 hours of admin a week.",
     },
   ],
   // The one before-and-after worth drawing. Both bars are to scale.
@@ -84,7 +85,7 @@ export const demo = {
   eyebrow: "Live demo",
   title: "Try the dashboards I run programs with.",
   intro:
-    "Working copies of three dashboards I use, filled with made-up data. Click around: roadmap, budget, risks and goals.",
+    "Working copies of three dashboards I use to run programs. Click around: roadmap, budget, risks and goals.",
   how: "Behind them: Claude reads chat, email, calendar, meeting notes, finance and staffing data, applies my playbooks for health, burn and risk, and drafts the update with its sources.",
 };
 

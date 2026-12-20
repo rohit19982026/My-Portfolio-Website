@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import SectionHeading from "./ui/SectionHeading";
+import type { CSSProperties } from "react";
+import SectionTitle from "./ui/SectionTitle";
+import ToolsPanel from "./ToolsPanel";
 
 /*
  * Section 05 follows the supplied design: three tinted cards (number, 3D
@@ -66,7 +68,7 @@ const cards: Card[] = [
     tint: "#fff7e8",
     art: { src: "/stack/art-bolt.png", w: 210, h: 190 },
     blurb:
-      "What I build with: Glean Agent Builder and Claude for the PMO agents, Google Apps Script and the Jira REST API for the dependency tracker, and n8n for workflow automation. MCP connections link them to Salesforce, Slack and Google Drive.",
+      "What I build with: Glean Agent Builder and Claude for the PMO agents, Google Apps Script and the Jira REST API for the dependency tracker, and n8n for workflow automation. MCP connections link them to Salesforce, Slack and Google Drive. I also built an online store with Claude Code, Vercel and Supabase.",
     chips: [
       { name: "Glean", icon: "glean" },
       { name: "Claude", icon: "claude" },
@@ -87,7 +89,7 @@ const cards: Card[] = [
     tint: "#eef6ff",
     art: { src: "/stack/art-db.png", w: 225, h: 195 },
     blurb:
-      "The data programs I've managed ran on Snowflake and Databricks, along with Redshift, SQL Server, Hadoop and Sigma. I scope the work and follow the technical discussion; the engineers build it.",
+      "My programs move legacy systems to Snowflake and AWS, and reporting to Tableau and Sigma. Others have run on Databricks, Redshift, SQL Server and Hadoop. I scope the work and follow the technical discussion; the engineers build it.",
     chips: [
       { name: "Snowflake", icon: "snowflake" },
       { name: "Databricks", icon: "databricks" },
@@ -177,21 +179,12 @@ export default function DeliveryExposure() {
 
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
         <div className="mb-9 sm:mb-12">
-          <SectionHeading
-            variant="sans"
-            eyebrow="Tools & Platforms"
-            segments={[
-              { text: "Behind the", style: "fill" },
-              { text: "Programs", style: "lime" },
-            ]}
-            ink={INK}
-            accent={BLUE}
-            fontSize="clamp(2.2rem, 9.5vw, 3.7rem)"
-          />
-          <p data-flow="ink" className="mt-4 max-w-2xl font-sans text-[15px] leading-relaxed sm:text-[17px]" style={{ color: MUTED }}>
-            The platforms my programs have run on. I don&apos;t engineer on them, but I know them well enough to scope the
-            work and keep up in technical discussions. The last group is different: those are the tools I build with.
-          </p>
+          <div style={{ "--color-fg": INK, "--color-accent": BLUE } as CSSProperties}>
+            <SectionTitle id="stack-title" eyebrow="Tools and platforms" title="The tools behind the programs.">
+              The platforms my programs run on, which I know well enough to scope the work and follow the technical
+              discussion, and the tools I build my agents with.
+            </SectionTitle>
+          </div>
         </div>
 
         <ol className="grid gap-4 sm:gap-5">
@@ -199,6 +192,10 @@ export default function DeliveryExposure() {
             <StackCard key={card.n} card={card} index={i} />
           ))}
         </ol>
+
+        <div className="mt-5">
+          <ToolsPanel />
+        </div>
       </div>
     </section>
   );

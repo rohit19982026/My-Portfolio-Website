@@ -4,7 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, Download, ExternalLink, Eye, FileText } from "lucide-react";
-import SectionHeading from "./ui/SectionHeading";
+import SectionTitle from "./ui/SectionTitle";
 import GithubMark from "./icons/GithubMark";
 import ResumePreview from "./ResumePreview";
 import GitHubPreview from "./GitHubPreview";
@@ -166,19 +166,11 @@ export default function Resume() {
   const [githubOpen, setGithubOpen] = useState(false);
 
   return (
-    <section id="resume" data-flow="sheet" className="relative overflow-hidden py-14 bg-surface border-t-2 border-fg/10 sm:py-24">
+    <section id="resume" aria-labelledby="resume-title" data-flow="sheet" className="relative overflow-hidden py-14 bg-surface border-t-2 border-fg/10 sm:py-24">
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="RESUME & GITHUB"
-          segments={[
-            { text: "Resume", style: "fill" },
-            { text: "and GitHub.", style: "lime" },
-          ]}
-          className="mb-5"
-        />
-        <p data-flow="ink" className="text-[16px] text-fg/70 max-w-xl leading-relaxed mb-8 sm:mb-12">
-          Download my resume, or look through my code on GitHub.
-        </p>
+        <SectionTitle id="resume-title" eyebrow="Resume and GitHub" title="Take the details with you." className="mb-8 sm:mb-12">
+          Preview or download my resume, or look through my code on GitHub.
+        </SectionTitle>
 
         <div className="mx-auto grid max-w-3xl grid-cols-2 gap-3 sm:gap-6">
           <Card
