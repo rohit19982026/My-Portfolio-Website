@@ -19,7 +19,7 @@ export default function SectionTitle({
 }) {
   return (
     <Reveal className={`section-title max-w-2xl ${className}`}>
-      <p className="flex items-center gap-3 font-heading text-[12px] font-bold uppercase tracking-[0.18em] text-accent">
+      <p className="flex items-center gap-3 font-heading text-[14px] font-semibold text-accent">
         <span aria-hidden className="st-rule h-[2px] w-8 bg-accent" />
         {eyebrow}
       </p>

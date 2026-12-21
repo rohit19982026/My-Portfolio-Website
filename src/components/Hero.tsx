@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "framer-motion";
 import Script from "next/script";
-import { useState, type CSSProperties } from "react";
+import { Fragment, useState, type CSSProperties } from "react";
 import { BadgeCheck, Download, Eye, Mail, MapPin } from "lucide-react";
 import HeroPortrait from "./HeroPortrait";
 import CountUp from "./ui/CountUp";
@@ -57,17 +57,22 @@ export default function Hero() {
             <p
               data-intro="wipe"
               style={D(0)}
-              className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-accent sm:text-[13px]"
+              className="font-heading text-[15px] font-semibold text-accent sm:text-[16px]"
             >
               {hero.role}
             </p>
             <h1 id="hero-name" className="mt-3 font-sans font-extrabold leading-[1.02] tracking-[-0.04em] text-fg lg:mt-5">
-              <span className="intro-line" style={{ fontSize: "clamp(2rem, 8.5vw, 4.6rem)" }}>
-                <span data-intro="rise" style={D(1)}>
-                  {hero.name}
-                  <span data-intro="stamp" style={D(4)} className="text-lime">
-                    .
-                  </span>
+              <span className="block" style={{ fontSize: "clamp(2rem, 8.5vw, 4.6rem)" }}>
+                {hero.name.split(" ").map((word, w) => (
+                  <Fragment key={word}>
+                    {w > 0 && " "}
+                    <span className="intro-word" style={{ "--w": w + 1 } as CSSProperties}>
+                      {word}
+                    </span>
+                  </Fragment>
+                ))}
+                <span data-intro="stamp" style={D(8)} className="text-lime">
+                  .
                 </span>
               </span>
             </h1>
@@ -83,8 +88,8 @@ export default function Hero() {
 
           <div className="col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-2">
             <p
-              data-intro="wipe"
-              style={D(3)}
+              data-intro="enter"
+              style={D(4)}
               className="mt-5 max-w-[620px] text-[17px] leading-[1.55] text-fg/75 sm:text-[21px]"
             >
               {hero.pitch}
@@ -92,8 +97,8 @@ export default function Hero() {
 
             {/* the four numbers, from the resume, on the first screen */}
             <dl
-              data-intro="wipe"
-              style={D(4)}
+              data-intro="enter"
+              style={D(5)}
               className="mt-8 grid max-w-[640px] grid-cols-2 gap-y-5 border-t border-card-border pt-5 sm:grid-cols-4"
             >
               {hero.stats.map((s, i) => (
@@ -109,34 +114,27 @@ export default function Hero() {
               ))}
             </dl>
 
-            <div data-intro="wipe" style={D(5)} className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={links.resume}
-                download={links.resumeFile}
-                className="group inline-flex min-h-12 items-center gap-2 rounded-pill bg-lime px-6 font-heading text-[14px] font-bold text-ink shadow-[0_10px_24px_-12px_rgba(180,220,0,0.9)] transition hover:brightness-95 motion-safe:hover:-translate-y-0.5"
-              >
-                <Download size={16} aria-hidden className="transition-transform duration-300 motion-safe:group-hover:translate-y-0.5" /> Download resume
+            <div data-intro="enter" style={D(6)} className="mt-7 flex flex-wrap items-center gap-3">
+              <a href={links.resume} download={links.resumeFile} className="btn btn-primary">
+                <Download size={16} strokeWidth={2.4} aria-hidden className="btn-icon btn-icon-down" /> Download resume
               </a>
               <button
                 type="button"
                 onClick={() => setPreviewOpen(true)}
                 aria-haspopup="dialog"
                 aria-label="Preview my resume"
-                className="inline-flex min-h-12 items-center gap-2 rounded-pill border-2 border-fg/20 px-5 font-heading text-[14px] font-bold text-fg transition hover:border-accent hover:text-accent"
+                className="btn btn-secondary"
               >
                 <Eye size={16} aria-hidden /> Preview
               </button>
-              <a
-                href={links.email}
-                className="inline-flex min-h-12 items-center gap-2 rounded-pill border-2 border-fg/20 px-5 font-heading text-[14px] font-bold text-fg transition hover:border-accent hover:text-accent"
-              >
-                <Mail size={16} aria-hidden /> Email me
+              <a href={links.email} className="btn btn-secondary">
+                <Mail size={16} aria-hidden className="btn-icon btn-icon-right" /> Email me
               </a>
             </div>
 
             <ul
-              data-intro="wipe"
-              style={D(6)}
+              data-intro="enter"
+              style={D(7)}
               className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] text-fg/65"
               aria-label="Certifications and location"
             >
@@ -148,7 +146,7 @@ export default function Hero() {
                       href={c.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline decoration-fg/25 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                      className="ulink"
                     >
                       {c.short}
                     </a>
@@ -169,7 +167,7 @@ export default function Hero() {
         {/* verified badges, full size, below the first screen */}
         <div className="mt-12 grid items-center gap-6 border-t border-card-border pt-8 sm:mt-14 md:grid-cols-[1fr_auto] md:gap-10">
           <div className="max-w-[440px]">
-            <p className="font-heading text-[12px] font-bold uppercase tracking-[0.16em] text-accent">Verified on Credly</p>
+            <p className="font-heading text-[14px] font-semibold text-accent">Verified on Credly</p>
             <p className="mt-2 font-sans text-[22px] font-bold leading-snug tracking-[-0.02em] text-fg sm:text-[26px]">
               Certified by Anthropic and Scrum.org.
             </p>

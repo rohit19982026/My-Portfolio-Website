@@ -128,11 +128,19 @@ export default function PMIntelligenceDemo() {
                 aria-selected={on}
                 aria-controls="demo-panel"
                 onClick={() => setActive(i)}
-                className={`group flex min-h-14 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                  on ? "border-transparent bg-accent shadow-lg" : "border-fg/15 bg-fg/[0.03] hover:border-accent/50 hover:bg-fg/[0.05]"
+                className={`group relative isolate flex min-h-14 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-[border-color,background-color,color,transform] duration-200 [touch-action:manipulation] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  on ? "border-transparent" : "border-fg/15 bg-fg/[0.03] hover:border-fg/30 hover:bg-fg/[0.05]"
                 }`}
                 style={on ? { color: "var(--color-surface-alt)" } : undefined}
               >
+                {on && (
+                  <motion.span
+                    layoutId="demo-tab-bg"
+                    aria-hidden
+                    className="absolute inset-0 -z-10 rounded-2xl bg-accent shadow-[0_14px_30px_-16px_rgba(13,34,238,0.7)]"
+                    transition={{ type: "spring", stiffness: 420, damping: 38 }}
+                  />
+                )}
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${on ? "bg-white/20" : "bg-accent"}`}
                   style={on ? undefined : { color: "var(--color-surface-alt)" }}

@@ -128,19 +128,19 @@ export default function Navbar() {
                 key={link.href}
                 href={`/${link.href}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative whitespace-nowrap px-2.5 py-3 text-[11px] font-heading font-semibold uppercase tracking-[0.14em] transition-colors xl:px-3.5 ${
-                  isActive ? "text-accent" : "text-fg/70 hover:text-accent"
+                className={`relative isolate whitespace-nowrap rounded-full px-3 py-2 text-[13.5px] font-heading font-semibold transition-colors duration-200 xl:px-3.5 ${
+                  isActive ? "text-fg" : "text-fg/60 hover:text-fg"
                 }`}
               >
-                {link.label}
                 {isActive && (
                   <motion.span
-                    layoutId="nav-active-dot"
-                    className="absolute left-1/2 bottom-0.5 w-1 h-1 rounded-full bg-accent"
-                    style={{ x: "-50%" }}
-                    transition={{ duration: 0.25 }}
+                    layoutId="nav-active-pill"
+                    aria-hidden
+                    className="absolute inset-0 -z-10 rounded-full bg-fg/[0.07]"
+                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 40, mass: 0.8 }}
                   />
                 )}
+                {link.label}
               </a>
             );
           })}
@@ -154,7 +154,7 @@ export default function Navbar() {
             <GithubMark className="w-[18px] h-[18px]" />
           </a>
           <ThemeToggle className="ml-1" />
-          <Button href={links.resume} download={links.resumeFile} size="sm" className="ml-3 min-h-11 whitespace-nowrap">
+          <Button href={links.resume} download={links.resumeFile} size="sm" className="ml-3">
             Resume
           </Button>
         </nav>

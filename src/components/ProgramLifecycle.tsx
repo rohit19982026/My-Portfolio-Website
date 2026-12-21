@@ -148,7 +148,7 @@ export default function ProgramLifecycle() {
   return (
     <section aria-labelledby="lifecycle-heading">
       <motion.div {...rise()} className="max-w-2xl">
-        <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
+        <p className="font-heading text-[14px] font-semibold text-accent">
           The program lifecycle
         </p>
         <h2
@@ -175,7 +175,7 @@ export default function ProgramLifecycle() {
             <motion.li
               key={p.name}
               {...rise(i * 0.06)}
-              className="group relative flex flex-col rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-18px_rgba(13,13,15,0.35)]"
+              className="relative flex flex-col rounded-2xl p-5"
               style={{ background: "var(--color-surface-alt)", border: "1px solid var(--color-card-border)" }}
             >
               <div className="flex items-center justify-between">
@@ -223,7 +223,7 @@ export default function ProgramLifecycle() {
 
       {/* Work that runs alongside the phases */}
       <motion.div {...rise()} className="mt-14 max-w-2xl">
-        <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-accent">All along the way</p>
+        <p className="font-heading text-[14px] font-semibold text-accent">All along the way</p>
         <h3 className="mt-2 font-heading text-[24px] font-bold leading-[1.15] tracking-[-0.01em] text-fg sm:text-[30px]">
           What I run in every phase.
         </h3>
@@ -240,7 +240,7 @@ export default function ProgramLifecycle() {
           className="grid grid-cols-[230px_1fr]"
           style={{ background: "var(--color-card)", borderBottom: "1px solid var(--color-card-border)" }}
         >
-          <p className="flex items-center px-5 py-3 font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/55">
+          <p className="flex items-center px-5 py-3 font-heading text-[14px] font-semibold text-fg/60">
             Runs alongside
           </p>
           <div className="grid grid-cols-5">

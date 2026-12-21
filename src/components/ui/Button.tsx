@@ -1,7 +1,4 @@
-"use client";
-
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import type { ReactNode, MouseEvent as ReactMouseEvent } from "react";
+import type { ReactNode } from "react";
 
 type ButtonProps = {
   href?: string;
@@ -15,26 +12,9 @@ type ButtonProps = {
   download?: boolean | string;
 };
 
-function useMagnetic() {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 300, damping: 20 });
-  const springY = useSpring(y, { stiffness: 300, damping: 20 });
-
-  const handleMove = (e: ReactMouseEvent<HTMLElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - (rect.left + rect.width / 2)) * 0.25);
-    y.set((e.clientY - (rect.top + rect.height / 2)) * 0.4);
-  };
-  const handleLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return { style: { x: springX, y: springY }, handleMove, handleLeave };
-}
-
+/** The site's one button. Styling and motion live in `.btn` (globals.css):
+ *  it presses at once, releases on a short ease, and the primary one catches
+ *  a single light sweep when a pointer arrives. */
 export default function Button({
   href,
   onClick,
@@ -46,43 +26,18 @@ export default function Button({
   rel,
   download,
 }: ButtonProps) {
-  const { style, handleMove, handleLeave } = useMagnetic();
-
-  const sizeClasses = size === "sm" ? "px-4 py-2 text-[11px]" : "px-6 py-3.5 text-[12px]";
-  const variantClasses =
-    variant === "primary"
-      ? "bg-lime text-ink"
-      : "bg-transparent text-fg border-2 border-fg/30 hover:border-accent hover:text-accent";
-  const classes = `inline-flex items-center gap-2 rounded-pill font-heading font-bold uppercase tracking-[0.12em] transition-colors duration-[var(--duration-base)] ${sizeClasses} ${variantClasses} ${className}`;
+  const classes = `btn btn-${variant} ${size === "sm" ? "!min-h-10 !px-4 !text-[13px]" : ""} ${className}`;
 
   if (href) {
     return (
-      <motion.a
-        href={href}
-        target={target}
-        rel={rel}
-        download={download}
-        onMouseMove={handleMove}
-        onMouseLeave={handleLeave}
-        whileTap={{ scale: 0.97 }}
-        style={style}
-        className={classes}
-      >
+      <a href={href} target={target} rel={rel} download={download} className={classes}>
         {children}
-      </motion.a>
+      </a>
     );
   }
-
   return (
-    <motion.button
-      onClick={onClick}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      whileTap={{ scale: 0.97 }}
-      style={style}
-      className={classes}
-    >
+    <button type="button" onClick={onClick} className={classes}>
       {children}
-    </motion.button>
+    </button>
   );
 }

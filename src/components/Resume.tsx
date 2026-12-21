@@ -126,7 +126,7 @@ function Card({
           onClick={onPreview}
           aria-haspopup="dialog"
           aria-label={previewLabel ?? "Preview"}
-          className="group relative mb-2 flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.04em] transition-[transform,box-shadow,border-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[#0d22ee] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d22ee] sm:mb-3 sm:h-14 sm:gap-3 sm:text-[13.5px] sm:tracking-[0.06em]"
+          className="press group relative mb-2 flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.04em] transition-[transform,box-shadow,border-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[#0d22ee] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d22ee] sm:mb-3 sm:h-14 sm:gap-3 sm:text-[13.5px] sm:tracking-[0.06em]"
           style={{
             background: "rgba(255,255,255,0.85)",
             border: "1.5px solid rgba(13,13,15,0.14)",
@@ -143,7 +143,7 @@ function Card({
         aria-label={ariaLabel}
         {...(download ? { download } : {})}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="group relative flex h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.04em] transition-transform motion-safe:hover:-translate-y-0.5 sm:h-16 sm:gap-4 sm:px-6 sm:text-[13.5px] sm:tracking-[0.06em]"
+        className="press group relative flex h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.04em] sm:h-16 sm:gap-4 sm:px-6 sm:text-[13.5px] sm:tracking-[0.06em]"
         style={{
           background: "linear-gradient(180deg, #e3ff66 0%, #d7ff3f 100%)",
           boxShadow: "0 14px 26px -14px rgba(160,210,0,0.9), inset 0 1px 0 rgba(255,255,255,0.6)",

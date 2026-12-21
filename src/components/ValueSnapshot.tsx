@@ -129,7 +129,7 @@ function ValueBand({ showStats, showToolkit }: { showStats: boolean; showToolkit
         <div className="flex flex-col">
           <motion.div {...rise()} className="flex items-end justify-between gap-4">
             <div>
-              <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/55">
+              <p className="font-heading text-[14px] font-semibold text-fg/60">
                 How I keep it on track
               </p>
               <p className="mt-1 text-[14px] text-fg/70">The routine behind every program.</p>
@@ -187,7 +187,7 @@ function ValueBand({ showStats, showToolkit }: { showStats: boolean; showToolkit
         className="grid gap-5 border-t bg-card px-6 py-6 sm:px-10 md:grid-cols-2 lg:px-14"
       >
         <div>
-          <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/55">Leadership</p>
+          <p className="font-heading text-[14px] font-semibold text-fg/60">Leadership</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {skills.map((s) => (
               <li key={s} className="rounded-full border border-fg/20 px-3 py-1.5 text-[13px] text-fg/85">
@@ -197,7 +197,7 @@ function ValueBand({ showStats, showToolkit }: { showStats: boolean; showToolkit
           </ul>
         </div>
         <div>
-          <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/55">
+          <p className="font-heading text-[14px] font-semibold text-fg/60">
             AI and automation
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">

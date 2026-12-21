@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { ReactLenis, useLenis } from "lenis/react";
+import { MotionConfig } from "framer-motion";
 import { NAV_OFFSET, registerLenis, scrollToTarget } from "@/lib/scrollTo";
 
 /** Hands the Lenis instance to scrollTo.ts, or switches smoothing off entirely
@@ -49,7 +50,8 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
   return (
     <ReactLenis root options={{ autoRaf: true, lerp: 0.11, wheelMultiplier: 0.95, allowNestedScroll: true }}>
       <LenisBridge />
-      {children}
+      {/* every framer-motion animation on the page follows the visitor's reduced-motion setting */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ReactLenis>
   );
 }

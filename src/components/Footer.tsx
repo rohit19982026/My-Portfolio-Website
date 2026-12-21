@@ -73,7 +73,7 @@ export default function Footer() {
             <a
               href={EMAIL}
              
-              className="group mt-8 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full border bg-white/60 pl-7 pr-2.5 font-sans text-[18px] font-medium transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(13,13,15,.35)] sm:h-[68px]"
+              className="press group mt-8 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full border bg-white/60 pl-7 pr-2.5 font-sans text-[18px] font-medium transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(13,13,15,.35)] sm:h-[68px]"
               style={{ borderColor: LINE }}
             >
               <Mail size={24} strokeWidth={1.8} />
@@ -91,7 +91,7 @@ export default function Footer() {
             <a
               href={PHONE}
              
-              className="group mt-4 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full border bg-white/60 pl-7 pr-2.5 font-sans text-[18px] font-medium transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(13,13,15,.35)] sm:h-[68px]"
+              className="press group mt-4 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full border bg-white/60 pl-7 pr-2.5 font-sans text-[18px] font-medium transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(13,13,15,.35)] sm:h-[68px]"
               style={{ borderColor: LINE }}
             >
               <Phone size={24} strokeWidth={1.8} />
@@ -109,7 +109,7 @@ export default function Footer() {
             <a
               href={links.resume}
               download={links.resumeFile}
-              className="group mt-4 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full pl-7 pr-2.5 font-sans text-[18px] font-semibold transition-[filter] hover:brightness-95 sm:h-[68px]"
+              className="press group mt-4 flex h-16 w-full max-w-[28rem] items-center gap-5 rounded-full pl-7 pr-2.5 font-sans text-[18px] font-semibold transition-[filter] hover:brightness-95 sm:h-[68px]"
               style={{ background: "#d7ff3f", color: INK }}
             >
               <Download size={24} strokeWidth={1.8} />
