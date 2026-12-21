@@ -423,10 +423,54 @@ h1, h2, h3, h4 { text-wrap: balance; }
 
 /* Section titles (components/ui/SectionTitle.tsx): the eyebrow rule draws in,
    then the title rises, the first time a section is seen. */
-.section-title .st-rule { transform-origin: left center; }
+/* Eyebrow pill with a softly pulsing live dot. */
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.85rem 0.38rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface-alt));
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.eyebrow-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-lime);
+  box-shadow: 0 0 0 1.5px var(--color-ink);
+}
+.flow-on .eyebrow-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-lime);
+  animation: dot-ping 2.4s var(--ease-expo) infinite;
+}
+@keyframes dot-ping { 0% { opacity: 0.9; transform: scale(0.6); } 70%, 100% { opacity: 0; transform: scale(1.6); } }
+
+/* The closing words of a title sit on a lime marker stroke. */
+.title-mark {
+  background-image: linear-gradient(var(--color-lime), var(--color-lime));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.32em;
+  padding: 0 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:root[data-theme="dark"] .title-mark { color: var(--color-ink); background-size: 100% 0.92em; background-position: 0 70%; }
+.flow-on .section-title .title-mark { transition: background-size 0.9s var(--ease-expo) 0.25s; }
+.flow-on .section-title:not(.is-in) .title-mark { background-size: 0% 0.32em; }
+.flow-on:root[data-theme="dark"] .section-title:not(.is-in) .title-mark { background-size: 0% 0.92em; }
 .flow-on .section-title.reveal:not(.is-in) { opacity: 1; translate: none; }
-.flow-on .section-title .st-rule { transition: scale 0.6s var(--ease-signature); }
-.flow-on .section-title:not(.is-in) .st-rule { scale: 0 1; }
 .flow-on .section-title .st-body { transition: opacity 0.6s var(--ease-expo) 0.08s, translate 0.6s var(--ease-expo) 0.08s, filter 0.6s var(--ease-expo) 0.08s; }
 .flow-on .section-title:not(.is-in) .st-body { opacity: 0; translate: 0 12px; filter: blur(5px); }
 
@@ -471,41 +515,37 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .btn-icon { transition: transform 200ms var(--ease-enter); }
 
+/* Primary: a solid ink pill with a lime icon bubble that rolls on hover.
+   In dark mode it flips to a light pill, the bubble stays lime. */
 .btn-primary {
+  padding: 0 0.45rem 0 1.4rem;
+  background: var(--color-fg);
+  color: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(13, 13, 15, 0.2), 0 14px 28px -16px rgba(13, 13, 15, 0.7);
+}
+.btn-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  margin-left: 0.35rem;
+  border-radius: 999px;
   background: var(--color-lime);
   color: var(--color-ink);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(13, 13, 15, 0.08),
-    0 1px 2px rgba(13, 13, 15, 0.18),
-    0 10px 24px -14px rgba(150, 190, 0, 0.9);
-}
-/* a single light sweep across the button when the pointer arrives */
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
-  transform: translateX(-120%);
-  pointer-events: none;
+  transition: transform 320ms var(--ease-expo);
 }
 .btn-secondary {
-  background: var(--color-surface-alt);
+  background: color-mix(in srgb, var(--color-surface-alt) 80%, transparent);
   color: var(--color-fg);
-  border: 1.5px solid color-mix(in srgb, var(--color-fg) 16%, transparent);
-  box-shadow: 0 1px 2px rgba(13, 13, 15, 0.06);
+  border: 1.5px solid color-mix(in srgb, var(--color-fg) 18%, transparent);
+  backdrop-filter: blur(6px);
 }
+.btn-secondary .btn-icon { color: var(--color-accent); }
 @media (hover: hover) and (pointer: fine) {
-  .btn-primary:hover {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      inset 0 -1px 0 rgba(13, 13, 15, 0.08),
-      0 1px 2px rgba(13, 13, 15, 0.18),
-      0 16px 30px -14px rgba(150, 190, 0, 0.95);
-  }
-  .btn-primary:hover::after { transform: translateX(120%); transition: transform 700ms var(--ease-expo); }
-  .btn-secondary:hover { border-color: color-mix(in srgb, var(--color-fg) 42%, transparent); }
+  .btn-primary:hover { box-shadow: 0 1px 2px rgba(13, 13, 15, 0.2), 0 20px 36px -16px rgba(13, 13, 15, 0.75); }
+  .btn-primary:hover .btn-bubble { transform: scale(1.08) rotate(-12deg); }
+  .btn-secondary:hover { border-color: var(--color-accent); color: var(--color-accent); }
   .btn:hover .btn-icon-down { transform: translateY(2px); }
   .btn:hover .btn-icon-right { transform: translateX(3px); }
 }
@@ -530,7 +570,48 @@ h1, h2, h3, h4 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn-icon, .ulink { transition-property: background-color, border-color, color, box-shadow, background-size; }
   .btn:active { transform: none; }
-  .btn-primary::after { display: none; }
+  .btn-bubble { transition: none; }
+}
+
+/* Hero: chips that float around the portrait. */
+.float-chip {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.85rem 0.5rem 0.5rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-ink);
+  border: 1px solid rgba(13, 13, 15, 0.08);
+  box-shadow: 0 18px 36px -18px rgba(13, 13, 15, 0.45);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.float-chip small { display: block; font-size: 11px; font-weight: 600; color: #5f6477; }
+.float-chip strong { display: block; font-size: 13.5px; font-weight: 800; }
+.flow-on .float-chip { animation: chip-float 6s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+@keyframes chip-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+/* Credly badge cards in the hero. */
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.6rem 0.4rem;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  border: 1px solid rgba(13, 13, 15, 0.09);
+  box-shadow: 0 18px 36px -26px rgba(13, 13, 15, 0.5);
+  transition: transform 300ms var(--ease-enter), box-shadow 300ms ease;
+}
+.badge-card iframe { color-scheme: light; background: #fff; display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .badge-card:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 26px 44px -26px rgba(13, 13, 15, 0.6); }
 }
 
 /* Press feedback for the larger pill links (footer, resume cards). */

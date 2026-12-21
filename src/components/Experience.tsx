@@ -316,7 +316,7 @@ export default function Trajectory() {
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           {/* fixed light section in both themes, so pin the title colours too */}
           <div className="mb-12 sm:mb-16" style={{ "--color-fg": INK, "--color-accent": BLUE } as CSSProperties}>
-            <SectionTitle id="experience-title" eyebrow="Experience" title="Six years in IT delivery, four of them at phData.">
+            <SectionTitle id="experience-title" eyebrow="Experience" title="Six years in IT delivery, four of them at phData." highlight="four of them at phData.">
               Before phData, two years managing changes to live IT systems at British Telecom.
             </SectionTitle>
           </div>

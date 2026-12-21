@@ -5,6 +5,8 @@ import Navbar from "@/components/Navbar";
 import ScrollToTop from "@/components/ScrollToTop";
 import ScrollProgress from "@/components/ScrollProgress";
 import GrainOverlay from "@/components/effects/GrainOverlay";
+import MagneticCursor from "@/components/cursor/MagneticCursor";
+import ChapterSpine from "@/components/scroll/ChapterSpine";
 import SmoothScrollProvider from "@/components/scroll/SmoothScrollProvider";
 import ScrollFlow from "@/components/scroll/ScrollFlow";
 
@@ -101,11 +103,13 @@ export default function RootLayout({
         <SmoothScrollProvider>
           <ScrollProgress />
           <ScrollFlow />
+          <ChapterSpine />
           <Navbar />
           <main className="flex-1 relative z-[2]">{children}</main>
           <ScrollToTop />
         </SmoothScrollProvider>
         <GrainOverlay />
+        <MagneticCursor />
       </body>
     </html>
   );

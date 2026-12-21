@@ -26,6 +26,23 @@ export const links = {
   location: "Kolkata, India",
 };
 
+/** The moving band under the hero. Every item is a fact from the resume. */
+export const skillMarqueeItems = [
+  "CLAUDE CERTIFIED ARCHITECT",
+  "SNOWFLAKE",
+  "DATABRICKS",
+  "CLAUDE",
+  "GLEAN AGENTS",
+  "JIRA",
+  "KANTATA",
+  "N8N",
+  "PSM I CERTIFIED",
+  "ITIL FOUNDATION",
+  "$500K–$2M PROGRAMS",
+  "4–5 PROGRAMS AT ONCE",
+  "PHDATA INNOVATION AWARD",
+];
+
 export const hero = {
   name: "Rohit Kumar Singh",
   role: "Technical Project Manager · Data & AI",
@@ -83,9 +100,10 @@ export const work = {
 
 export const demo = {
   eyebrow: "Live demo",
-  title: "Try the dashboards I run programs with.",
+  title: "Project management, with Claude in the loop.",
+  highlight: "with Claude in the loop.",
   intro:
-    "Working copies of three dashboards I use to run programs. Click around: roadmap, budget, risks and goals.",
+    "This is how I use Claude in program and project management. It reads the project stats and turns them into insight for planning. Three working dashboards: the whole program, one project and its goals. Go ahead and click around.",
   how: "Behind them: Claude reads chat, email, calendar, meeting notes, finance and staffing data, applies my playbooks for health, burn and risk, and drafts the update with its sources.",
 };
 

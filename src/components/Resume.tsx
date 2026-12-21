@@ -168,7 +168,7 @@ export default function Resume() {
   return (
     <section id="resume" aria-labelledby="resume-title" data-flow="sheet" className="relative overflow-hidden py-14 bg-surface border-t-2 border-fg/10 sm:py-24">
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-        <SectionTitle id="resume-title" eyebrow="Resume and GitHub" title="Take the details with you." className="mb-8 sm:mb-12">
+        <SectionTitle id="resume-title" eyebrow="Resume and GitHub" title="Take the details with you." highlight="with you." className="mb-8 sm:mb-12">
           Preview or download my resume, or look through my code on GitHub.
         </SectionTitle>
 

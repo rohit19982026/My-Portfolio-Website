@@ -107,7 +107,7 @@ export default function PMIntelligenceDemo() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* ---- heading ---- */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <SectionTitle id="demo-title" eyebrow={copy.eyebrow} title={copy.title}>
+          <SectionTitle id="demo-title" eyebrow={copy.eyebrow} title={copy.title} highlight={copy.highlight}>
             <p>{copy.intro}</p>
           </SectionTitle>
           <p className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-4 py-2 text-[12.5px] text-fg/70">

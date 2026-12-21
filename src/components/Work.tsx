@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { ArrowRight, Bot, Handshake, Rocket } from "lucide-react";
 import Reveal from "./ui/Reveal";
 import SectionTitle from "./ui/SectionTitle";
@@ -20,33 +21,68 @@ export default function Work() {
   return (
     <section id="work" aria-labelledby="work-title" className="bg-surface py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionTitle id="work-title" eyebrow={work.eyebrow} title={work.title} />
+        <SectionTitle id="work-title" eyebrow={work.eyebrow} title={work.title} highlight="what came of them." />
 
         <ol className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
           {work.areas.map((a, i) => {
             const Icon = ICONS[a.key as keyof typeof ICONS];
+            const dark = a.key === "ai";
             return (
               <Reveal
                 as="li"
                 key={a.key}
                 delay={i * 90}
-                className="flex flex-col rounded-2xl border border-card-border bg-surface-alt p-6 shadow-[0_1px_2px_rgba(13,13,15,0.04)] sm:p-7"
+                className={`work-card group relative flex flex-col overflow-hidden rounded-[1.6rem] border p-6 sm:p-7 ${
+                  dark
+                    ? "border-white/10 bg-ink text-white shadow-[0_30px_60px_-34px_rgba(13,13,15,0.8)]"
+                    : "border-card-border bg-surface-alt shadow-[0_1px_2px_rgba(13,13,15,0.04)]"
+                }`}
               >
-                <p className="flex items-center gap-2.5 font-heading text-[14px] font-semibold text-accent">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-surface-alt">
-                    <Icon size={18} strokeWidth={2} aria-hidden />
+                <span
+                  aria-hidden
+                  className={`pointer-events-none absolute right-5 top-3 font-heading text-[64px] font-extrabold leading-none tracking-[-0.04em] ${
+                    dark ? "text-white/[0.07]" : "text-fg/[0.05]"
+                  }`}
+                >
+                  0{i + 1}
+                </span>
+                <p className={`flex items-center gap-2.5 font-heading text-[14px] font-semibold ${dark ? "text-lime" : "text-accent"}`}>
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-2xl ${
+                      dark ? "bg-lime text-ink" : "bg-accent text-surface-alt"
+                    }`}
+                  >
+                    <Icon size={19} strokeWidth={2} aria-hidden />
                   </span>
                   {a.kicker}
                 </p>
-                <h3 className="mt-4 font-sans text-[21px] font-bold leading-snug tracking-[-0.02em] text-fg sm:text-[23px]">
+                <h3 className={`mt-5 font-sans text-[22px] font-bold leading-snug tracking-[-0.02em] sm:text-[24px] ${dark ? "text-white" : "text-fg"}`}>
                   {a.title}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-fg/70">{a.body}</p>
+                <p className={`mt-2.5 text-[15px] leading-relaxed ${dark ? "text-white/70" : "text-fg/70"}`}>{a.body}</p>
+                {dark && (
+                  <p className="mt-5 flex flex-wrap items-center gap-2" aria-label="Built with Claude and Glean">
+                    {[
+                      { name: "Claude", src: "/tools/claude.png" },
+                      { name: "Glean", src: "/tools/glean.png" },
+                    ].map((t) => (
+                      <span
+                        key={t.name}
+                        className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 font-heading text-[13px] font-semibold text-ink"
+                      >
+                        <Image src={t.src} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                        {t.name}
+                      </span>
+                    ))}
+                  </p>
+                )}
                 <div className="mt-auto pt-6">
-                  <div className="border-t border-card-border pt-4">
-                    <p className="font-heading text-[13px] font-semibold text-fg/50">Result</p>
-                    <p className="mt-1.5 flex items-start gap-2 text-[15px] font-semibold leading-snug text-fg">
-                      <ArrowRight size={16} strokeWidth={2.4} className="mt-[3px] shrink-0 text-accent" aria-hidden />
+                  <div className={`rounded-2xl p-4 ${dark ? "bg-white/[0.07]" : "bg-surface"}`}>
+                    <p className={`font-heading text-[12px] font-bold uppercase tracking-[0.12em] ${dark ? "text-lime" : "text-accent"}`}>
+                      Result
+                    </p>
+                    <p className={`mt-1.5 flex items-start gap-2 text-[15px] font-semibold leading-snug ${dark ? "text-white" : "text-fg"}`}>
+                      <ArrowRight size={16} strokeWidth={2.4} className={`mt-[3px] shrink-0 ${dark ? "text-lime" : "text-accent"}`} aria-hidden />
                       {a.proof.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2")}
                     </p>
                   </div>

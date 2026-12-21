@@ -3,7 +3,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import SectionTitle from "./ui/SectionTitle";
-import ToolsPanel from "./ToolsPanel";
 
 /*
  * Section 05 follows the supplied design: three tinted cards (number, 3D
@@ -180,7 +179,7 @@ export default function DeliveryExposure() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-9 sm:mb-12">
           <div style={{ "--color-fg": INK, "--color-accent": BLUE } as CSSProperties}>
-            <SectionTitle id="stack-title" eyebrow="Tools and platforms" title="The tools behind the programs.">
+            <SectionTitle id="stack-title" eyebrow="Tools and platforms" title="The tools behind the programs." highlight="the programs.">
               The platforms my programs run on, which I know well enough to scope the work and follow the technical
               discussion, and the tools I build my agents with.
             </SectionTitle>
@@ -192,10 +191,6 @@ export default function DeliveryExposure() {
             <StackCard key={card.n} card={card} index={i} />
           ))}
         </ol>
-
-        <div className="mt-5">
-          <ToolsPanel />
-        </div>
       </div>
     </section>
   );
