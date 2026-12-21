@@ -96,7 +96,7 @@ export default function Hero() {
               href={credly.claude}
               target="_blank"
               rel="noopener noreferrer"
-              className="float-chip left-[-6%] top-[16%] hidden sm:inline-flex"
+              className="float-chip left-[-6%] top-[16%]"
               style={{ "--fd": "0s" } as CSSProperties}
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f5f1ea]">
@@ -108,7 +108,7 @@ export default function Hero() {
               </span>
             </a>
             <span
-              className="float-chip right-[-4%] top-[48%] hidden sm:inline-flex"
+              className="float-chip right-[-4%] top-[48%]"
               style={{ "--fd": "-2s" } as CSSProperties}
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime text-ink">
@@ -123,7 +123,7 @@ export default function Hero() {
               href={credly.psm}
               target="_blank"
               rel="noopener noreferrer"
-              className="float-chip bottom-[10%] left-[2%] hidden sm:inline-flex"
+              className="float-chip bottom-[10%] left-[2%]"
               style={{ "--fd": "-4s" } as CSSProperties}
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0d22ee] text-white">
@@ -182,7 +182,7 @@ export default function Hero() {
         <dl
           data-intro="enter"
           style={D(7)}
-          className="relative mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] bg-white/10 sm:grid-cols-4"
+          className="relative mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] bg-[#2b2b31] ring-1 ring-white/10 sm:grid-cols-4"
           aria-label="At a glance"
         >
           {hero.stats.map((s, i) => (
