@@ -32,12 +32,7 @@ export function useTheme(): Theme {
 /** Sets the theme explicitly and persists it, notifying same-tab
  *  subscribers. */
 export function setTheme(theme: Theme) {
-  const root = document.documentElement;
-  // Flip every colour at once, with no transitions, then hand motion back.
-  root.setAttribute("data-theme-switching", "");
-  root.setAttribute("data-theme", theme);
-  void document.body.offsetHeight;
-  requestAnimationFrame(() => root.removeAttribute("data-theme-switching"));
+  document.documentElement.setAttribute("data-theme", theme);
   try {
     localStorage.setItem("theme", theme);
   } catch {

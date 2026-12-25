@@ -6,9 +6,9 @@ import ScrollToTop from "@/components/ScrollToTop";
 import ScrollProgress from "@/components/ScrollProgress";
 import GrainOverlay from "@/components/effects/GrainOverlay";
 import MagneticCursor from "@/components/cursor/MagneticCursor";
-import ChapterSpine from "@/components/scroll/ChapterSpine";
 import SmoothScrollProvider from "@/components/scroll/SmoothScrollProvider";
 import ScrollFlow from "@/components/scroll/ScrollFlow";
+import ChapterSpine from "@/components/scroll/ChapterSpine";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -42,11 +42,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Rohit Kumar Singh — Technical Program / Project Manager, Data & AI",
+  title: "Rohit Kumar Singh, Technical Project Manager, Data & AI",
   description:
-    "Technical Program / Project Manager at phData. I run data and AI programs for US Fortune 500 clients, 4–5 at a time, and build AI agents for project operations. Claude Certified Architect, PSM I.",
+    "I run data and AI projects for US Fortune 500 clients at phData, four or five at a time. The AI agents I built draft the weekly status and check the monthly billing.",
   keywords: [
-    "Technical Program / Project Manager",
+    "Technical Project Manager",
     "Data Delivery",
     "Data Platform Migration",
     "Snowflake",
@@ -60,17 +60,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Rohit Kumar Singh" }],
   openGraph: {
-    title: "Rohit Kumar Singh — Technical Program / Project Manager, Data & AI",
+    title: "Rohit Kumar Singh, Technical Project Manager, Data & AI",
     description:
-      "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
+      "I run data and AI projects for US Fortune 500 clients at phData, four or five at a time. The AI agents I built draft the weekly status and check the monthly billing.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Rohit Kumar Singh — Technical Program / Project Manager, Data & AI",
+    title: "Rohit Kumar Singh, Technical Project Manager, Data & AI",
     description:
-      "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
+      "I run data and AI projects for US Fortune 500 clients at phData, four or five at a time. The AI agents I built draft the weekly status and check the monthly billing.",
   },
 };
 

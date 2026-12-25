@@ -16,8 +16,7 @@ import {
   Sparkles,
   Wand2,
 } from "lucide-react";
-import SectionTitle from "./ui/SectionTitle";
-import { demo as copy } from "@/lib/content";
+import SectionHeading from "./ui/SectionHeading";
 
 /*
  * The dashboards in the window are working copies of ones I use day to day:
@@ -42,33 +41,33 @@ const DEMOS = [
     tries: [
       { Icon: MousePointerClick, text: "Click a row on the roadmap" },
       { Icon: Sparkles, text: "Open Account intelligence" },
-      { Icon: RefreshCw, text: "Press Refresh for a new data set" },
+      { Icon: RefreshCw, text: "Press Refresh for new numbers" },
     ],
   },
   {
     id: "project",
     label: "Project view",
-    hint: "One project, in depth",
+    hint: "Budget, risks and days left",
     Icon: Layers,
     src: "/demos/project-hub/index.html",
     title: "Project Hub",
     tries: [
-      { Icon: MousePointerClick, text: "Open each tab on the left" },
-      { Icon: Sparkles, text: "Look at health, budget and risks" },
-      { Icon: RefreshCw, text: "Press Refresh for a new data set" },
+      { Icon: MousePointerClick, text: "Open Risks and dependencies" },
+      { Icon: Sparkles, text: "Check the budget in Financials" },
+      { Icon: RefreshCw, text: "Press Refresh for new numbers" },
     ],
   },
   {
     id: "goals",
     label: "Project goals",
-    hint: "What success looks like",
+    hint: "What we promised, how much is done",
     Icon: Target,
     src: "/demos/project-objectives/index.html",
     title: "Project Objectives",
     tries: [
       { Icon: MousePointerClick, text: "Click a goal to see next steps" },
       { Icon: Sparkles, text: "Check status and progress" },
-      { Icon: RefreshCw, text: "Press Refresh for a new data set" },
+      { Icon: RefreshCw, text: "Press Refresh for new numbers" },
     ],
   },
 ] as const;
@@ -77,22 +76,22 @@ const STEPS = [
   {
     Icon: Plug,
     title: "Connect",
-    line: "Chat, email, calendar, meeting notes, finance and staffing data.",
+    line: "Claude can read our chat, email, calendar, meeting notes, finance and staffing data.",
   },
   {
     Icon: Wand2,
-    title: "Apply skills",
-    line: "Reusable playbooks for health scoring, burn checks, risk triage and status wording.",
+    title: "Follow my rules",
+    line: "I wrote down how to score health, check spend, sort risks and word an update. Claude follows that.",
   },
   {
     Icon: Brain,
-    title: "Claude reasons",
-    line: "Reads the evidence, spots the gaps, drafts the update and cites its source.",
+    title: "Draft the update",
+    line: "It writes the update, points out what's missing and says where each fact came from.",
   },
   {
     Icon: LayoutDashboard,
     title: "One dashboard",
-    line: "Roadmap, people, risks and plans on one page I can filter, question and act on.",
+    line: "Dates, people, risks and plans sit on one page. I can filter it and ask it questions.",
   },
 ] as const;
 
@@ -103,14 +102,23 @@ export default function PMIntelligenceDemo() {
   const isLoaded = !!loaded[demo.id];
 
   return (
-    <section id="pm-demo" aria-labelledby="demo-title" className="relative isolate overflow-hidden bg-surface py-20 sm:py-24">
+    <section id="pm-demo" className="relative isolate overflow-hidden py-24 sm:py-28" style={{ background: "var(--color-surface)" }}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* ---- heading ---- */}
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <SectionTitle id="demo-title" eyebrow={copy.eyebrow} title={copy.title} highlight={copy.highlight}>
-            <p>{copy.intro}</p>
-          </SectionTitle>
-          <p className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-4 py-2 text-[12.5px] text-fg/70">
+        <SectionHeading
+          eyebrow="LIVE DEMO"
+          segments={[
+            { text: "Try the dashboards", style: "fill" },
+            { text: "I run projects with.", style: "lime" },
+          ]}
+          className="mb-6"
+        />
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <p className="max-w-xl text-[16px] leading-relaxed text-fg/70 sm:text-[17px]">
+            One shows every project for a client, one opens up a single project, and one tracks its goals. In the ones I
+            use at work, Claude reads the project data and points out what needs attention.
+          </p>
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-4 py-2 text-[12.5px] text-fg/70">
             <Dices size={14} className="text-accent" aria-hidden />
             Sample data. Every name and number is made up.
           </p>
@@ -128,19 +136,11 @@ export default function PMIntelligenceDemo() {
                 aria-selected={on}
                 aria-controls="demo-panel"
                 onClick={() => setActive(i)}
-                className={`group relative isolate flex min-h-14 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-[border-color,background-color,color,transform] duration-200 [touch-action:manipulation] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                  on ? "border-transparent" : "border-fg/15 bg-fg/[0.03] hover:border-fg/30 hover:bg-fg/[0.05]"
+                className={`group flex min-h-14 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  on ? "border-transparent bg-accent shadow-lg" : "border-fg/15 bg-fg/[0.03] hover:border-accent/50 hover:bg-fg/[0.05]"
                 }`}
                 style={on ? { color: "var(--color-surface-alt)" } : undefined}
               >
-                {on && (
-                  <motion.span
-                    layoutId="demo-tab-bg"
-                    aria-hidden
-                    className="absolute inset-0 -z-10 rounded-2xl bg-accent shadow-[0_14px_30px_-16px_rgba(13,34,238,0.7)]"
-                    transition={{ type: "spring", stiffness: 420, damping: 38 }}
-                  />
-                )}
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${on ? "bg-white/20" : "bg-accent"}`}
                   style={on ? undefined : { color: "var(--color-surface-alt)" }}
@@ -249,7 +249,7 @@ export default function PMIntelligenceDemo() {
             </div>
           </div>
           <p className="mt-3 text-center text-[12.5px] text-fg/50">
-            Scroll inside the window to explore. It runs entirely in your browser.
+            Scroll inside the window to see the rest.
           </p>
           <p className="mt-1 text-center text-[12.5px] text-accent sm:hidden">
             Best on a larger screen. Tap Full screen for more room.
@@ -260,7 +260,7 @@ export default function PMIntelligenceDemo() {
         <div className="mt-20">
           <p className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-accent">How it works</p>
           <h3 className="mt-3 max-w-xl font-heading text-[22px] font-bold leading-snug text-fg sm:text-[26px]">
-            From scattered updates to one page you can trust.
+            How a week of updates ends up on one page.
           </h3>
           <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(({ Icon, title, line }, i) => (

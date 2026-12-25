@@ -1,30 +1,37 @@
 "use client";
 
-import { AnimatePresence } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import Script from "next/script";
-import { Fragment, useState, type CSSProperties } from "react";
-import Image from "next/image";
-import { BadgeCheck, Download, Eye, Mail, MapPin, Trophy } from "lucide-react";
-import HeroPortrait from "./HeroPortrait";
-import AiCover from "./AiCover";
+import { Briefcase, MessageCircle } from "lucide-react";
 import ToolsPanel from "./ToolsPanel";
-import CountUp from "./ui/CountUp";
-import ResumePreview from "./ResumePreview";
-import { credly, hero, links } from "@/lib/content";
+import HeroPortrait from "./HeroPortrait";
+import ValueSnapshot from "./ValueSnapshot";
+import AiCover from "./AiCover";
 
 /** Intro stagger slot (see `data-intro` in globals.css). */
-const D = (n: number) => ({ "--d": n }) as CSSProperties;
+const D = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
-// Credly's public badge embed: embed.js swaps each div for a 150x270 iframe.
-// Shown whole, never cropped.
+const NAVY = "var(--color-surface-alt)";
+const CARD_BG = "var(--color-card)";
+const CARD_BORDER = "var(--color-card-border)";
+
+// Credly's public badge-sharing embed — a fixed-size (150x270) iframe
+// that embed.js swaps the div for once it loads. The script only needs
+// to be included once per page; it scans the whole DOM for matching
+// data-share-badge-id divs, so this single component instance covers
+// both the desktop and mobile badge placements below.
 function CredlyBadge({ badgeId }: { badgeId: string }) {
   return (
-    <div className="badge-card">
-      <span className="font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-[#0d22ee]">
-        Verified credential
-      </span>
+    <div
+      className="inline-flex flex-col items-center gap-2 rounded-2xl p-3 shrink-0"
+      style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}
+    >
+      <p className="font-heading text-[9px] font-bold uppercase tracking-[0.14em] text-accent whitespace-nowrap">
+        Verified Credential
+      </p>
       <div
-        className="min-h-[270px] w-[150px]"
         data-iframe-width="150"
         data-iframe-height="270"
         data-share-badge-id={badgeId}
@@ -34,180 +41,211 @@ function CredlyBadge({ badgeId }: { badgeId: string }) {
   );
 }
 
-/*
- * The first screen answers what a hiring manager asks first, in order:
- * who is this, at what level, why them, and what do I do next. Name, role,
- * a one-sentence pitch, the resume, the Credly badges at full size, and the
- * certifications floating round the portrait. Then four numbers on a dark
- * band and the tools panel, Claude first.
- */
 export default function Hero() {
-  const [previewOpen, setPreviewOpen] = useState(false);
+  // Desktop depth: as the hero scrolls away its planes separate. The dot
+  // texture and portrait (far/mid) trail the page, the headline (near) leads
+  // it slightly. Mapped over the hero's own exit so it resolves cleanly, and
+  // flat for reduced motion. The phone hero below has no scroll parallax.
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const dotsY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 140]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 110]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -36]);
 
   return (
-    <section
-      aria-labelledby="hero-name"
-      className="relative overflow-hidden"
-      style={{ background: "var(--color-surface-alt)" }}
-    >
-      {/* faint dot texture */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-40"
+    <section ref={sectionRef} className="relative overflow-hidden pt-[64px]" style={{ background: NAVY }}>
+      {/* Faint site-wide dot texture */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none opacity-40"
         style={{
           backgroundImage: "radial-gradient(circle, rgba(140,160,255,0.16) 1px, transparent 1.6px)",
           backgroundSize: "26px 26px",
+          y: dotsY,
         }}
+        aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-8">
+      {/* Desktop hero (lg and up). Its top part is the same design as the
+          phone and tablet hero below (headline, subtitle, arch portrait),
+          just scaled up; underneath it keeps a roomier layout for the
+          capability strip, cards, pipeline and tools. The block pulls back
+          the section's pt-[64px] with -mt-16 because the navbar is sticky,
+          not fixed, and already takes its own space. */}
+      <div
+        className="hidden lg:block max-w-6xl mx-auto px-6 -mt-16 pt-10 pb-20 relative z-10"
+      >
         <AiCover />
-
-        <div className="grid grid-cols-[1fr_0.95fr] items-center gap-x-4 sm:gap-x-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-x-14">
-          <div className="col-start-1 row-start-1 lg:self-end">
-            <p data-intro="wipe" style={D(0)} className="eyebrow-pill">
-              <span aria-hidden className="eyebrow-dot" />
-              {hero.role}
-            </p>
-            <h1 id="hero-name" className="mt-4 font-sans font-extrabold leading-[0.98] tracking-[-0.045em] text-fg lg:mt-6">
-              <span className="block" style={{ fontSize: "clamp(2.1rem, 9vw, 5.2rem)" }}>
-                {hero.name.split(" ").map((word, w) => (
-                  <Fragment key={word}>
-                    {w > 0 && " "}
-                    <span className="intro-word" style={{ "--w": w + 1 } as CSSProperties}>
-                      {word}
-                    </span>
-                  </Fragment>
-                ))}
-                <span data-intro="stamp" style={D(8)} className="text-lime">
-                  .
+        <div className="grid grid-cols-[1.15fr_1fr] items-start gap-x-12 xl:gap-x-20">
+          {/* Same hero as the phone and tablet layout: tight Inter headline
+              with the lime full stop, the quieter two-tone line under it,
+              and the arch portrait. Only the scale changes here. */}
+          <motion.div style={{ y: headlineY }}>
+            <h1 className="font-sans">
+              <span
+                className="block font-extrabold tracking-[-0.035em] leading-[1.02] text-fg"
+                style={{ fontSize: "clamp(3.4rem, 5.8vw, 5.6rem)" }}
+              >
+                <span className="intro-line"><span data-intro="rise" style={D(0)}>Technical</span></span>
+                <span className="intro-line"><span data-intro="rise" style={D(1)}>Project</span></span>
+                <span className="intro-line">
+                  <span data-intro="rise" style={D(2)}>
+                    Manager<span data-intro="stamp" style={D(5)} className="text-lime">.</span>
+                  </span>
                 </span>
+              </span>
+              <span
+                className="mt-[1.1em] block font-medium leading-[1.25] tracking-[-0.01em] text-fg/60"
+                style={{ fontSize: "clamp(1.4rem, 2.3vw, 2.1rem)" }}
+              >
+                <span className="intro-line"><span data-intro="rise" style={D(3)}>Fortune 500 data and</span></span>
+                <span className="intro-line"><span data-intro="rise" style={D(4)}><span className="font-semibold text-accent">AI projects</span>, run from</span></span>
+                <span className="intro-line"><span data-intro="rise" style={D(5)}>kickoff to go-live.</span></span>
               </span>
             </h1>
-          </div>
 
-          {/* the arch portrait, full size, with the credentials floating round it */}
-          <div
-            data-intro="arch"
-            className="relative col-start-2 row-start-1 aspect-[5/7] w-full max-w-[460px] justify-self-end lg:row-span-2"
-          >
-            <HeroPortrait />
-            <a
-              href={credly.claude}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="float-chip left-[-6%] top-[16%]"
-              style={{ "--fd": "0s" } as CSSProperties}
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f5f1ea]">
-                <Image src="/tools/claude.png" alt="" width={24} height={24} className="h-6 w-6 object-contain" />
-              </span>
-              <span>
-                <small>Anthropic</small>
-                <strong>Claude Certified Architect</strong>
-              </span>
-            </a>
-            <span
-              className="float-chip right-[-4%] top-[48%]"
-              style={{ "--fd": "-2s" } as CSSProperties}
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime text-ink">
-                <Trophy size={18} strokeWidth={2.2} aria-hidden />
-              </span>
-              <span>
-                <small>phData</small>
-                <strong>AI Champion Award</strong>
-              </span>
-            </span>
-            <a
-              href={credly.psm}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="float-chip bottom-[10%] left-[2%]"
-              style={{ "--fd": "-4s" } as CSSProperties}
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0d22ee] text-white">
-                <BadgeCheck size={18} strokeWidth={2.2} aria-hidden />
-              </span>
-              <span>
-                <small>Scrum.org</small>
-                <strong>PSM I certified</strong>
-              </span>
-            </a>
-          </div>
-
-          <div className="col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-2">
             <p
-              data-intro="enter"
-              style={D(4)}
-              className="mt-5 max-w-[620px] text-[17px] leading-[1.55] text-fg/75 sm:text-[21px]"
+              data-intro="wipe"
+              style={D(7)}
+              className="mt-8 mb-7 max-w-[540px] text-[17px] leading-[1.6] text-fg/65"
             >
-              {hero.pitch}
+              I run <span className="text-accent font-semibold">four or five projects</span> at a time at{" "}
+              <span className="text-fg font-semibold">phData</span>, and own the scope, dates and budget on each one.
+              The <span className="text-accent font-semibold">AI agents</span> I built draft the weekly status and
+              check the monthly billing.
             </p>
 
-            <div data-intro="enter" style={D(5)} className="mt-7 flex flex-wrap items-center gap-3">
-              <a href={links.resume} download={links.resumeFile} className="btn btn-primary">
-                Download resume
-                <span className="btn-bubble">
-                  <Download size={16} strokeWidth={2.4} aria-hidden />
-                </span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setPreviewOpen(true)}
-                aria-haspopup="dialog"
-                aria-label="Preview my resume"
-                className="btn btn-secondary"
+            <div data-intro="wipe" style={D(8)} className="flex flex-row flex-wrap items-start gap-3">
+              <a
+                href="#experience"
+                className="inline-flex items-center justify-center gap-2 rounded-pill bg-lime text-ink font-heading font-bold text-[13px] px-6 py-3.5 hover:brightness-95 transition"
               >
-                <Eye size={16} aria-hidden className="btn-icon" /> Preview
-              </button>
-              <a href={links.email} className="btn btn-secondary">
-                <Mail size={16} aria-hidden className="btn-icon btn-icon-right" /> Email me
+                <Briefcase size={15} /> My Experience
               </a>
-            </div>
-
-            <div data-intro="enter" style={D(6)} className="mt-7">
-              <p className="flex items-center gap-2 font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/55">
-                <MapPin size={13} aria-hidden /> {links.location} · My certification credentials via Credly
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 rounded-pill border-2 border-fg/25 text-fg font-heading font-bold text-[13px] px-6 py-3.5 hover:border-accent hover:text-accent transition"
+              >
+                <MessageCircle size={15} /> Contact Me
+              </a>
+              <p className="basis-full pt-2 font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-fg/55">
+                Click a badge to check it on Credly
               </p>
-              <div className="mt-3 flex flex-wrap items-start gap-3">
-                <CredlyBadge badgeId="a388e87c-806c-4686-ad52-6b0703386abe" />
-                <CredlyBadge badgeId="dbedad99-3dcb-4d10-b727-53574049235d" />
-              </div>
+              <CredlyBadge badgeId="a388e87c-806c-4686-ad52-6b0703386abe" />
+              <CredlyBadge badgeId="dbedad99-3dcb-4d10-b727-53574049235d" />
             </div>
-          </div>
+          </motion.div>
+
+          <motion.div style={{ y: portraitY }} className="w-full max-w-[460px] justify-self-end">
+            <div data-intro="arch" className="relative aspect-[5/7] w-full">
+              <HeroPortrait />
+            </div>
+          </motion.div>
         </div>
 
-        {/* the four numbers, from the resume, on a dark band */}
-        <dl
-          data-intro="enter"
-          style={D(7)}
-          className="relative mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] bg-[#2b2b31] ring-1 ring-white/10 sm:grid-cols-4"
-          aria-label="At a glance"
-        >
-          {hero.stats.map((s, i) => (
-            <div key={s.label} className="flex flex-col-reverse justify-end bg-ink px-5 py-6 sm:px-7 sm:py-8">
-              <dt className="mt-2 max-w-[18ch] text-[13.5px] leading-snug text-white/65">{s.label}</dt>
-              <dd className="font-heading text-[38px] font-bold leading-none tracking-[-0.03em] text-lime sm:text-[48px]">
-                <CountUp value={s.value} delay={650 + i * 120} />
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-16">
+          <ValueSnapshot />
+        </div>
 
-        {/* the tools, Claude first, right under the hero as before */}
-        <div className="mt-6">
+
+        <div data-flow="dev" className="mt-12 lg:mt-16">
           <ToolsPanel />
         </div>
       </div>
 
-      <Script src="https://cdn.credly.com/assets/utilities/embed.js" strategy="lazyOnload" />
+      {/* Mobile-only hero — leaner, icon/pointer-driven reference design:
+          badge, punchy 2-line headline, ring-glow photo with 4 floating
+          badges, a capability tile strip, two checklist cards, a
+          condensed automation pipeline, impact stats, a trusted-by logo
+          strip, and the tools row. Genuinely different content from
+          desktop above, not a restyle of it. */}
+      <div className="lg:hidden">
+        <div
+          // The section itself carries pt-[64px] (originally sized to clear
+          // a fixed navbar) but the navbar is `sticky`, not `fixed` — it
+          // already occupies its own space in normal flow, so that padding
+          // is pure dead space stacked on top of the navbar's real height.
+          // Left alone for desktop (untouched, out of scope here), but
+          // mobile pulls it back out with a negative margin so the headline
+          // sits right under the header instead of ~90px below it.
+          //
+          // Badge pill carries location + availability, not a restatement
+          // of the role title the headline already leads with directly
+          // below it.
+          className="max-w-6xl mx-auto px-4 sm:px-6 -mt-16 pt-9 pb-14 sm:pb-16 relative z-10"
+        >
+          <AiCover />
+          <div className="grid grid-cols-[1fr_1.1fr] items-center gap-x-[clamp(0.75rem,3vw,2rem)]">
+            <h1 className="font-sans">
+              <span
+                className="block font-extrabold tracking-[-0.035em] leading-[1.02] text-fg"
+                style={{ fontSize: "clamp(1.75rem, 8vw, 3.4rem)" }}
+              >
+                <span className="intro-line"><span data-intro="rise" style={D(0)}>Technical</span></span>
+                <span className="intro-line"><span data-intro="rise" style={D(1)}>Project</span></span>
+                <span className="intro-line">
+                  <span data-intro="rise" style={D(2)}>
+                    Manager<span data-intro="stamp" style={D(5)} className="text-lime">.</span>
+                  </span>
+                </span>
+              </span>
+              <span
+                className="mt-[1.1em] block whitespace-nowrap font-medium leading-[1.25] tracking-[-0.01em] text-fg/60"
+                style={{ fontSize: "clamp(0.8rem, 4vw, 1.9rem)" }}
+              >
+                <span className="intro-line"><span data-intro="rise" style={D(3)}>Fortune 500 data and</span></span>
+                <span className="intro-line"><span data-intro="rise" style={D(4)}><span className="font-semibold text-accent">AI projects</span>, run from</span></span>
+                <span className="intro-line"><span data-intro="rise" style={D(5)}>kickoff to go-live.</span></span>
+              </span>
+            </h1>
 
-      <AnimatePresence>
-        {previewOpen && (
-          <ResumePreview onClose={() => setPreviewOpen(false)} pdfHref={links.resume} downloadName={links.resumeFile} />
-        )}
-      </AnimatePresence>
+            <div data-intro="arch" className="relative aspect-[5/7] w-full">
+              <HeroPortrait />
+            </div>
+          </div>
+
+          <p
+            data-intro="wipe"
+            style={{ ...D(7), fontSize: "clamp(13.5px, 3.6vw, 15px)" }}
+            className="leading-[1.6] text-fg/65 mt-5 mb-6"
+          >
+            I run <span className="text-accent font-semibold">four or five projects</span> at a time at{" "}
+              <span className="text-fg font-semibold">phData</span>, and own the scope, dates and budget on each one.
+              The <span className="text-accent font-semibold">AI agents</span> I built draft the weekly status and
+              check the monthly billing.
+          </p>
+
+          <div data-intro="wipe" style={D(8)} className="flex flex-row flex-wrap items-start gap-3 mb-8">
+            <a
+              href="#experience"
+              className="inline-flex items-center justify-center gap-2 rounded-pill bg-lime text-ink font-heading font-bold text-[13px] px-6 py-3.5 hover:brightness-95 transition"
+            >
+              <Briefcase size={15} /> My Experience
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center gap-2 rounded-pill border-2 border-fg/25 text-fg font-heading font-bold text-[13px] px-6 py-3.5 hover:border-accent hover:text-accent transition"
+            >
+              <MessageCircle size={15} /> Contact Me
+            </a>
+            <p className="basis-full pt-2 font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-fg/55">
+              Click a badge to check it on Credly
+            </p>
+            <CredlyBadge badgeId="a388e87c-806c-4686-ad52-6b0703386abe" />
+            <CredlyBadge badgeId="dbedad99-3dcb-4d10-b727-53574049235d" />
+          </div>
+
+          <div className="mb-10">
+            <ValueSnapshot />
+          </div>
+
+          <div data-flow="dev" className="mt-2">
+            <ToolsPanel />
+          </div>
+        </div>
+      </div>
+
+      <Script src="https://cdn.credly.com/assets/utilities/embed.js" strategy="lazyOnload" />
     </section>
   );
 }

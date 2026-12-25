@@ -30,14 +30,14 @@ type Kind = "ink" | "dev" | "head" | "sheet" | "drift";
 // and ends. An element's top edge travelling from `from` to `to` takes it from
 // 0 to 1.
 const RANGES: Record<Kind, { from: number; to: number }> = {
-  ink: { from: 1.0, to: 0.84 },
-  dev: { from: 1.02, to: 0.82 },
-  head: { from: 0.98, to: 0.78 },
+  ink: { from: 0.96, to: 0.66 },
+  dev: { from: 0.98, to: 0.62 },
+  head: { from: 0.94, to: 0.64 },
   sheet: { from: 1.0, to: 0.4 },
   drift: { from: 1, to: 0 },
 };
 // The headline fill runs longer than its entrance, finishing high on screen.
-const FILL = { from: 0.92, to: 0.6 };
+const FILL = { from: 0.82, to: 0.3 };
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const set = (el: HTMLElement, name: string, v: number) => {
