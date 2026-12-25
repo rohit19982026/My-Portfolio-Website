@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
 
-/** The one section heading style: an eyebrow pill with a live dot, a big
- *  bold title whose closing words can carry a lime marker underline, and an
- *  optional intro. The first time it is seen the marker draws in and the
+/** The one section heading style: a big bold title and an optional intro. An
+ *  eyebrow pill and a lime marker on the closing words are there if needed. The first time it is seen the marker draws in and the
  *  title rises (only with motion on; see `.section-title` in globals.css). */
 export default function SectionTitle({
   eyebrow,
@@ -13,7 +12,7 @@ export default function SectionTitle({
   id,
   className = "",
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   /** The end of `title` to mark, e.g. "with Claude in the loop." */
   highlight?: string;
@@ -27,14 +26,16 @@ export default function SectionTitle({
 
   return (
     <Reveal className={`section-title max-w-3xl ${className}`}>
-      <p className="eyebrow-pill">
-        <span aria-hidden className="eyebrow-dot" />
-        {eyebrow}
-      </p>
+      {eyebrow && (
+        <p className="eyebrow-pill">
+          <span aria-hidden className="eyebrow-dot" />
+          {eyebrow}
+        </p>
+      )}
       <div className="st-body">
         <h2
           id={id}
-          className="mt-4 font-sans text-[32px] font-extrabold leading-[1.04] tracking-[-0.035em] text-fg sm:text-[48px]"
+          className={`${eyebrow ? "mt-4 " : ""}text-balance font-sans text-[32px] font-extrabold leading-[1.06] tracking-[-0.035em] text-fg sm:text-[46px]`}
         >
           {lead}
           {mark && <span className="title-mark">{mark}</span>}

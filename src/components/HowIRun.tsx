@@ -1,55 +1,64 @@
-import { BarChart3, CalendarDays, Check, Receipt, Repeat, Sparkles } from "lucide-react";
 import Reveal from "./ui/Reveal";
 import SectionTitle from "./ui/SectionTitle";
 import { how } from "@/lib/content";
 
-const ICONS = { week: CalendarDays, sprint: Repeat, month: Receipt, quarter: BarChart3 } as const;
+/** A working month: updates on Mondays, billing on the first working day. */
+function MonthCalendar() {
+  const { days, startsOn, length, status, billing } = how.calendar;
+  // Monday-to-Friday cells, with the weekends left out.
+  const cells: (number | null)[] = Array.from({ length: startsOn }, () => null);
+  for (let d = 1; d <= length; d++) if ((startsOn + d - 1) % 7 < 5) cells.push(d);
 
-/** What a client can count on, beside the routine that makes it happen. */
+  return (
+    <div aria-hidden className="mt-7 grid max-w-md grid-cols-5 gap-1.5">
+      {days.map((d) => (
+        <span key={d} className="pb-1 text-[14px] text-fg/65">
+          {d}
+        </span>
+      ))}
+      {cells.map((d, i) => {
+        const label = d === 1 ? billing : d && i % 5 === 0 ? status : null;
+        return (
+          <span
+            key={i}
+            className={`flex h-11 flex-col sm:h-14 justify-between rounded-md px-2 py-1 sm:py-1.5 text-[14px] leading-none ${
+              label ? "bg-lime font-semibold text-ink" : d ? "bg-fg/[0.05] text-fg/65" : ""
+            }`}
+          >
+            {d}
+            {label && <span className="text-[13px]">{label}</span>}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+/** What a client hears and when. Lime marks what an agent does first. */
 export default function HowIRun() {
   return (
-    <section id="how" aria-labelledby="how-title" className="bg-surface-alt py-14 sm:py-20">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
+    <section id="how" aria-labelledby="how-title" className="bg-surface-alt py-12 sm:py-16">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <SectionTitle id="how-title" eyebrow={how.eyebrow} title={how.title} highlight={how.highlight} />
-          <ul className="mt-6 space-y-3">
-            {how.promises.map((p) => (
-              <li key={p} className="flex items-start gap-3 text-[16px] leading-snug text-fg/85">
-                <span className="mt-[2px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
-                  <Check size={13} strokeWidth={3} aria-hidden />
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
+          <SectionTitle id="how-title" title={how.title} />
+          <Reveal>
+            <MonthCalendar />
+            <p className="mt-4 flex items-center gap-2.5 text-[15px] text-fg/75">
+              <span aria-hidden className="h-4 w-4 shrink-0 rounded-[4px] bg-lime ring-1 ring-ink/20" />
+              {how.legend}
+            </p>
+          </Reveal>
         </div>
 
-        <Reveal>
-          <ul className="overflow-hidden rounded-2xl border border-card-border">
-            {how.rhythm.map((r, i) => {
-              const Icon = ICONS[r.key as keyof typeof ICONS];
-              return (
-                <li key={r.key} className={`flex items-center gap-4 px-4 py-4 sm:px-5 ${i ? "border-t border-card-border" : ""}`}>
-                  <span className="flex w-[118px] shrink-0 items-center gap-2 font-heading text-[14px] font-bold text-accent">
-                    <Icon size={17} strokeWidth={2} aria-hidden />
-                    {r.every}
-                  </span>
-                  <span className="min-w-0 flex-1 text-[15px] leading-snug text-fg/80">{r.what}</span>
-                  {r.agent && (
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
-                      <Sparkles size={14} role="img" aria-label="Run by my agents" />
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mt-3 flex items-center gap-2 text-[13.5px] text-fg/60">
-            <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-full bg-lime text-ink">
-              <Sparkles size={11} />
-            </span>
-            My agents run these
-          </p>
+        <Reveal as="ul" className="border-t-2 border-fg">
+          {how.rhythm.map((r) => (
+            <li key={r.key} className="border-b border-fg/20 py-5 last:border-b-0">
+              <h3 className="font-sans text-[18px] font-bold leading-snug tracking-[-0.015em] text-fg">
+                <span className={r.agent ? "rounded-[4px] bg-lime px-1.5 py-0.5 text-ink" : ""}>{r.when}</span>
+              </h3>
+              <p className="mt-1.5 max-w-[62ch] text-[16px] leading-relaxed text-fg/75">{r.what}</p>
+            </li>
+          ))}
         </Reveal>
       </div>
     </section>

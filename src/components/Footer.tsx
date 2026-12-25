@@ -5,7 +5,7 @@ import { scrollToTop } from "@/lib/scrollTo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUp, Download, Mail, MapPin, Phone } from "lucide-react";
-import { links } from "@/lib/content";
+import { contact, links } from "@/lib/content";
 
 const EMAIL = links.email;
 const PHONE = links.phone;
@@ -59,8 +59,8 @@ export default function Footer() {
               variant="sans"
               className="mt-5"
               segments={[
-                { text: "Let\u2019s", style: "fill" },
-                { text: "connect", style: "lime" },
+                { text: contact.heading[0], style: "fill" },
+                { text: contact.heading[1], style: "lime" },
               ]}
               ink={INK}
               accent="#0d22ee"
@@ -68,7 +68,7 @@ export default function Footer() {
               fontSize="clamp(2.4rem, 7.5vw, 4.4rem)"
             />
             <p className="mt-4 max-w-md font-sans leading-relaxed" style={{ color: MUTED, fontSize: "clamp(1rem, 3.4vw, 1.3rem)" }}>
-              Tell me what you need in two lines. Email is the fastest way to reach me.
+              {contact.body}
             </p>
             <a
               href={EMAIL}

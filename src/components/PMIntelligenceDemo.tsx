@@ -19,9 +19,9 @@ import { demo as copy } from "@/lib/content";
  * has room. The pictures are in /public/demos/posters.
  */
 const DEMOS = [
-  { id: "program", label: "Program", hint: "All projects for one client", Icon: Building2, src: "/demos/program-overview/index.html", title: "Program overview" },
-  { id: "project", label: "Project", hint: "One project, in depth", Icon: Layers, src: "/demos/project-hub/index.html", title: "Project hub" },
-  { id: "goals", label: "Goals", hint: "What success looks like", Icon: Target, src: "/demos/project-objectives/index.html", title: "Project objectives" },
+  { id: "program", label: "Program", Icon: Building2, src: "/demos/program-overview/index.html", title: "Program overview" },
+  { id: "project", label: "Project", Icon: Layers, src: "/demos/project-hub/index.html", title: "Project hub" },
+  { id: "goals", label: "Goals", Icon: Target, src: "/demos/project-objectives/index.html", title: "Project objectives" },
 ] as const;
 
 const PLAY =
@@ -33,9 +33,9 @@ export default function PMIntelligenceDemo() {
   const demo = DEMOS[active];
 
   return (
-    <section id="pm-demo" aria-labelledby="demo-title" className="bg-surface pb-14 sm:pb-20">
+    <section id="pm-demo" aria-labelledby="demo-title" className="bg-surface pb-12 sm:pb-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionTitle id="demo-title" eyebrow={copy.eyebrow} title={copy.title} highlight={copy.highlight}>
+        <SectionTitle id="demo-title" title={copy.title}>
           <p>{copy.intro}</p>
         </SectionTitle>
 
@@ -65,7 +65,7 @@ export default function PMIntelligenceDemo() {
                 <d.Icon size={19} aria-hidden className="max-sm:hidden" />
                 <span>
                   <span className="block font-heading text-[15px] font-bold leading-tight">{d.label}</span>
-                  <span className={`block text-[13px] leading-snug max-sm:hidden ${on ? "opacity-80" : "text-fg/60"}`}>{d.hint}</span>
+                  <span className={`block text-[13px] leading-snug max-sm:hidden ${on ? "opacity-80" : "text-fg/60"}`}>{copy.tabs[d.id]}</span>
                 </span>
               </button>
             );
@@ -89,7 +89,7 @@ export default function PMIntelligenceDemo() {
             />
             <span className="absolute inset-x-0 bottom-0 flex h-2/5 items-end justify-center bg-gradient-to-t from-white via-white/80 to-transparent pb-6">
               <span className={PLAY}>
-                <ExternalLink size={17} strokeWidth={2.4} aria-hidden /> Open it
+                <ExternalLink size={17} strokeWidth={2.4} aria-hidden /> {copy.open}
               </span>
             </span>
           </a>
@@ -112,19 +112,18 @@ export default function PMIntelligenceDemo() {
                   sizes="(min-width: 1152px) 1104px, (min-width: 640px) 96vw, 1px"
                   className="object-cover object-top"
                 />
-                <span className="absolute inset-0 flex items-center justify-center bg-ink/15 transition-colors group-hover:bg-ink/25">
+                <span className="absolute inset-0 flex items-center justify-center bg-ink/[0.06] transition-colors group-hover:bg-ink/15">
                   <span className={PLAY}>
-                    <Play size={17} strokeWidth={2.4} fill="currentColor" aria-hidden /> Click to try it
+                    <Play size={17} strokeWidth={2.4} fill="currentColor" aria-hidden /> {copy.start}
                   </span>
                 </span>
               </button>
             )}
           </div>
         </div>
-        <p className="mt-3 flex flex-wrap items-center justify-between gap-x-6 text-[14px] text-fg/60">
-          Every name and number in it is made up.
-          <a href={demo.src} target="_blank" rel="noopener" className="hidden min-h-11 items-center gap-2 font-heading font-bold text-accent sm:inline-flex">
-            <span className="ulink">Open full screen</span>
+        <p className="mt-1 hidden justify-end text-[15px] sm:flex">
+          <a href={demo.src} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 font-heading font-bold text-accent">
+            <span className="ulink">{copy.fullScreen}</span>
             <ExternalLink size={14} aria-hidden />
           </a>
         </p>

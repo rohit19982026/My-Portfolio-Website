@@ -41,9 +41,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Rohit Kumar Singh — Technical Program / Project Manager, Data & AI",
+  title: "Rohit Kumar Singh, Technical Program / Project Manager",
   description:
-    "Technical Program / Project Manager at phData. I run data and AI programs for US Fortune 500 clients, 4–5 at a time, and build AI agents for project operations. Claude Certified Architect, PSM I.",
+    "I run data projects for Fortune 500 clients. The AI agents I built set up new projects, draft the weekly update and check the monthly billing.",
   keywords: [
     "Technical Program / Project Manager",
     "Data Delivery",
@@ -59,17 +59,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Rohit Kumar Singh" }],
   openGraph: {
-    title: "Rohit Kumar Singh — Technical Program / Project Manager, Data & AI",
+    title: "Rohit Kumar Singh, Technical Program / Project Manager",
     description:
-      "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
+      "I run data projects for Fortune 500 clients. The AI agents I built set up new projects, draft the weekly update and check the monthly billing.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Rohit Kumar Singh — Technical Program / Project Manager, Data & AI",
+    title: "Rohit Kumar Singh, Technical Program / Project Manager",
     description:
-      "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
+      "I run data projects for Fortune 500 clients. The AI agents I built set up new projects, draft the weekly update and check the monthly billing.",
   },
 };
 
@@ -99,11 +99,17 @@ export default function RootLayout({
               "(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('flow-on');}}catch(e){}})();",
           }}
         />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white"
+        >
+          Skip to content
+        </a>
         <SmoothScrollProvider>
           <ScrollProgress />
           <ScrollFlow />
           <Navbar />
-          <main className="flex-1 relative z-[2]">{children}</main>
+          <main id="main" tabIndex={-1} className="outline-none flex-1 relative z-[2]">{children}</main>
           <ScrollToTop />
         </SmoothScrollProvider>
         <GrainOverlay />
