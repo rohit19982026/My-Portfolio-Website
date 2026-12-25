@@ -30,7 +30,7 @@ const roles: {
   {
     period: "DEC 2022 TO PRESENT",
     current: true,
-    titleMain: "Technical Project Manager",
+    titleMain: "Project Manager",
     titleSub: "Data & AI",
     org: "phData · Remote",
     points: [

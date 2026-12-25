@@ -45,7 +45,7 @@ export const skillMarqueeItems = [
 
 export const hero = {
   name: "Rohit Kumar Singh",
-  role: "Technical Project Manager · Data & AI",
+  role: "Technical Program / Project Manager · Data & AI",
   // One sentence a hiring manager can repeat to someone else.
   pitch:
     "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
@@ -92,7 +92,7 @@ export const work = {
   // The one before-and-after worth drawing. Both bars are to scale.
   audit: {
     label: "Month-end billing audit",
-    detail: "17 checks on timesheets, billing rates and holidays. Every issue comes with a fix.",
+    detail: "17 checks on timesheets, billing rates and project setup. Every issue comes with a fix.",
     before: { text: "By hand", value: "10 hours", minutes: 600 },
     after: { text: "With my agent", value: "Under 30 min", minutes: 30 },
   },
@@ -114,7 +114,7 @@ export const experience = {
     {
       period: "Dec 2022 – Present",
       tenure: "4 years",
-      title: "Technical Project Manager, Data & AI",
+      title: "Project Manager",
       org: "phData",
       place: "Remote",
       current: true,

@@ -25,7 +25,7 @@ export const phdata = {
   when: "Dec 2022",
   title: "Joined phData",
   note: "Moved to phData in December 2022",
-  role: "Technical Project Manager, Data & AI",
+  role: "Project Manager",
 };
 
 export const award = {

@@ -11,12 +11,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PDF=public/resume/Rohit-Kumar-Singh-Resume.pdf
-X0=40; X1=556                    # left and right edge of the crop
+X0=34; X1=561                    # left and right edge of the crop
 # label | top | bottom
-SLIDES='Summary|34|198
-phData · Program delivery|198|361.5
-phData · Clients, commercial and AI|361.5|515
-British Telecom, skills and certifications|515|788'
+SLIDES='Summary, skills and achievements|14|344
+phData · Delivery|344|494
+phData · Commercial, AI and adoption|494|644
+British Telecom, AI projects, certifications and education|644|825'
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
