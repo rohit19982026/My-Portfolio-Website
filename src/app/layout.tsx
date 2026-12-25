@@ -42,11 +42,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Rohit Kumar Singh — Technical Project Manager, Data & AI",
+  title: "Rohit Kumar Singh — Technical Program / Project Manager, Data & AI",
   description:
-    "Technical Project Manager at phData. I run data and AI programs for US Fortune 500 clients, 4–5 at a time, and build the AI agents a 70-member PM team uses. Claude Certified Architect, PSM I.",
+    "Technical Program / Project Manager at phData. I run data and AI programs for US Fortune 500 clients, 4–5 at a time, and build AI agents for project operations. Claude Certified Architect, PSM I.",
   keywords: [
-    "Technical Project Manager",
+    "Technical Program / Project Manager",
     "Data Delivery",
     "Data Platform Migration",
     "Snowflake",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Rohit Kumar Singh" }],
   openGraph: {
-    title: "Rohit Kumar Singh — Technical Project Manager, Data & AI",
+    title: "Rohit Kumar Singh — Technical Program / Project Manager, Data & AI",
     description:
       "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
     type: "website",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Rohit Kumar Singh — Technical Project Manager, Data & AI",
+    title: "Rohit Kumar Singh — Technical Program / Project Manager, Data & AI",
     description:
       "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
   },

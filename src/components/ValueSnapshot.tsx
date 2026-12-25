@@ -10,7 +10,7 @@ const stats = [
   { value: "4–5", label: "enterprise programs owned at once" },
   { value: "12–15", label: "engineers on each program" },
   { value: "6 yrs", label: "delivering IT programs" },
-  { value: "4–8 hrs", label: "of PMO work automated every week" },
+  { value: "95%", label: "of milestones delivered on schedule" },
 ] as const;
 
 // The rhythm I keep on every program, from daily-to-quarterly.

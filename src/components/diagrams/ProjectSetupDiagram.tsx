@@ -35,5 +35,5 @@ const steps: Step[] = [
 ];
 
 export default function ProjectSetupDiagram() {
-  return <FlowDiagram steps={steps} accent={ACCENT} ariaLabel="Project setup agent architecture — phData Innovation Award" />;
+  return <FlowDiagram steps={steps} accent={ACCENT} ariaLabel="Project setup agent architecture" />;
 }

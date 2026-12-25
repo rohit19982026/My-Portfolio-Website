@@ -25,12 +25,12 @@ export const phdata = {
   when: "Dec 2022",
   title: "Joined phData",
   note: "Moved to phData in December 2022",
-  role: "Technical Project Manager, Data & AI",
+  role: "Project Manager",
 };
 
 export const award = {
-  title: "phData Innovation Award",
-  desc: "Given for the agents that set up new projects from signed SOWs and sent weekly status reports to clients by email and Slack.",
+  title: "phData AI Champion Award",
+  desc: "For building Claude and Glean agents for project work, and helping the PMO team adopt AI.",
 };
 
 /** `name` is the credential's full name; `short` is the label used in the index. */

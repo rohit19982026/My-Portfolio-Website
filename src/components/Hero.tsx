@@ -116,7 +116,7 @@ export default function Hero() {
               </span>
               <span>
                 <small>phData</small>
-                <strong>Innovation Award</strong>
+                <strong>AI Champion Award</strong>
               </span>
             </span>
             <a
