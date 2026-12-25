@@ -3,7 +3,7 @@
 import { AnimatePresence } from "framer-motion";
 import { useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowRight, Eye, Mail, Trophy } from "lucide-react";
+import { ArrowDown, Eye, Mail, Trophy } from "lucide-react";
 import HeroPortrait from "./HeroPortrait";
 import ResumePreview from "./ResumePreview";
 import { credly, hero, links } from "@/lib/content";
@@ -57,7 +57,6 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               className="float-chip bottom-[21%] left-[-12%]"
-              style={{ "--fd": "0s" } as CSSProperties}
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f5f1ea]">
                 <Image src="/tools/claude.png" alt="" width={24} height={24} className="h-6 w-6 object-contain" />
@@ -67,7 +66,7 @@ export default function Hero() {
                 <strong>Claude Certified Architect</strong>
               </span>
             </a>
-            <span className="float-chip bottom-[4%] right-[-3%]" style={{ "--fd": "-2s" } as CSSProperties}>
+            <span className="float-chip bottom-[4%] right-[-3%]">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime text-ink">
                 <Trophy size={18} strokeWidth={2.2} aria-hidden />
               </span>
@@ -93,9 +92,9 @@ export default function Hero() {
 
             <div data-intro="enter" style={D(5)} className="mt-6 flex flex-wrap items-center gap-3">
               <a href="#pm-demo" className="btn btn-primary">
-                Try the live demo
+                Try my dashboards
                 <span className="btn-bubble">
-                  <ArrowRight size={16} strokeWidth={2.4} aria-hidden />
+                  <ArrowDown size={16} strokeWidth={2.4} aria-hidden />
                 </span>
               </a>
               <a href={links.email} className="btn btn-secondary">
@@ -107,10 +106,10 @@ export default function Hero() {
                   type="button"
                   onClick={() => setPreviewOpen(true)}
                   aria-haspopup="dialog"
-                  aria-label="Preview my resume"
+                 
                   className="btn btn-secondary"
                 >
-                  <Eye size={16} aria-hidden className="btn-icon" /> Resume
+                  <Eye size={16} aria-hidden className="btn-icon" /> View resume
                 </button>
               </span>
             </div>

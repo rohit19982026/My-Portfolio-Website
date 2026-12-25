@@ -6,9 +6,10 @@
 
 // In page order.
 export const navLinks = [
-  { label: "What I do", href: "#work" },
-  { label: "Live demo", href: "#pm-demo" },
+  { label: "Past problems", href: "#work" },
+  { label: "Dashboards", href: "#pm-demo" },
   { label: "How I work", href: "#how" },
+  { label: "Who I help", href: "#help" },
   { label: "Background", href: "#background" },
   { label: "Contact", href: "#contact" },
 ];
@@ -26,14 +27,15 @@ export const links = {
 };
 
 // Most visitors arrive from LinkedIn or the resume, so the hero says what he
-// does for them instead of repeating either one. The video sits right below it
-// and carries the problem and the proof; keep the two from saying the same line.
+// does in words a founder would also follow. The video sits right below it; keep
+// the two from saying the same line. On this page lime always means "an AI agent
+// does this part", starting with the second sentence here.
 export const hero = {
   name: "Rohit Kumar Singh",
   role: "Technical Program / Project Manager",
-  headline: ["I run data and AI programs.", "My AI agents do the admin."],
+  headline: ["I run data projects for Fortune 500 clients.", "The AI agents I built do the paperwork."],
   pitch:
-    "You've seen the resume. Here's what it can't show you: how I'd run your program, and a dashboard you can try.",
+    "They set up new projects, draft the weekly update and check the monthly billing. I read every update before it goes to the client.",
 };
 
 /** Credly badges. The ids come from the badge embeds that were on the site. */
@@ -42,86 +44,118 @@ export const credly = {
   psm: "https://www.credly.com/badges/dbedad99-3dcb-4d10-b727-53574049235d",
 };
 
-// One card per kind of visitor. Each proof number appears here and nowhere else
-// in the page text, so nothing is read twice.
+// Real problems, told as problem, action, ending. The first two are short
+// versions of cases in lib/caseStudies.ts, the third is the tracker in
+// lib/agents.ts. Clients stay unnamed.
 export const work = {
-  eyebrow: "What I do",
-  title: "Which one sounds like you?",
-  highlight: "sounds like you?",
-  cards: [
+  title: "Three problems from my projects, and how they ended",
+  columns: { problem: "What went wrong", action: "What I did", ending: "How it ended" },
+  rows: [
     {
-      key: "delivery",
-      who: "Hiring a program manager",
-      title: "I run it from kickoff to go-live",
-      body: "I own the plan, the budget, the risks and the client, for 4–5 data programs at a time.",
-      proof: "95% of milestones on schedule across my Snowflake and AWS programs.",
-      cta: { label: "See how I run one", href: "#how" },
+      key: "data",
+      problem: "The client's data arrived late, and fixing it wasn't in our contract.",
+      action:
+        "I marked the project at risk and listed every gap in plain words. Then I offered more time on one condition: they fix the data by a date we both agreed.",
+      ending: "They agreed, and gave our team their top score. Their product owner said hearing about blockers early mattered most.",
     },
     {
-      key: "ai",
-      who: "Leading a PMO",
-      title: "I take the admin off your team",
-      body: "I build AI agents for project setup, weekly status and billing checks, then teach the team to use them. So far, an 80-member PMO.",
-      proof: "15+ agents and automations, saving an estimated $200K–$300K.",
-      cta: { label: "Try the live demo", href: "#pm-demo" },
+      key: "access",
+      problem: "My team couldn't log in to the client's system, so the first milestone stopped.",
+      action: "I put it in that week's status report, with what it was holding up and whose job it was to fix.",
+      ending: "We had access within a week and finished the milestone.",
     },
     {
-      key: "clients",
-      who: "Founder or small team",
-      title: "You bring the goal, I bring the plan",
-      body: "A backlog, clear owners, a risk list and one plain update a week. I work from India with US clients.",
-      proof: "3 clients stayed on after their data migration, bringing $750K+ in new work.",
-      cta: { label: "Tell me what you need", href: "mailto:singhrohit.25119@gmail.com?subject=I%20need%20help%20with%20a%20project" },
+      key: "tracker",
+      problem: "Jira tickets were blocking each other, and it was hard to see which ones or for how long.",
+      action: "I wrote a script that reads Jira on a schedule and counts the days each ticket has been stuck.",
+      ending: "One engineering team read the report and dropped its weekly status meeting.",
     },
   ],
 };
 
 export const demo = {
-  eyebrow: "Live demo",
-  title: "Project management, with Claude in the loop.",
-  highlight: "with Claude in the loop.",
-  intro: "Dashboards like the ones I use at work. Claude reads the project data and flags what needs attention.",
+  title: "Try the dashboards I run projects with",
+  intro:
+    "These are working copies with made-up names and numbers. In the real ones, Claude reads the project data and points out what needs attention.",
+  tabs: {
+    program: "All of one client's projects",
+    project: "Days left, risks and budget",
+    goals: "What we promised, how much is done",
+  },
+  start: "Start the dashboard",
+  open: "Open the dashboard",
+  fullScreen: "Open full screen",
   // The one before-and-after worth drawing. Both bars are to scale.
   audit: {
-    label: "Month-end billing audit",
-    detail: "One of my agents. It runs 17 checks and suggests a fix for every issue.",
+    label: "Checking a month of billing",
+    detail: "One of my agents runs 17 checks, then lists each mismatch and how to fix it.",
+    link: { label: "See how it works, step by step", href: "/tools/billing" },
     before: { text: "By hand", value: "10 hours", minutes: 600 },
-    after: { text: "With my agent", value: "Under 30 min", minutes: 30 },
+    after: { text: "With the agent", value: "Under 30 minutes", minutes: 30 },
   },
 };
 
 export const how = {
-  eyebrow: "How I work",
-  title: "You won't have to chase me for status.",
-  highlight: "chase me for status.",
-  promises: [
-    "If a date is at risk, you hear it early, with options.",
-    "Extra requests get sized and agreed before work starts.",
-    "Budget and invoices are checked every month.",
-  ],
-  // `agent` marks the rows his agents run.
+  title: "When you'd hear from me",
+  // `agent` marks the rows where one of his agents does the first pass.
   rhythm: [
-    { key: "week", every: "Weekly", what: "Status, project health and risks", agent: true },
-    { key: "sprint", every: "Each sprint", what: "Planning, demo and lessons learned", agent: false },
-    { key: "month", every: "Monthly", what: "Timesheets, rates and billing", agent: true },
-    { key: "quarter", every: "Quarterly", what: "Business review with the client", agent: false },
+    {
+      key: "week",
+      when: "Every Monday",
+      what: "You get a status update. An agent drafts it from Jira, Slack and our reports, and I correct it before you see it.",
+      agent: true,
+    },
+    { key: "sprint", when: "Every sprint", what: "You see the finished work in a demo, and we plan the next sprint.", agent: false },
+    {
+      key: "month",
+      when: "First working day of the month",
+      what: "An agent checks timecards and billing against the budget. I go through whatever it finds with the team.",
+      agent: true,
+    },
+    { key: "change", when: "When you ask for extra work", what: "I tell you the time and cost first. Nobody starts until you agree.", agent: false },
+  ],
+  legend: "An agent does this part first",
+  // A month that starts on a Tuesday, Monday to Friday only.
+  calendar: { days: ["Mon", "Tue", "Wed", "Thu", "Fri"], startsOn: 1, length: 31, status: "Update", billing: "Billing" },
+};
+
+// One entry per kind of visitor. Each number appears once in the page text.
+export const help = {
+  title: "Who I can help",
+  rows: [
+    {
+      key: "hiring",
+      who: "You're hiring a program manager",
+      body: "I run 4–5 data programs at a time, from the first plan to go-live. On my Snowflake and AWS programs, 95% of milestones were delivered on schedule.",
+      cta: { label: "See where I've worked", href: "#background" },
+    },
+    {
+      key: "pmo",
+      who: "You lead a project management office",
+      body: "I trained an 80-person PMO to use Claude and Glean. I've also built 15+ agents and automations, which save an estimated $200K–$300K.",
+      cta: { label: "See what they do each month", href: "#how" },
+    },
+    {
+      key: "founder",
+      who: "You have a project and nobody to run it",
+      body: "I'd start with one page that says what to build first and who does each part. I've also built and launched an online store myself, using Claude Code.",
+      cta: { label: "Email me about it", href: "mailto:singhrohit.25119@gmail.com?subject=I%20need%20help%20with%20a%20project" },
+    },
   ],
 };
 
 export const background = {
-  eyebrow: "Background",
-  title: "The short version.",
-  highlight: "short version.",
+  title: "Where I've worked",
   roles: [
     {
       period: "Dec 2022 – now",
       title: "Project Manager, phData",
-      line: "Data programs of $500K–$2M each for US Fortune 500 clients, with 12–15 engineers on each. Remote.",
+      line: "I run data projects worth $500K–$2M each for US Fortune 500 clients, with 12–15 engineers on a project. Three clients stayed after their data migration and brought $750K+ in new work. I work remotely from Kolkata.",
     },
     {
       period: "Aug 2020 – Nov 2022",
       title: "Change Manager, British Telecom",
-      line: "50+ changes a year to live networks, servers and applications. Kolkata.",
+      line: "I managed 50+ changes a year to live networks, servers and applications. Each one had a risk check and a plan to undo it, and none of them disrupted service.",
     },
   ],
   certs: [
@@ -131,7 +165,8 @@ export const background = {
   ],
   award: { name: "AI Champion Award", issuer: "phData" },
   education: "Bachelor of Computer Application, Brainware University",
-  platforms: "Snowflake, AWS, Tableau and Sigma",
+  toolsLabel: "Tools I use",
+  platforms: "My projects have run on Snowflake, AWS, Tableau and Sigma.",
   tools: [
     { name: "Claude", src: "/tools/claude.png" },
     { name: "Jira", src: "/tools/jira.png" },
@@ -142,4 +177,9 @@ export const background = {
     { name: "Glean", src: "/tools/glean.png" },
     { name: "Cursor", src: "/tools/cursor.png" },
   ],
+};
+
+export const contact = {
+  heading: ["Write", "to me"],
+  body: "Two lines are enough: what you're working on, and what's stuck. Email is the fastest way to reach me.",
 };
