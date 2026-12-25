@@ -41,7 +41,7 @@ const roles: {
       { title: "Scope and Change Orders", icon: 5, text: "When a request goes past the SOW, I size it with engineering, re-plan the timeline and agree a change order with the client." },
       { title: "Commercial and Reporting", icon: 6, text: "I own the budget, forecast and monthly invoicing for every program, track burn against forecast and flag variance early." },
       { title: "Process Automation", icon: 7, text: "Built a Jira dependency tracker with Google Apps Script and the Jira REST API. It maps which tickets block each other and counts days blocked. Its reports replaced one team's weekly status meeting." },
-      { title: "AI Agents", icon: 1, text: "A billing audit agent runs 17 checks and cut a 10-hour month-end review to under 30 minutes. Agents for project setup, weekly status and dependencies save a 70-member PM team 4–8 hours a week, and earned phData's Innovation Award." },
+      { title: "AI Agents", icon: 1, text: "A billing audit agent runs 17 checks and cut a 10-hour month-end review to under 30 minutes. I built more for project setup, weekly status and dependencies, upskilled an 80-member PMO team on Claude, Glean and GitHub Projects, and received phData's AI Champion Award." },
     ],
     tags: ["Program Delivery", "Budget Tracking", "Stakeholder Management", "Change Orders", "Scrum (PSM I)", "AI Agents"],
   },

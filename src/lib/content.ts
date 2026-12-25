@@ -40,12 +40,12 @@ export const skillMarqueeItems = [
   "ITIL FOUNDATION",
   "$500K–$2M PROGRAMS",
   "4–5 PROGRAMS AT ONCE",
-  "PHDATA INNOVATION AWARD",
+  "PHDATA AI CHAMPION AWARD",
 ];
 
 export const hero = {
   name: "Rohit Kumar Singh",
-  role: "Technical Program / Project Manager · Data & AI",
+  role: "Technical Program / Project Manager",
   // One sentence a hiring manager can repeat to someone else.
   pitch:
     "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
@@ -53,7 +53,7 @@ export const hero = {
     { value: "6+", label: "years in IT delivery" },
     { value: "4–5", label: "programs at once, $500K–$2M each" },
     { value: "12–15", label: "engineers per program" },
-    { value: "70", label: "PMs use the agents I built" },
+    { value: "15+", label: "AI agents and automations built" },
   ],
 };
 
@@ -72,21 +72,21 @@ export const work = {
       kicker: "Delivery",
       title: "Data migrations, kickoff to go-live",
       body: "My programs move clients' legacy systems to Snowflake and AWS, and their reporting to Tableau and Sigma. Engineering leads own the design. I own scope, timeline and budget, and run the plan, the risks and the dependencies.",
-      proof: "4–5 programs at once, each with 12–15 engineers, through to go-live.",
+      proof: "95% of milestones delivered on schedule across my Snowflake and AWS programs.",
     },
     {
       key: "clients",
       kicker: "Clients and budget",
       title: "Clients who stay",
       body: "I'm the main contact for client VPs, directors and C-level sponsors. I run the budget, forecast and monthly invoicing, raise risks early with options, and agree a change order when a request goes past the SOW.",
-      proof: "3 clients extended into analytics and AI/ML work after their data migration.",
+      proof: "3 clients stayed on after their data migration, bringing $750K+ in follow-on business.",
     },
     {
       key: "ai",
       kicker: "AI for project work",
       title: "Agents my team actually uses",
-      body: "I build agents in Claude and Glean that take over routine project admin: project setup, weekly status updates and dependency tracking. They earned phData's Innovation Award.",
-      proof: "Used by a 70-member PM team, saving 4–8 hours of admin a week.",
+      body: "I build agents in Claude and Glean that take over routine project admin: project setup, weekly status updates and dependency tracking. That work earned phData's AI Champion Award.",
+      proof: "An estimated $200K–$300K in savings from the agents and automations.",
     },
   ],
   // The one before-and-after worth drawing. Both bars are to scale.
@@ -139,7 +139,7 @@ export const experience = {
           name: "AI for project work",
           points: [
             "Built a month-end billing audit agent that runs 17 checks and cut a 10-hour manual review to under 30 minutes.",
-            "Built agents for project setup, weekly status and dependency tracking, used by a 70-member PM team and saving 4–8 hours a week.",
+            "Built agents for project setup, weekly status and dependency tracking, and upskilled an 80-member PMO team on Claude, Glean and GitHub Projects.",
             "Built a Jira dependency tracker with Google Apps Script and the Jira REST API. Its reports replaced one team's weekly status meeting.",
           ],
         },
@@ -179,7 +179,7 @@ export const credentials = {
     "Data Warehouse Fundamentals",
     "Deeply Practical Project Management",
   ],
-  award: { name: "phData Innovation Award", note: "For the AI agents I built for project management." },
+  award: { name: "phData AI Champion Award", note: "For building AI agents and helping the PMO team adopt AI." },
   education: { name: "Bachelor of Computer Application", place: "Brainware University, Kolkata · 2020" },
   side: "Also built and launched an online store with Claude Code, Vercel and Supabase.",
   tools: [

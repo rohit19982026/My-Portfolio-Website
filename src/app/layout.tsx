@@ -44,7 +44,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Rohit Kumar Singh — Technical Program / Project Manager, Data & AI",
   description:
-    "Technical Program / Project Manager at phData. I run data and AI programs for US Fortune 500 clients, 4–5 at a time, and build the AI agents a 70-member PM team uses. Claude Certified Architect, PSM I.",
+    "Technical Program / Project Manager at phData. I run data and AI programs for US Fortune 500 clients, 4–5 at a time, and build AI agents for project operations. Claude Certified Architect, PSM I.",
   keywords: [
     "Technical Program / Project Manager",
     "Data Delivery",
