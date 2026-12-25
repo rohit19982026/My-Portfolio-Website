@@ -4,13 +4,12 @@
  * on the site. Nothing is rounded up.
  */
 
-// In page order: proof, history, demo, method, credentials, contact.
+// In page order.
 export const navLinks = [
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Demo", href: "#pm-demo" },
+  { label: "What I do", href: "#work" },
+  { label: "Live demo", href: "#pm-demo" },
   { label: "How I work", href: "#how" },
-  { label: "Credentials", href: "#credentials" },
+  { label: "Background", href: "#background" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -26,35 +25,15 @@ export const links = {
   location: "Kolkata, India",
 };
 
-/** The moving band under the hero. Every item is a fact from the resume. */
-export const skillMarqueeItems = [
-  "CLAUDE CERTIFIED ARCHITECT",
-  "SNOWFLAKE",
-  "DATABRICKS",
-  "CLAUDE",
-  "GLEAN AGENTS",
-  "JIRA",
-  "KANTATA",
-  "N8N",
-  "PSM I CERTIFIED",
-  "ITIL FOUNDATION",
-  "$500K–$2M PROGRAMS",
-  "4–5 PROGRAMS AT ONCE",
-  "PHDATA AI CHAMPION AWARD",
-];
-
+// Most visitors arrive from LinkedIn or the resume, so the hero says what he
+// does for them instead of repeating either one. The video sits right below it
+// and carries the problem and the proof; keep the two from saying the same line.
 export const hero = {
   name: "Rohit Kumar Singh",
   role: "Technical Program / Project Manager",
-  // One sentence a hiring manager can repeat to someone else.
+  headline: ["I run data and AI programs.", "My AI agents do the admin."],
   pitch:
-    "I run data and AI programs for US Fortune 500 clients at phData, and I build the AI agents my project management team uses for routine admin.",
-  stats: [
-    { value: "6+", label: "years in IT delivery" },
-    { value: "4–5", label: "programs at once, $500K–$2M each" },
-    { value: "12–15", label: "engineers per program" },
-    { value: "15+", label: "AI agents and automations built" },
-  ],
+    "You've seen the resume. Here's what it can't show you: how I'd run your program, and a dashboard you can try.",
 };
 
 /** Credly badges. The ids come from the badge embeds that were on the site. */
@@ -63,128 +42,104 @@ export const credly = {
   psm: "https://www.credly.com/badges/dbedad99-3dcb-4d10-b727-53574049235d",
 };
 
+// One card per kind of visitor. Each proof number appears here and nowhere else
+// in the page text, so nothing is read twice.
 export const work = {
   eyebrow: "What I do",
-  title: "Three things I own, and what came of them.",
-  areas: [
+  title: "Which one sounds like you?",
+  highlight: "sounds like you?",
+  cards: [
     {
       key: "delivery",
-      kicker: "Delivery",
-      title: "Data migrations, kickoff to go-live",
-      body: "My programs move clients' legacy systems to Snowflake and AWS, and their reporting to Tableau and Sigma. Engineering leads own the design. I own scope, timeline and budget, and run the plan, the risks and the dependencies.",
-      proof: "95% of milestones delivered on schedule across my Snowflake and AWS programs.",
-    },
-    {
-      key: "clients",
-      kicker: "Clients and budget",
-      title: "Clients who stay",
-      body: "I'm the main contact for client VPs, directors and C-level sponsors. I run the budget, forecast and monthly invoicing, raise risks early with options, and agree a change order when a request goes past the SOW.",
-      proof: "3 clients stayed on after their data migration, bringing $750K+ in follow-on business.",
+      who: "Hiring a program manager",
+      title: "I run it from kickoff to go-live",
+      body: "I own the plan, the budget, the risks and the client, for 4–5 data programs at a time.",
+      proof: "95% of milestones on schedule across my Snowflake and AWS programs.",
+      cta: { label: "See how I run one", href: "#how" },
     },
     {
       key: "ai",
-      kicker: "AI for project work",
-      title: "Agents my team actually uses",
-      body: "I build agents in Claude and Glean that take over routine project admin: project setup, weekly status updates and dependency tracking. That work earned phData's AI Champion Award.",
-      proof: "An estimated $200K–$300K in savings from the agents and automations.",
+      who: "Leading a PMO",
+      title: "I take the admin off your team",
+      body: "I build AI agents for project setup, weekly status and billing checks, then teach the team to use them. So far, an 80-member PMO.",
+      proof: "15+ agents and automations, saving an estimated $200K–$300K.",
+      cta: { label: "Try the live demo", href: "#pm-demo" },
+    },
+    {
+      key: "clients",
+      who: "Founder or small team",
+      title: "You bring the goal, I bring the plan",
+      body: "A backlog, clear owners, a risk list and one plain update a week. I work from India with US clients.",
+      proof: "3 clients stayed on after their data migration, bringing $750K+ in new work.",
+      cta: { label: "Tell me what you need", href: "mailto:singhrohit.25119@gmail.com?subject=I%20need%20help%20with%20a%20project" },
     },
   ],
-  // The one before-and-after worth drawing. Both bars are to scale.
-  audit: {
-    label: "Month-end billing audit",
-    detail: "17 checks on timesheets, billing rates and project setup. Every issue comes with a fix.",
-    before: { text: "By hand", value: "10 hours", minutes: 600 },
-    after: { text: "With my agent", value: "Under 30 min", minutes: 30 },
-  },
 };
 
 export const demo = {
   eyebrow: "Live demo",
   title: "Project management, with Claude in the loop.",
   highlight: "with Claude in the loop.",
-  intro:
-    "This is how I use Claude in program and project management. It reads the project stats and turns them into insight for planning. Three working dashboards: the whole program, one project and its goals. Go ahead and click around.",
-  how: "Behind them: Claude reads chat, email, calendar, meeting notes, finance and staffing data, applies my playbooks for health, burn and risk, and drafts the update with its sources.",
+  intro: "Dashboards like the ones I use at work. Claude reads the project data and flags what needs attention.",
+  // The one before-and-after worth drawing. Both bars are to scale.
+  audit: {
+    label: "Month-end billing audit",
+    detail: "One of my agents. It runs 17 checks and suggests a fix for every issue.",
+    before: { text: "By hand", value: "10 hours", minutes: 600 },
+    after: { text: "With my agent", value: "Under 30 min", minutes: 30 },
+  },
 };
 
-export const experience = {
-  eyebrow: "Experience",
-  title: "Six years in IT delivery.",
+export const how = {
+  eyebrow: "How I work",
+  title: "You won't have to chase me for status.",
+  highlight: "chase me for status.",
+  promises: [
+    "If a date is at risk, you hear it early, with options.",
+    "Extra requests get sized and agreed before work starts.",
+    "Budget and invoices are checked every month.",
+  ],
+  // `agent` marks the rows his agents run.
+  rhythm: [
+    { key: "week", every: "Weekly", what: "Status, project health and risks", agent: true },
+    { key: "sprint", every: "Each sprint", what: "Planning, demo and lessons learned", agent: false },
+    { key: "month", every: "Monthly", what: "Timesheets, rates and billing", agent: true },
+    { key: "quarter", every: "Quarterly", what: "Business review with the client", agent: false },
+  ],
+};
+
+export const background = {
+  eyebrow: "Background",
+  title: "The short version.",
+  highlight: "short version.",
   roles: [
     {
-      period: "Dec 2022 – Present",
-      tenure: "4 years",
-      title: "Project Manager",
-      org: "phData",
-      place: "Remote",
-      current: true,
-      groups: [
-        {
-          name: "Delivery",
-          points: [
-            "Own 4–5 data programs at once ($500K–$2M each) for US Fortune 500 clients, each with 12–15 engineers.",
-            "After kickoff, estimate the engagement and plan the backlog with the engineering leads, then take each workstream from development to production.",
-            "Keep the risk register, decision log and dependency list. When a date is at risk, go to client leadership early with options and a revised plan.",
-          ],
-        },
-        {
-          name: "Clients and budget",
-          points: [
-            "3 clients extended into analytics and AI/ML work after their data migration.",
-            "Weekly updates, executive dashboards and QBRs for client VPs, directors and C-level sponsors.",
-            "Own the budget, forecast and monthly invoicing for every program, and agree change orders for out-of-scope work.",
-          ],
-        },
-        {
-          name: "AI for project work",
-          points: [
-            "Built a month-end billing audit agent that runs 17 checks and cut a 10-hour manual review to under 30 minutes.",
-            "Built agents for project setup, weekly status and dependency tracking, and upskilled an 80-member PMO team on Claude, Glean and GitHub Projects.",
-            "Built a Jira dependency tracker with Google Apps Script and the Jira REST API. Its reports replaced one team's weekly status meeting.",
-          ],
-        },
-      ],
+      period: "Dec 2022 – now",
+      title: "Project Manager, phData",
+      line: "Data programs of $500K–$2M each for US Fortune 500 clients, with 12–15 engineers on each. Remote.",
     },
     {
       period: "Aug 2020 – Nov 2022",
-      tenure: "2 years",
-      title: "Change Manager, IT Infrastructure",
-      org: "British Telecom",
-      place: "Kolkata",
-      current: false,
-      groups: [
-        {
-          name: "Change management",
-          points: [
-            "Managed 50+ changes a year to live network, server and application systems: risk check, approval, rollback plan and a check after each release.",
-            "Presented every change to the Change Advisory Board of senior IT leaders, and told affected teams what was changing and when.",
-          ],
-        },
-      ],
+      title: "Change Manager, British Telecom",
+      line: "50+ changes a year to live networks, servers and applications. Kolkata.",
     },
   ],
-};
-
-export const credentials = {
-  eyebrow: "Credentials",
-  title: "Certified, and recognised for the work.",
   certs: [
-    { name: "Claude Certified Architect – Foundations", short: "Claude Certified Architect", issuer: "Anthropic", href: credly.claude },
-    { name: "Professional Scrum Master I (PSM I)", short: "PSM I", issuer: "Scrum.org", href: credly.psm },
-    { name: "ITIL Foundation", short: "ITIL Foundation", issuer: "Axelos", href: undefined },
+    { name: "Claude Certified Architect – Foundations", issuer: "Anthropic", href: credly.claude },
+    { name: "Professional Scrum Master I (PSM I)", issuer: "Scrum.org", href: credly.psm },
+    { name: "ITIL Foundation", issuer: "Axelos", href: undefined },
   ],
-  courses: [
-    "LandingLens Computer Vision Fundamentals",
-    "LandingLens on Snowflake",
-    "Data Warehouse Fundamentals",
-    "Deeply Practical Project Management",
-  ],
-  award: { name: "phData AI Champion Award", note: "For building AI agents and helping the PMO team adopt AI." },
-  education: { name: "Bachelor of Computer Application", place: "Brainware University, Kolkata · 2020" },
-  side: "Also built and launched an online store with Claude Code, Vercel and Supabase.",
+  award: { name: "AI Champion Award", issuer: "phData" },
+  education: "Bachelor of Computer Application, Brainware University",
+  platforms: "Snowflake, AWS, Tableau and Sigma",
   tools: [
-    { label: "I run programs in", items: ["Jira", "Confluence", "Kantata", "Salesforce", "Azure DevOps", "Asana", "GitHub Projects"] },
-    { label: "I build with", items: ["Claude", "Claude Code", "Glean", "MCP", "Google Apps Script", "n8n"] },
-    { label: "My programs run on", items: ["Snowflake", "AWS", "Redshift", "Databricks", "SQL Server", "Tableau", "Sigma"] },
+    { name: "Claude", src: "/tools/claude.png" },
+    { name: "Jira", src: "/tools/jira.png" },
+    { name: "GitHub", src: "/tools/github.png" },
+    { name: "Azure DevOps", src: "/tools/azure-devops.png" },
+    { name: "Salesforce", src: "/tools/salesforce.png" },
+    { name: "Certinia", src: "/tools/certinia.png" },
+    { name: "Glean", src: "/tools/glean.png" },
+    { name: "Cursor", src: "/tools/cursor.png" },
   ],
 };

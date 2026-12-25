@@ -887,3 +887,6 @@ a:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px;border-radius
   .side .brand-tile .brand-logo{width:104px}
   .rf-wrap .lvbar{top:78px}
 }
+
+/* small phones: the mark alone, so the name does not sit under the Refresh button */
+@media (max-width:480px){.brand-logo text{display:none}}

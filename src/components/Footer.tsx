@@ -47,7 +47,7 @@ export default function Footer() {
         style={{ mixBlendMode: "multiply", ...maskOf(FEATHER_L) }}
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-20">
+      <div className="relative mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_1px_0.85fr] lg:gap-14">
           {/* left */}
           <div>
@@ -68,7 +68,7 @@ export default function Footer() {
               fontSize="clamp(2.4rem, 7.5vw, 4.4rem)"
             />
             <p className="mt-4 max-w-md font-sans leading-relaxed" style={{ color: MUTED, fontSize: "clamp(1rem, 3.4vw, 1.3rem)" }}>
-              Open to conversations about data and AI program delivery. Email is the fastest way to reach me.
+              Tell me what you need in two lines. Email is the fastest way to reach me.
             </p>
             <a
               href={EMAIL}
@@ -159,7 +159,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t py-6 sm:mt-20" style={{ borderColor: LINE }}>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t py-5 sm:mt-14" style={{ borderColor: LINE }}>
           <p className="font-sans text-[15px]">&copy; 2026 Rohit Kumar Singh</p>
           <button
             type="button"
