@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home page hook video</title>
+<!-- Same three typefaces as the site. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Space+Grotesk:wght@500;700&display=block">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- 1. The problem: "late." lands past the deadline line -->
+  <section class="scene paper" id="s1"><div class="cam">
+    <h1 class="big"><span class="ln">Your </span><span class="ln">project </span><span class="ln">is <b class="late">late.</b></span></h1>
+    <div class="track"><i class="plan"></i><i class="over"></i></div>
+    <div class="deadline"><span>Deadline</span></div>
+  </div></section>
+
+  <!-- 2. And you were the last to know -->
+  <section class="scene ink" id="s2"><div class="cam">
+    <h2 class="big"><span class="ln">You found out </span><span class="ln">on Friday<b class="dot">.</b></span></h2>
+    <div class="week">
+      <i class="rail"></i><i class="fill"></i>
+      <div class="day d1"><em>Mon</em><b></b><span class="chip">The engineer knew</span></div>
+      <div class="day d2"><em>Wed</em><b></b><span class="chip">The team lead knew</span></div>
+      <div class="day d3"><em>Fri</em><b></b><span class="chip you">You</span></div>
+    </div>
+  </div></section>
+
+  <!-- 3. What he would have done -->
+  <section class="scene blue" id="s3"><div class="cam">
+    <div class="arch"></div>
+    <img class="me" src="../../public/hero/rohit-portrait-cutout.png" alt="">
+    <h2 class="big"><span class="ln">I’d have told </span><span class="ln">you on Monday<b class="dot">.</b></span></h2>
+    <div class="msg"><em>Monday</em>The data load will <br>slip 4 days.</div>
+  </div></section>
+
+  <!-- 4. Bad news comes with choices -->
+  <section class="scene ink" id="s4"><div class="cam">
+    <h2 class="big"><span class="ln">With three ways </span><span class="ln">to fix it<b class="dot">.</b></span></h2>
+    <div class="opts">
+      <div class="opt o1"><u></u><strong>Go live 4 <br>days later</strong></div>
+      <div class="opt o2"><u></u><strong>Load the sales <br>data first</strong></div>
+      <div class="opt o3"><u></u><strong>Add an engineer <br>for a week</strong></div>
+    </div>
+  </div></section>
+
+  <!-- 5. Proof: 19 of 20 tiles, then the money -->
+  <section class="scene paper" id="s5"><div class="cam">
+    <div class="pa">
+      <div class="pct"><span id="pct">0</span>%</div>
+      <p class="say">of milestones <br class="t">delivered on schedule</p>
+      <p class="note">On my Snowflake and AWS programs</p>
+      <div class="tiles"></div>
+    </div>
+    <div class="pb">
+      <div class="money">$750K+</div>
+      <p class="say">in new work from 3 clients, <br>after their data migration</p>
+    </div>
+  </div></section>
+
+  <!-- 6. Ten hours, then thirty minutes, drawn to scale -->
+  <section class="scene blue" id="s6">
+    <div class="cam"><div class="ruler"></div></div>
+    <h2 class="big one"><span class="ln">The month-end </span><span class="ln">billing check </span><span class="ln">took 10 hours<b class="dot">.</b></span></h2>
+    <h2 class="big two"><span class="ln">My AI agent </span><span class="ln">does it in under </span><span class="ln">30 minutes<b class="dot">.</b></span></h2>
+    <span class="tag t1">By hand</span>
+    <i class="stub"></i><span class="tag t2">With the agent</span>
+  </section>
+
+  <!-- 7. The real live demo -->
+  <section class="scene ink" id="s7"><div class="cam">
+    <div class="screen"><img class="sa" alt=""><img class="sb" alt=""><i class="ring"></i><svg class="cursor" viewBox="0 0 24 24"><path d="M5 2.5 19.5 12l-6.6 1.3L9.4 20z" fill="#0d0d0f" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    <h2 class="big"><span class="ln">See the whole </span><span class="ln">program on </span><span class="ln">one page<b class="dot">.</b></span></h2>
+    <p class="note">A working demo, further down. Sample data.</p>
+  </div></section>
+
+  <!-- 8. Who it is for, and the ask -->
+  <section class="scene lime" id="s8"><div class="cam">
+    <div class="asks"><span>Hiring?</span><span>Freelance project?</span><span>Founder without a PM?</span></div>
+    <h2 class="big huge"><span class="ln">Tell me </span><span class="ln">what’s running </span><span class="ln">late<b class="dot">.</b></span></h2>
+    <p class="say">Program, project or product work, <br class="t">remote from India.</p>
+  </div></section>
+</div>
+<svg width="0" height="0" style="position:absolute"><filter id="blurx" x="-20%" width="140%"><feGaussianBlur id="bx" stdDeviation="0 0"/></filter><filter id="blury" y="-20%" height="140%"><feGaussianBlur id="by" stdDeviation="0 0"/></filter></svg>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="timeline.js"></script>
+</body>
+</html>

@@ -5,6 +5,7 @@ import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowRight, Eye, Mail, Trophy } from "lucide-react";
 import HeroPortrait from "./HeroPortrait";
+import HookVideo from "./HookVideo";
 import ResumePreview from "./ResumePreview";
 import { credly, hero, links } from "@/lib/content";
 
@@ -117,7 +118,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* VIDEO SLOT: <HookVideo /> goes here, full container width. */}
+        <HookVideo />
       </div>
 
       <AnimatePresence>
