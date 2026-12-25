@@ -9,37 +9,36 @@ const shake = (t, amp, seed = 0) => [(rnd(Math.floor(t * 30) + seed) - 0.5) * 2 
 const slamIn = (bit, t, a, from = 2.6) => put(bit, { s: mix(from, 1, k(t, a, a + 0.16, "in")), o: t < a ? 0 : 1, y: hit(t, a + 0.16, 0.25) * 8 });
 
 /* ---- 0 to 6 s: Friday, 6 p.m. */
-export function friday(root, when) {
+export function friday(root, when, taped = false) {
   const o = office("dusk", { ninaX: L(0, 0) });
   root.append(o.root);
-  // the viewer sees it before she does: two clock eyes in the dark behind her
-  const m = late(), mw = L(900, 900);
-  const mb = add(o.back, h("div", "", "", `left:${-mw / 2}px;top:0;width:${mw}px;transform-origin:50% 60%`)); mb.append(m.el);
+  // the viewer sees it before she does: Late climbs up behind the city
+  const m = late(), mw = L(900, 900), far = L(430, 360);
+  const mb = add(o.city, h("div", "", "", `left:${-far / 2}px;top:0;width:${far}px;transform-origin:50% 60%`)); mb.append(m.el);
   const red = add(root, h("div", "fill", "", "background:radial-gradient(circle at 50% 45%,#ff4a55 0,#c0123f 45%,#4a0630 100%)"));
   const lines = add(red, speedlines("#2a0420", { inner: 0.44, w: 1.7 }));
   const fg = add(root, h("div", "cam"));
   const big = add(fg, h("div", "o")), mb2 = add(big, h("div", "", "", `left:${-mw * 0.62}px;top:0;width:${mw * 1.24}px;transform-origin:50% 60%`)); const m2 = late(); mb2.append(m2.el);
   const nb = add(big, h("div", "", "", `left:${-o.nw / 2}px;top:0;width:${o.nw}px;transform-origin:50% 70%`)); const n2 = nina(); nb.append(n2.el);
-  const title = add(root, words("slam", L("FRIDAY 6:00 PM", "FRIDAY|6:00 PM"), `position:absolute;left:${L(90, 60)}px;top:${L(74, 60)}px;font-size:${L(150, 190)}px;text-align:left;text-shadow:0 8px 0 rgba(20,6,50,.55)`));
-  const ping = add(root, h("div", "", `<div class="face" style="background:#ff5a4e;display:grid;place-items:center;width:92px;height:92px;border-radius:28px"><svg viewBox="0 0 40 40" width="56"><path d="M20 7v17M20 31v.5" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></div><div>Project update<small>Go-live has moved</small></div>`, `position:absolute;left:${L(1130, 130)}px;top:${L(560, 640)}px;display:flex;gap:24px;align-items:center;background:#fff;color:#0d0d0f;border-radius:44px;padding:26px 46px 26px 28px;font-weight:800;font-size:${L(50, 58)}px;letter-spacing:-.04em;line-height:1.1;box-shadow:0 26px 60px rgba(20,4,40,.5)`));
+  const title = add(root, words("slam", L("FRIDAY 6:00 PM", "FRIDAY|6:00 PM"), `position:absolute;left:${L(90, 60)}px;top:${L(74, 60)}px;font-size:${L(134, 158)}px;text-align:left;text-shadow:0 8px 0 rgba(20,6,50,.55)`));
+  const ping = add(root, h("div", "", `<div class="face" style="background:#ff5a4e;display:grid;place-items:center;width:92px;height:92px;border-radius:28px"><svg viewBox="0 0 40 40" width="56"><path d="M20 7v17M20 31v.5" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></div><div>Project update<small>Go-live has moved</small></div>`, `position:absolute;left:${L(1130, 160)}px;top:${L(560, 900)}px;display:flex;gap:24px;align-items:center;background:#fff;color:#0d0d0f;border-radius:44px;padding:26px 46px 26px 28px;font-weight:800;font-size:${L(50, 58)}px;letter-spacing:-.04em;line-height:1.1;box-shadow:0 26px 60px rgba(20,4,40,.5)`));
   ping.querySelector("small").style.cssText = "display:block;font:500 .68em 'Space Grotesk';color:#5d5d68;letter-spacing:-.01em;margin-top:6px";
   const three = when("a2", 7), weeks = when("a2", 8), lateW = when("a2", 9);
-  const slam = add(root, words("slam outl", "3 WEEKS|LATE", `position:absolute;left:0;right:0;bottom:${L(40, 70)}px;font-size:${L(235, 262)}px;color:#fff`));
+  const slam = add(root, words("slam outl", "3 WEEKS|LATE", `position:absolute;${L("right:110px", "left:0;right:0")};bottom:${L(250, 118)}px;font-size:${L(236, 206)}px;color:#fff`));
   slam.bits[2].style.cssText = "color:#ffd76a;font-size:1.42em;line-height:.98";
 
   return (t) => {
     const after = t >= three;
     red.style.visibility = fg.style.visibility = slam.style.visibility = after ? "" : "hidden";
-    o.root.style.visibility = title.style.visibility = ping.style.visibility = after ? "hidden" : "";
+    o.root.style.visibility = ping.style.visibility = after ? "hidden" : ""; title.style.visibility = after || taped ? "hidden" : "";
     if (!after) {
       const look = k(t, 2.75, 3.0) - k(t, 3.3, 3.5), shock = k(t, 3.35, 3.55);
       o.draw(t, {
         cam: [mix(-60, 20, k(t, 0, 4, "io")), mix(L(-20, -10), 10, k(t, 0, 4)), 0.02 + 0.10 * k(t, 0, 4, "io") + 0.08 * k(t, 3.4, 4, "in")],
         pose: { open: mix(0.82 * blink(t, 1.3) - 0.2 * look, 1.2, shock), iris: mix(1, 0.72, shock), lookX: L(0.8, 0.4) * look, lookY: 0.6 * look + 0.15 * (1 - look), turn: 0.25 * look, nod: 0.3 * look, brow: 0.9 * shock, tilt: 0.7 * shock, smile: mix(0.25, -0.3, k(t, 2.8, 3.3)), mouth: 0.35 * shock, mw: mix(26, 18, shock), glow: 0.16 + 0.03 * Math.sin(t * 7), glowColor: "#8fb4ff", blush: 1 - shock },
       });
-      const eye = k(t, 0.15, 0.6) * (t % 2.3 > 2.16 ? 0.1 : 1);
-      m.pose({ t, only: "eyes", spin: t * 1.6, lookX: Math.sin(t) * 0.4, mad: 1 });
-      put(mb, { y: L(-560, -640) + Math.sin(t * 1.1) * 8, x: L(-60, 0), s: 0.95 + 0.12 * k(t, 0, 4, "io"), o: eye });
+      m.pose({ t, spin: t * 1.6, lookX: 0.7, mad: 1, mouth: 0.15 + 0.35 * k(t, 3.2, 3.8), reach: 0 });
+      put(mb, { y: mix(300, L(-190, -130), k(t, 0.5, 3.6, "out")) + Math.sin(t * 5) * 5, x: L(-560, -330), r: Math.sin(t * 2.5) * 3 });
       title.bits.forEach((b, i) => put(b, { y: 210 * (1 - k(t, -0.1 + i * 0.16, 0.25 + i * 0.16, "expo")) }));
       const p = k(t, 2.4, 2.75, "back"), z = hit(t, 2.45, 0.7);
       put(ping, { s: mix(0.5, 1, p), y: 90 * (1 - p), r: Math.sin(t * 70) * 3 * z, o: t < 2.4 ? 0 : 1 });
@@ -48,9 +47,9 @@ export function friday(root, when) {
       lines.draw(t, 1 - 0.14 * k(t, three, 6));
       put(fg, { x: sx, y: sy, s: 1.12 - 0.09 * k(lt, 0, 0.5, "expo") + 0.05 * lt / 2 });
       m2.pose({ t, mad: 1.2, mouth: 0.55 + 0.35 * Math.sin(t * 9), reach: k(lt, 0.05, 0.6, "back"), spin: t * 4, lookY: 0.4 });
-      put(mb2, { y: mix(500, L(-760, -900), k(lt, 0, 0.3, "back")), s: 1 });
+      put(mb2, { x: L(-330, 0), y: mix(500, L(-760, -950), k(lt, 0, 0.3, "back")), s: 1 });
       n2.pose({ t: t * 3, open: 1.24, iris: 0.6, brow: 1, tilt: 1, mouth: 0.75, mw: 21, smile: -0.4, gloom: k(lt, 0.2, 0.5), sweat: k(lt, 0.3, 1.6, "lin"), blush: 0, glow: 0.4, glowColor: "#ff3c4a", wind: 1.2 * Math.sin(t * 11) });
-      put(nb, { y: L(-360, -330) + 26 * hit(t, three, 0.3), s: L(0.86, 0.95) });
+      put(nb, { x: L(-430, 0), y: L(-330, -480) + 26 * hit(t, three, 0.3), s: L(0.95, 0.9) });
       slam.bits.forEach((b, i) => slamIn(b, t, [three - 0.12, weeks - 0.1, lateW - 0.12][i]));
     }
   };
@@ -83,7 +82,7 @@ export function nobody(root, when) {
   root.style.background = "#14041f";
   const strip = add(root, h("div", "", "", `position:absolute;left:0;right:0;top:${L(150, 330)}px;height:${L(560, 560)}px;overflow:hidden;background:linear-gradient(100deg,#7c1244,#d32a4e 50%,#5a0d3c);border-top:12px solid #fff;border-bottom:12px solid #fff`));
   const inner = add(strip, h("div", "o")); const nw = L(1500, 1500), n = nina(), nb = add(inner, h("div", "", "", `left:${-nw / 2}px;top:0;width:${nw}px;transform-origin:50% 36%`)); nb.append(n.el);
-  const line = add(root, words("slam", "NOBODY TOLD HER.", `position:absolute;left:0;right:0;bottom:${L(100, 170)}px;font-size:${L(170, 158)}px`));
+  const line = add(root, words("slam", "NOBODY TOLD HER.", `position:absolute;left:0;right:0;bottom:${L(100, 170)}px;font-size:${L(170, 142)}px`));
   return (t) => {
     const lt = t - 8, open = k(lt, 0, 0.22, "expo");
     strip.style.clipPath = `inset(${50 * (1 - open)}% 0)`;
@@ -97,7 +96,7 @@ export function nobody(root, when) {
 
 /* ---- 10 to 12 s: the tape goes back to Monday */
 export function rewind(root, when) {
-  const inside = add(root, h("div", "cam")); const play = friday(inside, when);
+  const inside = add(root, h("div", "cam")); const play = friday(inside, when, true);
   const tint = add(root, h("div", "fill", "", "background:#0d22ee;mix-blend-mode:color;opacity:.8"));
   const scan = add(root, h("div", "fill", "", "background:repeating-linear-gradient(0deg,rgba(6,4,40,.34) 0 4px,transparent 4px 10px)"));
   const bars = [0, 1, 2].map(() => add(root, h("div", "", "", "position:absolute;left:-5%;width:110%;height:70px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0))")));
@@ -121,9 +120,9 @@ export function joins(root, when) {
   root.style.background = "#d7ff3f";
   const ry = add(root, rays("#c2ec1f", 13));
   const lines = add(root, speedlines("#0d0d0f", { n: 70, inner: 0.6, w: 1.1 }));
-  const back = add(root, h("div", "mid", "", `top:${L(37, 27)}%`)); const name = add(back, words("slam", "ROHIT", `font-size:${L(640, 430)}px;color:#0d22ee`, "letter"));
-  const ph = add(root, h("div", "", `<img src="pics/rohit-sticker.webp" style="width:100%;display:block">`, `position:absolute;left:50%;bottom:${L(-330, -230)}px;width:${L(720, 860)}px;margin-left:${L(-360, -430)}px;transform-origin:50% 100%`));
-  const lab = add(root, h("div", "mid", "", `top:${L(80, 79)}%`)); const tag = add(lab, h("div", "tag", "joins the project", `background:#0d0d0f;color:#d7ff3f;font-size:${L(84, 92)}px`));
+  const back = add(root, h("div", "mid", "", `top:${L(33, 18)}%`)); const name = add(back, words("slam", "ROHIT", `font-size:${L(640, 430)}px;color:#0d22ee`, "letter"));
+  const ph = add(root, h("div", "", `<img src="pics/rohit-sticker.webp" style="width:100%;display:block">`, `position:absolute;left:50%;bottom:${L(-440, -400)}px;width:${L(720, 860)}px;margin-left:${L(-360, -430)}px;transform-origin:50% 100%`));
+  const lab = add(root, h("div", "mid", "", `left:${L(74, 50)}%;top:${L(70, 79)}%`)); const tag = add(lab, h("div", "tag", "joins the project", `background:#0d0d0f;color:#d7ff3f;font-size:${L(84, 92)}px`));
   return (t) => {
     const a = when("b1", 8) - 0.18;
     ry.draw(t * 3); lines.draw(t, 1.35 - 0.35 * hit(t, a, 1.2));
@@ -144,29 +143,29 @@ export function morning(root, when) {
   const tab = add(root, h("div", "slam", "MONDAY", `position:absolute;left:${L(90, 60)}px;top:${L(74, 60)}px;font-size:${L(150, 190)}px;color:#0d22ee;text-shadow:0 7px 0 #fff`));
   return (t) => {
     const p = k(t, 14.05, 14.85, "out"), step = Math.abs(Math.sin(t * 13)) * 26 * (1 - k(t, 14.6, 14.9));
-    const x = mix(1150, L(190, 40), p), y = L(-150, 40);
+    const x = mix(1150, L(190, 40), p), y = L(-150, -30);
     o.draw(t, { cam: [mix(-60, 60, k(t, 14, 16, "io")), 0, 0.03 + 0.06 * k(t, 14, 16, "io")], hours: 9.6, pose: { open: 1.05 * blink(t, 0.4), lookX: 0.9 * k(t, 14.4, 14.7), turn: 0.7 * k(t, 14.4, 14.7), brow: 0.5 * k(t, 14.5, 14.8), tilt: 0.35, smile: -0.05, mw: 22 } });
     m.pose({ t, mad: 0.7, mouth: 0.25 + 0.2 * Math.sin(t * 6), lookX: -0.7, spin: t * 2 });
     put(mb, { x: x + 40, y: y - step, r: Math.sin(t * 13) * 5 * (1 - p) });
     put(crate, { x: x - 130, y: y + L(300, 290) - step * 0.6 });
-    const q = k(t, when("b2", 5) - 0.05, when("b2", 5) + 0.25, "back"); put(tag, { x: x - 160, y: y + L(560, 555), s: q, r: -7 * q, o: q <= 0 ? 0 : 1 });
+    const q = k(t, when("b2", 5) - 0.05, when("b2", 5) + 0.25, "back"); put(tag, { x: x - 210, y: y + L(196, 176), s: q, r: -7 * q, o: q <= 0 ? 0 : 1 });
     put(tab, { x: -900 * (1 - k(t, 14.05, 14.4, "expo")) });
   };
 }
 
 /* ---- 16 to 18.5 s: she hears the same day */
 export function sameDay(root, when) {
-  const o = office("morning", { ninaX: L(-420, 0), ninaY: L(-370, -520), ninaWidth: L(640, 640), deskY: L(300, 240) }); root.append(o.root);
-  const st = add(root, h("div", "mid d3", "", `left:${L(70, 50)}%;top:${L(56, 74)}%`));
+  const o = office("morning", { ninaX: L(-420, 0), ninaY: L(-370, -600), ninaWidth: L(640, 640), deskY: L(300, 240) }); root.append(o.root);
+  const st = add(root, h("div", "mid d3", "", `left:${L(70, 50)}%;top:${L(56, 79)}%`));
   const ph = add(st, h("div", "phone", `<div><div class="bar"><span class="face"></span><span>Rohit<small>Monday, 9:40 am</small></span></div>
-    <div class="msg" style="top:172px">Morning Nina. The data will be 4 days late.</div><div class="msg" style="top:352px">Here are 3 ways to fix it.</div></div>`));
+    <div class="msg" style="top:${L(172, 212)}px">Morning Nina. The data will be 4 days late.</div><div class="msg" style="top:${L(388, 440)}px">Here are 3 ways<br>to fix it.</div></div>`));
   const [m1, m2] = ph.querySelectorAll(".msg");
   const a = when("b2", 9), b = when("b2", 13);
   return (t) => {
     const p = k(t, 16.0, 16.45, "back");
     const happy = k(t, b + 0.1, b + 0.4);
     o.draw(t, { cam: [mix(0, 70, k(t, 16, 18.5, "io")), 0, 0.12], hours: 9.67, pose: { open: mix(1.05, 0.95, happy) * blink(t, 2.2), lookX: L(0.8, 0.1), lookY: L(0.2, 0.7), turn: L(0.5, 0), nod: L(0.1, 0.45), smile: mix(0, 0.75, happy), mouth: 0.2 * happy, brow: 0.5, mw: mix(22, 30, happy), glow: 0.3, glowColor: "#dff0ff" } });
-    put(ph, { y: 1000 * (1 - p), ry: mix(-32, L(-13, -8), p) + 2 * Math.sin(t * 1.4), rx: 6, r: L(3, 4), s: L(0.98, 1.06) + 0.02 * hit(t, a, 0.3) + 0.02 * hit(t, b, 0.3) });
+    put(ph, { y: 1000 * (1 - p), ry: mix(-32, L(-13, -8), p) + 2 * Math.sin(t * 1.4), rx: 6, r: L(3, 4), s: L(0.98, 1) + 0.02 * hit(t, a, 0.3) + 0.02 * hit(t, b, 0.3) });
     for (const [e, at] of [[m1, a - 0.12], [m2, b - 0.1]]) put(e, { s: k(t, at, at + 0.28, "back"), o: t < at ? 0 : 1 });
   };
 }
@@ -181,7 +180,7 @@ export function options(root, when) {
     `<g stroke="${LINE}" stroke-width="7" stroke-linejoin="round"><rect x="20" y="120" width="44" height="70" fill="#d7ff3f"/><rect x="84" y="76" width="44" height="114" fill="#d7ff3f"/><rect x="148" y="30" width="44" height="160" fill="#d7ff3f"/></g>`,
     `<g stroke="${LINE}" stroke-width="7" stroke-linejoin="round"><circle cx="84" cy="66" r="42" fill="#e9a77c"/><path d="M10 192 C10 130 48 116 84 116 C120 116 158 130 158 192Z" fill="#7d74c9"/><path d="M170 20 v60 M140 50 h60" stroke="#0d22ee" stroke-width="20" stroke-linecap="round"/></g>`,
     `<g stroke="${LINE}" stroke-width="7" stroke-linejoin="round"><rect x="14" y="34" width="180" height="158" rx="18" fill="#fff"/><path d="M14 52 Q14 34 32 34 H176 Q194 34 194 52 V80 H14Z" fill="#ffb52e"/><path d="M56 14V52M152 14V52" stroke-width="12" stroke-linecap="round"/><path d="M58 136 H140 M112 108 L142 136 L112 164" fill="none" stroke="#0d22ee" stroke-width="13" stroke-linecap="round"/></g>`];
-  const cards = ["Load the sales data first", "Add an engineer for a week", "Move go-live by 4 days"].map((s, i) => add(w, h("div", "opt", `<em>${i + 1}</em><svg viewBox="0 0 210 210">${icon[i]}</svg><p>${s}</p>`, "left:-235px;top:-280px")));
+  const cards = ["Load the sales data first", "Add an engineer for a week", "Move go-live by 4 days"].map((s, i) => add(w, h("div", "opt", `<em>${i + 1}</em><svg viewBox="0 0 210 210">${icon[i]}</svg><p>${s}</p>`, L("left:-235px;top:-280px", "left:-440px;top:-140px"))));
   const cur = add(w, svg(`<path d="M6 4 L6 74 L24 57 L37 88 L53 81 L40 51 L64 49Z" fill="#fff" stroke="#0d0d0f" stroke-width="6" stroke-linejoin="round"/>`, "0 0 70 95")); cur.style.cssText = "left:0;top:0;width:100px";
   const conf = add(root, confetti(70, ["#d7ff3f", "#fff", "#ffb52e", "#ff7a5c", "#7f8cff"], 4));
   const word = add(root, h("div", "mid", "", `top:${L(22, 17)}%`)); const fixed = add(word, h("div", "slam outl", "FIXED ON MONDAY", `font-size:${L(200, 148)}px;color:#d7ff3f`));
@@ -191,20 +190,19 @@ export function options(root, when) {
     const [sx, sy] = shake(t, 24 * hit(t, land, 0.45)); put(w, { x: sx, y: sy });
     cards.forEach((c, i) => {
       const a = 18.62 + i * 0.25, p = k(t, a, a + 0.42, "back");
-      let x = L((i - 1) * 545, (i - 1) * 60), y = L(-60, -360 + i * 270), s = L(1, 0.86), r = L((i - 1) * 3, (i - 1) * 3), ry_ = mix(110, L((1 - i) * 9, 0), p), z = 0, o = p <= 0 ? 0 : 1, x0 = L(900, 800);
-      if (T) { x = 0; y = -430 + i * 330; }
+      let x = L((i - 1) * 545, (i - 1) * 60), y = L(-60, -360 + i * 270), s = 1, r = L((i - 1) * 3, (i - 1) * 3), ry_ = mix(110, L((1 - i) * 9, 0), p), z = 0, o = p <= 0 ? 0 : 1, x0 = L(900, 800);
+      if (T) { x = 0; y = -400 + i * 305; }
       x = mix(x0, x, p); y = mix(700, y, p);
       if (i === 0) { const c1 = k(t, pick, pick + 0.1), up = k(t, pick + 0.05, land - 0.12, "out"), dn = k(t, land - 0.14, land, "in");
-        s *= 1 + 0.09 * c1 - 0.04 * dn; x = mix(x, 0, up); y = mix(mix(y, L(-330, -380), up), L(80, 130), dn); r = mix(r, -4, up) + 6 * dn; z = 5 * up; }
+        s *= 1 + 0.09 * c1 - 0.04 * dn; x = mix(x, 0, up); y = mix(mix(y, L(-190, -330), up), L(80, 250), dn); r = mix(r, -4, up) + 6 * dn; z = 5 * up; }
       else { const f = k(t, pick + 0.08, pick + 0.6, "in"); y += 1500 * f; r += (i * 26 - 20) * f; x += (i === 1 ? 60 : 220) * f; }
       put(c, { x, y, s, r, ry: ry_, z, o });
       c.style.outline = i === 0 && t >= pick ? "16px solid #d7ff3f" : "none";
-      if (T) c.style.cssText = c.style.cssText.replace(/height:[^;]+;/, "");
     });
     // the monster peeks in from below, then is flattened
     const up = k(t, 19.6, 20.1, "back"), sq = k(t, land, land + 0.07) - 0.45 * k(t, land + 0.1, land + 0.5, "spring");
     m.pose({ t, mad: t < land ? mix(0.8, -1, k(t, pick, pick + 0.3)) : -1, mouth: t < land ? 0.25 : 0.5, lookY: t < land ? -1 : 0, spin: t * (t < land ? 2 : 14), reach: t < land ? 0 : 0.7 });
-    put(mb, { y: mix(H / 2 + 120, L(130, 260), up), sy: 1 - 0.62 * sq, sx: 1 + 0.42 * sq });
+    put(mb, { y: mix(H / 2 + 120, L(130, 250), up), sy: 1 - 0.62 * sq, sx: 1 + 0.42 * sq });
     const cx = L(-545, 120), cy = L(60, -330), cp = k(t, 19.95, 20.4, "io");
     put(cur, { x: mix(700, cx, cp), y: mix(500, cy, cp), s: (1 - 0.22 * hit(t, pick, 0.2)) * 1.15, o: t < 19.9 || t > pick + 0.22 ? 0 : 1 });
     conf.draw(t - land, 0, L(200, 260), 1.05);
@@ -228,7 +226,7 @@ export function paperwork(root, when) {
     e.style.cssText = "left:-85px;top:-110px;width:170px;height:220px"; w.append(e); return e;
   });
   const bots = [0, 1, 2].map(() => { const b = bot(), bw = L(300, 300), e = add(w, h("div", "", "", `left:${-bw / 2}px;top:0;width:${bw}px;transform-origin:50% 100%`)); e.append(b.el); return [b, e]; });
-  const flash = add(root, h("div", "fill", "", "background:#d7ff3f"));
+  const flash = add(root, h("div", "fill", "", "background:#fff"));
   const word = add(root, h("div", "mid", "", `top:${L(16, 13)}%`));
   const ten = add(word, h("div", "slam outl", "10 HOURS", `position:absolute;font-size:${L(230, 230)}px;color:#ff6a5c`));
   const thirty = add(word, h("div", "slam outl", "UNDER 30 MINUTES", `position:absolute;font-size:${L(200, 144)}px;color:#d7ff3f`));
@@ -239,7 +237,7 @@ export function paperwork(root, when) {
     put(cam, { x: sx, y: sy, s: 1.0 + 0.05 * k(t, 52, 54, "in") + 0.03 * k(t, 57.5, 60, "lin") });
     const energy = k(t, landAt, landAt + 0.1) * (1 - k(t, 54.6, 55)) + k(t, go, go + 0.1) * (1 - k(t, 59.0, 59.4));
     lines.style.opacity = energy * 0.9; if (energy > 0) lines.draw(t, 1.1);
-    flash.style.opacity = 0.9 * hit(t, landAt, 0.25);
+    flash.style.opacity = 0.85 * hit(t, landAt, 0.14);
     const spin = t < slamTen ? (t - 52) * 260 : t < go ? (slamTen - 52) * 260 + (t - slamTen) * 900 : 0;
     clock.querySelector('[data-k="m"]').setAttribute("transform", `rotate(${t < go ? spin : 180 * k(t, go, done, "io")})`); clock.querySelector('[data-k="h"]').setAttribute("transform", `rotate(${t < go ? spin / 12 + 120 : 270 + 15 * k(t, go, done)})`);
     put(clock, { x: L(-560, -290), y: L(-90, -170), s: L(1, 0.86) + 0.06 * hit(t, slamTen, 0.3), r: Math.sin(t * 20) * (t < go ? 3 : 0) });
@@ -260,7 +258,7 @@ export function paperwork(root, when) {
       e.style.zIndex = f > 0.5 ? 60 + i : 20 + i;
     });
     bots.forEach(([b, e], i) => {
-      const tx = L([-520, 330, 690][i], [-360, 390, -90][i]), ty = L([90, 120, -80][i], [170, 60, 330][i]);
+      const tx = L([-520, 330, 690][i], [-360, 390, -90][i]), ty = L([90, 120, -80][i], [150, 40, 230][i]);
       const p = k(t, landAt - 0.34 + i * 0.09, landAt + i * 0.09, "in"), run = t > go && t < 59.1 ? 1 : 0;
       const zip = run ? Math.sin((t - go) * (7 + i * 1.7) + i * 2) : 0;
       b.pose({ t: t + i, happy: t > done || (t > 54.1 && t < 55) ? 1 : 0, cheer: k(t, done, done + 0.2, "back") + (t > landAt && t < 54.7 ? 0.8 * hit(t, landAt + i * 0.09, 1.2) : 0), run, lean: zip * 1.2, open: blink(t, i), lookX: tx > 0 ? -1 : 1 });
@@ -280,9 +278,9 @@ export function paperwork(root, when) {
 export function fridayAgain(root, when) {
   const o = office("gold", { ninaX: L(80, 60), sunX: L(-420, -250) }); root.append(o.root);
   const m = late(), mw = 210, mb = add(o.front, h("div", "", "", `left:${-mw / 2}px;top:0;width:${mw}px;transform-origin:50% 90%`)); mb.append(m.el);
-  const title = add(root, words("slam", L("FRIDAY 6:00 PM", "FRIDAY|6:00 PM"), `position:absolute;left:${L(90, 60)}px;top:${L(74, 60)}px;font-size:${L(150, 190)}px;text-align:left;text-shadow:0 8px 0 rgba(20,6,50,.45)`));
+  const title = add(root, words("slam", L("FRIDAY 6:00 PM", "FRIDAY|6:00 PM"), `position:absolute;left:${L(90, 60)}px;top:${L(74, 60)}px;font-size:${L(134, 158)}px;text-align:left;text-shadow:0 8px 0 rgba(20,6,50,.45)`));
   const z = [0, 1, 2].map(() => add(o.front, h("div", "slam", "z", "left:0;top:0;font-size:70px;color:#fff;text-transform:none")));
-  const ok = add(root, h("div", "tag", "On track", `position:absolute;left:${L(1330, 560)}px;top:${L(470, 560)}px;background:#d7ff3f;color:#0d0d0f;font-size:${L(92, 96)}px;box-shadow:0 14px 0 rgba(36,20,51,.35)`));
+  const ok = add(root, h("div", "tag", "On track", `position:absolute;left:${L(1330, 345)}px;top:${L(470, 965)}px;background:#d7ff3f;color:#0d0d0f;font-size:${L(92, 96)}px;box-shadow:0 14px 0 rgba(36,20,51,.35)`));
   const lights = add(root, h("div", "fill", "", "background:#1a0d3a"));
   const a = when("f1", 7), home = when("f1", 11);
   return (t) => {

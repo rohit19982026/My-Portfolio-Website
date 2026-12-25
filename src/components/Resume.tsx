@@ -4,7 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, Download, ExternalLink, Eye, FileText } from "lucide-react";
-import SectionTitle from "./ui/SectionTitle";
+import SectionHeading from "./ui/SectionHeading";
 import GithubMark from "./icons/GithubMark";
 import ResumePreview from "./ResumePreview";
 import GitHubPreview from "./GitHubPreview";
@@ -18,11 +18,11 @@ const GITHUB_URL = "https://github.com/rohit19982026?tab=repositories";
 // (public/cards/*.png) and sit on a near-white card with multiply blending so
 // their white background disappears and only the soft shadows remain.
 const CARD_BG = "linear-gradient(180deg, #fffefd 0%, #faf7f6 100%)";
-const LAVENDER = "#eceeff";
+const LAVENDER = "#e9e5fb";
 const INK = "#0d0d0f";
 const FEATHER =
   "linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%)";
-const MUTED = "#5f6477";
+const MUTED = "#6b6880";
 
 function Card({
   icon,
@@ -65,8 +65,8 @@ function Card({
       className="relative flex flex-col overflow-hidden rounded-[1.5rem] p-3.5 sm:rounded-[2rem] sm:p-7"
       style={{
         background: CARD_BG,
-        border: "1px solid rgba(13,13,15,0.08)",
-        boxShadow: "0 28px 50px -30px rgba(13,13,15,0.35), 0 2px 0 rgba(255,255,255,0.9) inset",
+        border: "1px solid rgba(40,30,90,0.06)",
+        boxShadow: "0 28px 50px -30px rgba(110,90,200,0.45), 0 2px 0 rgba(255,255,255,0.9) inset",
         color: INK,
       }}
     >
@@ -74,13 +74,13 @@ function Card({
       <span
         aria-hidden
         className="pointer-events-none absolute -right-8 -top-6 h-24 w-24 rounded-full sm:-right-14 sm:-top-10 sm:h-52 sm:w-52"
-        style={{ background: "#eceeff" }}
+        style={{ background: "#ebe6fc" }}
       />
       {blobBottomLeft && (
         <span
           aria-hidden
           className="pointer-events-none absolute -left-10 bottom-14 h-24 w-24 rounded-full sm:-left-16 sm:bottom-28 sm:h-44 sm:w-44"
-          style={{ background: "#f1f2ff" }}
+          style={{ background: "#eeeafd" }}
         />
       )}
 
@@ -126,15 +126,15 @@ function Card({
           onClick={onPreview}
           aria-haspopup="dialog"
           aria-label={previewLabel ?? "Preview"}
-          className="press group relative mb-2 flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.04em] transition-[transform,box-shadow,border-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[#0d22ee] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d22ee] sm:mb-3 sm:h-14 sm:gap-3 sm:text-[13.5px] sm:tracking-[0.06em]"
+          className="group relative mb-2 flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.04em] transition-[transform,box-shadow,border-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[#bdb3ee] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d36f5] sm:mb-3 sm:h-14 sm:gap-3 sm:text-[13.5px] sm:tracking-[0.06em]"
           style={{
             background: "rgba(255,255,255,0.85)",
-            border: "1.5px solid rgba(13,13,15,0.14)",
-            boxShadow: "0 10px 22px -16px rgba(13,13,15,0.3)",
+            border: "1.5px solid #dcd5f3",
+            boxShadow: "0 10px 22px -16px rgba(110,90,200,0.55)",
             color: INK,
           }}
         >
-          <Eye className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" style={{ color: "#0d22ee" }} />
+          <Eye className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" style={{ color: "#4a2fc4" }} />
           Preview
         </button>
       )}
@@ -143,7 +143,7 @@ function Card({
         aria-label={ariaLabel}
         {...(download ? { download } : {})}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="press group relative flex h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.04em] sm:h-16 sm:gap-4 sm:px-6 sm:text-[13.5px] sm:tracking-[0.06em]"
+        className="group relative flex h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.04em] transition-transform motion-safe:hover:-translate-y-0.5 sm:h-16 sm:gap-4 sm:px-6 sm:text-[13.5px] sm:tracking-[0.06em]"
         style={{
           background: "linear-gradient(180deg, #e3ff66 0%, #d7ff3f 100%)",
           boxShadow: "0 14px 26px -14px rgba(160,210,0,0.9), inset 0 1px 0 rgba(255,255,255,0.6)",
@@ -166,17 +166,25 @@ export default function Resume() {
   const [githubOpen, setGithubOpen] = useState(false);
 
   return (
-    <section id="resume" aria-labelledby="resume-title" data-flow="sheet" className="relative overflow-hidden py-14 bg-surface border-t-2 border-fg/10 sm:py-24">
+    <section id="resume" data-flow="sheet" className="relative overflow-hidden py-14 bg-surface border-t-2 border-fg/10 sm:py-24">
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-        <SectionTitle id="resume-title" eyebrow="Resume and GitHub" title="Take the details with you." highlight="with you." className="mb-8 sm:mb-12">
-          Preview or download my resume, or look through my code on GitHub.
-        </SectionTitle>
+        <SectionHeading
+          eyebrow="01 / RESUME & GITHUB"
+          segments={[
+            { text: "Resume", style: "fill" },
+            { text: "and GitHub.", style: "lime" },
+          ]}
+          className="mb-5"
+        />
+        <p data-flow="ink" className="text-[16px] text-fg/70 max-w-xl leading-relaxed mb-8 sm:mb-12">
+          The resume is a PDF you can forward. My code is on GitHub.
+        </p>
 
         <div className="mx-auto grid max-w-3xl grid-cols-2 gap-3 sm:gap-6">
           <Card
-            icon={<FileText strokeWidth={2} className="h-5 w-5 sm:h-7 sm:w-7" style={{ color: "#0d22ee" }} />}
+            icon={<FileText strokeWidth={2} className="h-5 w-5 sm:h-7 sm:w-7" style={{ color: "#2a1f8f" }} />}
             title="Resume"
-            subtitle="Download my resume"
+            subtitle="PDF, updated Dec 2026"
             image="/cards/resume-illustration.png"
             imageAlt="Illustration of a resume page with a download button"
             imageSize={{ width: 470, height: 430 }}
@@ -193,7 +201,7 @@ export default function Resume() {
           <Card
             icon={<GithubMark className="h-6 w-6 sm:h-8 sm:w-8" style={{ color: INK }} />}
             title="GitHub"
-            subtitle="Explore my work"
+            subtitle="Code I've written"
             image="/cards/github-illustration.png"
             imageAlt="Illustration of the GitHub logo orbited by a ring"
             imageSize={{ width: 490, height: 400 }}

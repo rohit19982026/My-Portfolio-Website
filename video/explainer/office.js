@@ -23,8 +23,9 @@ function skyline(color, lit, base, seed, step, hmin, hmax, share) {
   return out;
 }
 
+let rooms = 0;
 export function office(mood, opt = {}) {
-  const c = PAL[mood], id = `of${mood}`;
+  const c = PAL[mood], id = `of${++rooms}`;
   const root = h("div", "cam"), layers = [];
   const vb = "-1200 -800 2400 1600", css = "left:-1200px;top:-800px;width:2400px;height:1600px;";
   const layer = (html, depth) => { const o = add(root, h("div", "o")); const s = svg(html, vb); s.style.cssText = css; o.append(s); layers.push([o, depth]); return o; };
@@ -33,6 +34,7 @@ export function office(mood, opt = {}) {
     <rect x="-1200" y="-800" width="2400" height="1200" fill="url(#${id}s)"/><circle cx="${opt.sunX ?? -330}" cy="${mood === "morning" ? -330 : 60}" r="430" fill="url(#${id}g)"/><circle cx="${opt.sunX ?? -330}" cy="${mood === "morning" ? -330 : 60}" r="104" fill="${c.sun}"/>
     ${[[-820, -430, 1.2], [260, -520, 1], [760, -330, 1.5], [-120, -300, 0.7]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-150 20 C-150 -10 -110 -22 -84 -12 C-70 -56 -4 -62 18 -24 C50 -46 96 -26 96 6 C130 4 150 14 150 28 Z" fill="#fff" opacity="${mood === "morning" ? 0.85 : 0.16}"/>`).join("")}`, 0.12);
   layer(skyline(c.far, c.lit, 420, 3, 120, 150, 420, mood === "morning" ? 0.2 : 0.26), 0.22);
+  const city = add(root, h("div", "o")); layers.push([city, 0.3]);
   layer(skyline(c.near, c.lit, 460, 40, 165, 90, 330, mood === "morning" ? 0.25 : 0.4), 0.36);
   // the wall, with a wide window cut out of it
   const wx = L(-820, -470), ww = L(1640, 940), wy = L(-470, -560), wh = L(760, 860);
@@ -68,5 +70,5 @@ export function office(mood, opt = {}) {
     who.pose({ t, ...pose });
     hand("h", (hours % 12) * 30); hand("m", (hours % 1) * 360); hand("s", Math.floor(t) * 6 + 180);
   }
-  return { root, back, people, front, nina: who, box: nb, nx, ny, nw, dy, draw };
+  return { root, city, back, people, front, nina: who, box: nb, nx, ny, nw, dy, draw };
 }

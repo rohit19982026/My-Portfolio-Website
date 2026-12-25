@@ -13,7 +13,7 @@ cd "$(dirname "$0")/.."
 PDF=public/resume/Rohit-Kumar-Singh-Resume.pdf
 X0=34; X1=561                    # left and right edge of the crop
 # label | top | bottom
-SLIDES='Summary, skills and achievements|14|344
+SLIDES='Summary and skills|14|344
 phData · Delivery|344|494
 phData · Commercial, AI and adoption|494|644
 British Telecom, AI projects, certifications and education|644|825'

@@ -19,48 +19,49 @@ import {
 } from "lucide-react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+const VIOLET = "#8B7FF0";
 
 // The five phases every program moves through, and what I own in each.
 // Kept short on purpose: three actions and one result per phase.
 const phases = [
   {
     name: "Pre-close",
-    when: "Before the deal closes",
+    when: "Before signing",
     Icon: Handshake,
-    does: ["Read the SOW end to end", "Confirm scope, billing and team", "Meet sales and delivery leads"],
-    result: "A clear start",
+    does: ["Read the whole contract (SOW)", "Check the scope, billing and team", "Question dates that look too tight"],
+    result: "Dates we can meet",
     ai: false,
   },
   {
     name: "Set up",
     when: "Right after signing",
     Icon: ClipboardCheck,
-    does: ["Set budget, dates and rates", "Line up the team and access", "Open channels, files and a board"],
-    result: "Ready to kick off",
+    does: ["Set budget, dates and rates", "Get the team and system access ready", "Open the Jira board and shared channel"],
+    result: "Ready for kickoff",
     ai: true,
   },
   {
     name: "Plan & kick off",
     when: "Start of delivery",
     Icon: Flag,
-    does: ["Run the internal kickoff, then the client's", "Agree meetings and escalation path", "Start the risk log"],
-    result: "Everyone aligned",
+    does: ["Brief our team first, then the client", "Agree who to call when we're stuck", "List what could block us"],
+    result: "An agreed plan",
     ai: true,
   },
   {
     name: "Execute",
-    when: "The bulk of the program",
+    when: "Most of the project",
     Icon: Activity,
-    does: ["Report status and health weekly", "Track budget, burn and risks", "Manage every scope change"],
-    result: "Always visible",
+    does: ["Send a status update every week", "Compare spend with the plan", "Agree the cost of every change"],
+    result: "Finished work",
     ai: true,
   },
   {
     name: "Close",
     when: "Final weeks",
     Icon: PackageCheck,
-    does: ["Get client acceptance", "Hand over and run a retrospective", "Wrap up billing and access"],
-    result: "A clean handover",
+    does: ["Get the client's sign-off", "Hand over, note what we learned", "Finish billing, close access"],
+    result: "Signed off",
     ai: false,
   },
 ] as const;
@@ -72,42 +73,42 @@ const lanes = [
     Icon: ShieldAlert,
     from: 1,
     to: 5,
-    detail: "One risk log. First call when something blocks the team.",
+    detail: "One list of risks. When something blocks the team, I get the first call.",
   },
   {
     title: "Budget & billing",
     Icon: Wallet,
     from: 1,
     to: 5,
-    detail: "Forecast, burn tracking and monthly invoices.",
+    detail: "I compare spend with the forecast, and send the invoice each month.",
   },
   {
     title: "Stakeholders & updates",
     Icon: Megaphone,
     from: 1,
     to: 5,
-    detail: "Leadership meetings and plain, regular updates.",
+    detail: "A weekly update in plain words, and regular calls with the client's leaders.",
   },
   {
     title: "Team & capacity",
     Icon: Users,
     from: 2,
     to: 5,
-    detail: "Staffing, onboarding and workload balance.",
+    detail: "Who works on what, who joins next, and who has too much.",
   },
   {
     title: "Sprints & releases",
     Icon: Rocket,
     from: 3,
     to: 5,
-    detail: "Backlog, planning, demo, retro. Release checks and go/no-go.",
+    detail: "Plan and demo every sprint. A go or no-go check before each release.",
   },
   {
     title: "Growth",
     Icon: TrendingUp,
     from: 4,
     to: 5,
-    detail: "Spot new needs, pass them to the account team.",
+    detail: "If the client needs more, I tell the account team.",
   },
 ] as const;
 
@@ -116,13 +117,13 @@ const aiLane = {
   Icon: Bot,
   from: 2,
   to: 5,
-  detail: "I build agents and workflows with Claude that take over the admin PMO work.",
+  detail: "Agents I built with Claude do the first draft. I check it before it goes out.",
   chips: ["Status reports", "Budget checks", "Kickoff decks", "Briefs & alerts"],
 } as const;
 
 function Dots({ from, to }: { from: number; to: number }) {
   return (
-    <span className="flex items-center gap-1" aria-label={`Phases ${from} to ${to}`}>
+    <span className="flex items-center gap-1" aria-label={`Stages ${from} to ${to}`}>
       {[1, 2, 3, 4, 5].map((n) => (
         <span
           key={n}
@@ -141,24 +142,24 @@ export default function ProgramLifecycle() {
       : {
           initial: { opacity: 0, y: 18 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: "0px" },
+          viewport: { once: true, margin: "-60px" },
           transition: { duration: 0.55, ease: EASE, delay },
         };
 
   return (
     <section aria-labelledby="lifecycle-heading">
       <motion.div {...rise()} className="max-w-2xl">
-        <p className="font-heading text-[14px] font-semibold text-accent">
-          The program lifecycle
+        <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
+          Start to finish
         </p>
         <h2
           id="lifecycle-heading"
-          className="mt-2 font-sans text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] text-fg sm:text-[38px]"
+          className="mt-2 font-heading text-[28px] font-bold leading-[1.1] tracking-[-0.02em] text-fg sm:text-[38px]"
         >
-          Where I step in, from signed deal to clean handover.
+          What I do at each stage, from contract to sign-off.
         </h2>
         <p className="mt-3 text-[15.5px] leading-relaxed text-fg/65">
-          Five phases. In each one I own a clear set of results.
+          The green line on each card is what you have when that stage ends.
         </p>
       </motion.div>
 
@@ -171,19 +172,20 @@ export default function ProgramLifecycle() {
         />
 
         {phases.map((p, i) => {
+          const last = i === phases.length - 1;
           return (
             <motion.li
               key={p.name}
               {...rise(i * 0.06)}
-              className="relative flex flex-col rounded-2xl p-5"
+              className="group relative flex flex-col rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-18px_rgba(13,13,15,0.35)]"
               style={{ background: "var(--color-surface-alt)", border: "1px solid var(--color-card-border)" }}
             >
               <div className="flex items-center justify-between">
                 <span
                   className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-2xl ${
-                    "bg-accent"
+                    last ? "bg-lime text-ink" : "bg-accent"
                   }`}
-                  style={{ color: "var(--color-surface-alt)" }}
+                  style={last ? undefined : { color: "var(--color-surface-alt)" }}
                 >
                   <p.Icon size={24} strokeWidth={1.75} aria-hidden="true" />
                 </span>
@@ -206,12 +208,12 @@ export default function ProgramLifecycle() {
                 {p.ai && (
                   <span
                     className="mb-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-semibold"
-                    style={{ background: "var(--color-lime)", color: "var(--color-ink)" }}
+                    style={{ background: `${VIOLET}22`, color: "#5B4FD6", border: `1px solid ${VIOLET}55` }}
                   >
-                    <Sparkles size={12} aria-hidden="true" /> Agent-assisted
+                    <Sparkles size={12} aria-hidden="true" /> An agent helps
                   </span>
                 )}
-                <p className="border-t border-card-border pt-3 text-[13.5px] font-bold leading-snug text-accent">
+                <p className="rounded-xl bg-lime px-3 py-2 text-[13px] font-bold leading-snug text-ink">
                   <span aria-hidden="true">→ </span>
                   {p.result}
                 </p>
@@ -223,9 +225,9 @@ export default function ProgramLifecycle() {
 
       {/* Work that runs alongside the phases */}
       <motion.div {...rise()} className="mt-14 max-w-2xl">
-        <p className="font-heading text-[14px] font-semibold text-accent">All along the way</p>
+        <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-accent">All the way through</p>
         <h3 className="mt-2 font-heading text-[24px] font-bold leading-[1.15] tracking-[-0.01em] text-fg sm:text-[30px]">
-          What I run in every phase.
+          Work that runs across stages.
         </h3>
       </motion.div>
 
@@ -240,8 +242,8 @@ export default function ProgramLifecycle() {
           className="grid grid-cols-[230px_1fr]"
           style={{ background: "var(--color-card)", borderBottom: "1px solid var(--color-card-border)" }}
         >
-          <p className="flex items-center px-5 py-3 font-heading text-[14px] font-semibold text-fg/60">
-            Runs alongside
+          <p className="flex items-center px-5 py-3 font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-fg/55">
+            Ongoing work
           </p>
           <div className="grid grid-cols-5">
             {phases.map((p, i) => (
@@ -265,13 +267,13 @@ export default function ProgramLifecycle() {
               className="group grid grid-cols-[230px_1fr] transition-colors duration-200 hover:bg-fg/[0.025]"
               style={{
                 borderTop: "1px solid var(--color-card-border)",
-                background: isAi ? "color-mix(in srgb, var(--color-lime) 10%, transparent)" : undefined,
+                background: isAi ? `${VIOLET}0F` : undefined,
               }}
             >
               <div className="flex items-center gap-3 px-5 py-4">
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${isAi ? "" : "bg-accent"}`}
-                  style={isAi ? { background: "var(--color-lime)", color: "var(--color-ink)" } : { color: "var(--color-surface-alt)" }}
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${isAi ? "text-white" : "bg-accent"}`}
+                  style={isAi ? { background: VIOLET } : { color: "var(--color-surface-alt)" }}
                 >
                   <l.Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                 </span>
@@ -288,14 +290,16 @@ export default function ProgramLifecycle() {
                   />
                 ))}
                 <div
-                  className={`relative z-10 my-3 rounded-xl px-4 py-3 transition-transform duration-200 group-hover:-translate-y-px ${
-                    isAi ? "" : "border border-accent/20 text-fg"
+                  className={`relative z-10 my-3 rounded-xl px-4 py-3 shadow-sm transition-transform duration-200 group-hover:-translate-y-px ${
+                    isAi ? "text-white" : "bg-accent"
                   }`}
                   style={{
                     gridColumn: `${l.from} / ${l.to + 1}`,
                     gridRow: 1,
                     margin: "12px 8px",
-                    ...(isAi ? { background: "var(--color-lime)", color: "var(--color-ink)" } : { boxShadow: "inset 3px 0 0 var(--color-accent)", background: "color-mix(in srgb, var(--color-accent) 7%, var(--color-surface-alt))" }),
+                    ...(isAi
+                      ? { background: `linear-gradient(110deg, ${VIOLET}, #6F63E0)` }
+                      : { color: "var(--color-surface-alt)" }),
                   }}
                 >
                   <p className="text-[13.5px] font-medium leading-snug">{l.detail}</p>
@@ -304,7 +308,7 @@ export default function ProgramLifecycle() {
                       {aiLane.chips.map((c) => (
                         <li
                           key={c}
-                          className="rounded-full bg-black/10 px-2.5 py-0.5 text-[12px] font-semibold"
+                          className="rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-semibold text-white"
                         >
                           {c}
                         </li>
@@ -329,14 +333,14 @@ export default function ProgramLifecycle() {
               className="rounded-2xl p-4"
               style={
                 isAi
-                  ? { background: "color-mix(in srgb, var(--color-lime) 16%, var(--color-surface-alt))", border: "1px solid color-mix(in srgb, var(--color-lime) 70%, transparent)" }
+                  ? { background: `linear-gradient(135deg, ${VIOLET}26, ${VIOLET}0D)`, border: `1px solid ${VIOLET}66` }
                   : { background: "var(--color-surface-alt)", border: "1px solid var(--color-card-border)" }
               }
             >
               <div className="flex items-start gap-3">
                 <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${isAi ? "" : "bg-accent"}`}
-                  style={isAi ? { background: "var(--color-lime)", color: "var(--color-ink)" } : { color: "var(--color-surface-alt)" }}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${isAi ? "text-white" : "bg-accent"}`}
+                  style={isAi ? { background: VIOLET } : { color: "var(--color-surface-alt)" }}
                 >
                   <l.Icon size={19} strokeWidth={1.75} aria-hidden="true" />
                 </span>
@@ -351,7 +355,7 @@ export default function ProgramLifecycle() {
                     <li
                       key={c}
                       className="rounded-full bg-white/70 px-3 py-1 text-[12.5px] font-semibold text-fg/85"
-                      style={{ border: "1px solid var(--color-card-border)" }}
+                      style={{ border: `1px solid ${VIOLET}55` }}
                     >
                       {c}
                     </li>
@@ -361,7 +365,7 @@ export default function ProgramLifecycle() {
               <div className="mt-3 flex items-center gap-3">
                 <Dots from={l.from} to={l.to} />
                 <span className="text-[12px] font-medium text-fg/50">
-                  {l.from === 1 && l.to === 5 ? "Every phase" : `Phases ${l.from} to ${l.to}`}
+                  {l.from === 1 && l.to === 5 ? "Every stage" : `Stages ${l.from} to ${l.to}`}
                 </span>
               </div>
             </motion.li>

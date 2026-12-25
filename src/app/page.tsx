@@ -1,26 +1,25 @@
 import Hero from "@/components/Hero";
-import Work from "@/components/Work";
+import Marquee from "@/components/ui/Marquee";
+import Experience from "@/components/Experience";
+import Credentials from "@/components/Credentials";
 import PMIntelligenceDemo from "@/components/PMIntelligenceDemo";
-import HowIRun from "@/components/HowIRun";
-import WhoIHelp from "@/components/WhoIHelp";
-import Background from "@/components/Background";
+import DeliveryExposure from "@/components/DeliveryExposure";
+import Resume from "@/components/Resume";
 import Footer from "@/components/Footer";
+import { skillMarqueeItems } from "@/lib/content";
 
-// Visitors come from LinkedIn or the resume, so the page leads with what those
-// can't show: problems he has handled, a dashboard to try, and what working
-// with him is like week by week. Career history is one short section near the end.
-// Taken off the page but still in the repo, ready to bring back: Marquee,
-// Experience, Credentials ("My journey"), DeliveryExposure, Resume,
-// ValueSnapshot (with ProgramLifecycle), AiCover, ToolsPanel and ChapterSpine.
+// The case studies and the "small agents" (tools built) sections are switched
+// off for now. Their components stay in the repo (CaseStudies, ToolsBuilt).
 export default function Home() {
   return (
     <>
       <Hero />
-      <Work />
+      <Marquee items={skillMarqueeItems} variant="lime" tilt />
       <PMIntelligenceDemo />
-      <HowIRun />
-      <WhoIHelp />
-      <Background />
+      <Resume />
+      <Experience />
+      <Credentials />
+      <DeliveryExposure />
       <Footer />
     </>
   );

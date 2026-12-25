@@ -1,6 +1,6 @@
 # Home page video
 
-The 29-second video under the hero photo, drawn in HTML and rendered frame by frame. No paid tools.
+The first, 29-second cut. The site now plays the 92-second explainer in `video/explainer`; this one is kept in case a short version is needed. Drawn in HTML and rendered frame by frame. No paid tools.
 
 | File | What it holds |
 |---|---|
@@ -12,7 +12,7 @@ The 29-second video under the hero photo, drawn in HTML and rendered frame by fr
 
 **Change something**
 
-1. Edit the words in `index.html`. If they change, update the hidden text in `src/components/HookVideo.tsx` too.
+1. Edit the words in `index.html`.
 2. Look at a few moments: `node video/hook/render.mjs stills /tmp/look 1.7 7.5 28`
 3. Render both cuts into `public/video` (about 3 minutes): `node video/hook/render.mjs`
 

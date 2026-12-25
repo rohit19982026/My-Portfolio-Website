@@ -8,6 +8,7 @@ import GrainOverlay from "@/components/effects/GrainOverlay";
 import MagneticCursor from "@/components/cursor/MagneticCursor";
 import SmoothScrollProvider from "@/components/scroll/SmoothScrollProvider";
 import ScrollFlow from "@/components/scroll/ScrollFlow";
+import ChapterSpine from "@/components/scroll/ChapterSpine";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -41,11 +42,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Rohit Kumar Singh, Technical Program / Project Manager",
+  title: "Rohit Kumar Singh, Technical Project Manager, Data & AI",
   description:
-    "I run data projects for Fortune 500 clients. The AI agents I built set up new projects, draft the weekly update and check the monthly billing.",
+    "I run data and AI projects for US Fortune 500 clients at phData, four or five at a time. The AI agents I built draft the weekly status and check the monthly billing.",
   keywords: [
-    "Technical Program / Project Manager",
+    "Technical Project Manager",
     "Data Delivery",
     "Data Platform Migration",
     "Snowflake",
@@ -59,17 +60,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Rohit Kumar Singh" }],
   openGraph: {
-    title: "Rohit Kumar Singh, Technical Program / Project Manager",
+    title: "Rohit Kumar Singh, Technical Project Manager, Data & AI",
     description:
-      "I run data projects for Fortune 500 clients. The AI agents I built set up new projects, draft the weekly update and check the monthly billing.",
+      "I run data and AI projects for US Fortune 500 clients at phData, four or five at a time. The AI agents I built draft the weekly status and check the monthly billing.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Rohit Kumar Singh, Technical Program / Project Manager",
+    title: "Rohit Kumar Singh, Technical Project Manager, Data & AI",
     description:
-      "I run data projects for Fortune 500 clients. The AI agents I built set up new projects, draft the weekly update and check the monthly billing.",
+      "I run data and AI projects for US Fortune 500 clients at phData, four or five at a time. The AI agents I built draft the weekly status and check the monthly billing.",
   },
 };
 
@@ -99,17 +100,12 @@ export default function RootLayout({
               "(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('flow-on');}}catch(e){}})();",
           }}
         />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white"
-        >
-          Skip to content
-        </a>
         <SmoothScrollProvider>
           <ScrollProgress />
           <ScrollFlow />
+          <ChapterSpine />
           <Navbar />
-          <main id="main" tabIndex={-1} className="outline-none flex-1 relative z-[2]">{children}</main>
+          <main className="flex-1 relative z-[2]">{children}</main>
           <ScrollToTop />
         </SmoothScrollProvider>
         <GrainOverlay />

@@ -37,13 +37,24 @@ svg.char { display:block; overflow:visible; width:100%; }
 .phone .bar { height:138px; padding:48px 26px 0; display:flex; align-items:center; gap:16px; background:#fff; border-bottom:2px solid #e4e2da; font-weight:800; font-size:30px; letter-spacing:-.03em; }
 .phone .bar small { display:block; font:500 20px "Space Grotesk"; color:#6b6b74; letter-spacing:0; }
 .face { width:62px; height:62px; border-radius:50%; background:var(--lime) url(/hero.png) 50% 17%/150% no-repeat; flex:none; }
-.msg { position:absolute; left:22px; max-width:390px; padding:20px 24px 22px; border-radius:30px 30px 30px 8px; background:var(--blue); color:#fff; font-weight:600; font-size:31px; line-height:1.24; letter-spacing:-.02em; transform-origin:0 100%; }
+.msg { position:absolute; left:22px; max-width:410px; padding:22px 26px 25px; border-radius:30px 30px 30px 8px; background:var(--blue); color:#fff; font-weight:600; font-size:39px; line-height:1.18; letter-spacing:-.02em; transform-origin:0 100%; }
+
+.tall .phone { width:640px; height:1000px; border-radius:84px; }
+.tall .phone > div { border-radius:70px; }
+.tall .phone .bar { height:176px; font-size:46px; gap:22px; padding:52px 36px 0; }
+.tall .phone .bar small { font-size:30px; }
+.tall .phone .face { width:84px; height:84px; }
+.tall .msg { left:28px; max-width:570px; font-size:50px; padding:26px 34px 32px; border-radius:42px 42px 42px 10px; }
 
 /* cards */
 .opt { width:470px; height:560px; border-radius:44px; background:#fff; color:var(--ink); padding:40px 40px; box-shadow:0 40px 80px rgba(5,8,60,.38); backface-visibility:hidden; }
 .opt em { font:400 100px/1 Anton; color:var(--blue); font-style:normal; }
 .opt p { position:absolute; left:40px; right:36px; bottom:44px; font-weight:800; font-size:52px; line-height:1.06; letter-spacing:-.045em; }
 .opt svg { position:absolute; right:34px; top:40px; width:210px; height:210px; overflow:visible; }
+.tall .opt { width:880px; height:280px; padding:36px 44px; }
+.tall .opt em { font-size:130px; }
+.tall .opt p { left:150px; right:250px; bottom:auto; top:74px; font-size:62px; }
+.tall .opt svg { right:44px; top:36px; }
 .door { width:500px; height:640px; border-radius:50px; padding:46px; overflow:hidden; box-shadow:0 40px 90px rgba(3,6,60,.42); }
 .door p { position:absolute; left:46px; bottom:50px; font-weight:800; font-size:62px; line-height:1.02; letter-spacing:-.05em; }
 .door svg { position:absolute; left:0; top:20px; width:500px; height:400px; }

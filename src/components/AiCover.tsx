@@ -24,10 +24,10 @@ export default function AiCover() {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-heading text-[15px] font-bold leading-tight text-fg sm:text-[17px]">
-          See my AI work
+          Try my dashboards
         </span>
         <span className="mt-0.5 block text-[12.5px] leading-snug text-fg/65 sm:text-[14px]">
-          How I run program and project management with AI. It turns project stats into smarter planning.
+          Three working demos with made-up data. Click anything.
         </span>
       </span>
       <span className="inline-flex shrink-0 items-center gap-2 rounded-pill bg-fg px-3.5 py-2 font-heading text-[12px] font-bold text-surface sm:px-4 sm:text-[13px]">

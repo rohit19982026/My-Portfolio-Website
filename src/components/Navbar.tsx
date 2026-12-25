@@ -9,7 +9,7 @@ import Star from "./ui/Star";
 import Button from "./ui/Button";
 import ThemeToggle from "./ui/ThemeToggle";
 import GithubMark from "./icons/GithubMark";
-import { links, navLinks } from "@/lib/content";
+import { navLinks } from "@/lib/content";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { subscribeScroll } from "@/lib/scrollBus";
 
@@ -128,19 +128,19 @@ export default function Navbar() {
                 key={link.href}
                 href={`/${link.href}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative isolate whitespace-nowrap rounded-full px-3 py-2 text-[13.5px] font-heading font-semibold transition-colors duration-200 xl:px-3.5 ${
-                  isActive ? "text-fg" : "text-fg/60 hover:text-fg"
+                className={`relative whitespace-nowrap px-2.5 py-3 text-[11px] font-heading font-semibold uppercase tracking-[0.14em] transition-colors xl:px-3.5 ${
+                  isActive ? "text-accent" : "text-fg/70 hover:text-accent"
                 }`}
               >
+                {link.label}
                 {isActive && (
                   <motion.span
-                    layoutId="nav-active-pill"
-                    aria-hidden
-                    className="absolute inset-0 -z-10 rounded-full bg-fg/[0.07]"
-                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 40, mass: 0.8 }}
+                    layoutId="nav-active-dot"
+                    className="absolute left-1/2 bottom-0.5 w-1 h-1 rounded-full bg-accent"
+                    style={{ x: "-50%" }}
+                    transition={{ duration: 0.25 }}
                   />
                 )}
-                {link.label}
               </a>
             );
           })}
@@ -154,8 +154,8 @@ export default function Navbar() {
             <GithubMark className="w-[18px] h-[18px]" />
           </a>
           <ThemeToggle className="ml-1" />
-          <Button href={links.resume} download={links.resumeFile} size="sm" className="ml-3">
-            Resume
+          <Button href="/#contact" size="sm" className="ml-3 min-h-11 whitespace-nowrap">
+            Get in touch
           </Button>
         </nav>
 
@@ -220,8 +220,8 @@ export default function Navbar() {
                 <GithubMark className="w-5 h-5" />
               </a>
               <ThemeToggle />
-              <Button href={links.resume} download={links.resumeFile} className="flex-1 justify-center">
-                Download resume
+              <Button href="/#contact" onClick={() => setMenuOpen(false)} className="flex-1 justify-center">
+                Get in touch
               </Button>
             </div>
           </motion.div>

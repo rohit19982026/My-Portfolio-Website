@@ -12,7 +12,7 @@ import path from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const here = path.dirname(fileURLToPath(import.meta.url)), repo = path.join(here, "../..");
-const FPS = 60, WORKERS = 2, POSTER_AT = 5.2;
+const FPS = 60, WORKERS = 3, POSTER_AT = 5.2;
 const TYPE = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg" };
 const server = createServer((q, r) => {
   const u = decodeURIComponent(q.url.split("?")[0]);
@@ -61,7 +61,7 @@ async function film(cut, sound, out) {
   const total = Math.round((await pages[0].evaluate(() => window.film.END)) * FPS), size = cut === "tall" ? "864:1080" : "1600:900";
   const video = ffmpeg(["-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-", "-i", sound, "-map", "0:v", "-map", "1:a",
     "-vf", `scale=${size}:flags=lanczos:in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p`,
-    "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", "26", "-profile:v", "high", "-g", "240",
+    "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", "27", "-profile:v", "high", "-g", "240",
     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
     "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", path.join(out, `explainer-${cut}.mp4`)]);
   const poster = ffmpeg(["-f", "image2pipe", "-c:v", "mjpeg", "-i", "-", "-vf", `scale=${size}`, "-c:v", "libwebp", "-quality", "82", "-frames:v", "1", path.join(out, `explainer-${cut}.webp`)]);

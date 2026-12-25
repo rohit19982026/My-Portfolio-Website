@@ -181,7 +181,7 @@ const short = (t, n = 56) => { t = String(t || ''); return t.length > n ? t.slic
     let hero = '';
     if (f) {
       const a = pd(f.start).getTime(), z = pd(f.plannedEnd).getTime(), p = Math.max(0, Math.min(1, (TODAY.getTime() - a) / (z - a))), dn = Math.round((TODAY.getTime() - a) / DAY), dl = Math.max(0, Math.round((z - TODAY.getTime()) / DAY)), tot = Math.round((z - a) / DAY);
-      const marks = []; for (let k = 0; k * 7 < tot - 5; k++) marks.push(k * 7); marks.push(tot);
+      const marks = []; for (let k = 0; k * 7 < tot; k++) marks.push(k * 7); marks.push(tot);
       hero = `<div class="ov-tl"><div class="ov-cd2"><b>${dl}</b><span>${plural(dl, 'day')} left</span><small>Day ${dn} of ${tot}</small></div>
         <div class="ov-tm"><div class="ov-tb"><i style="width:${(p * 100).toFixed(1)}%"></i>${marks.map(m => `<s style="left:${(m / tot * 100).toFixed(2)}%"></s>`).join('')}<u style="left:${(p * 100).toFixed(1)}%"></u><em style="left:${(p * 100).toFixed(1)}%">Today · ${fmtS(TODAY)}</em></div>
         <div class="ov-tk">${marks.map((m, k) => `<span style="left:${(m / tot * 100).toFixed(2)}%" class="${k === marks.length - 1 ? 'e' : k === 0 ? 's' : ''}">${fmtS(new Date(a + m * DAY))}${k === marks.length - 1 ? '<br><b>End</b>' : k === 0 ? '<br><b>Start</b>' : ''}</span>`).join('')}</div></div></div>`;

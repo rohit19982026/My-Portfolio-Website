@@ -32,22 +32,24 @@ const HIDE = new Set(["a4", "d0", "f2", "f3"]); // already on screen as big type
 const chunks = [];
 for (const [id, text] of script) {
   if (HIDE.has(id)) continue;
-  let n = 0, cur = [];
-  const max = T ? 24 : 40, flush = () => { if (cur.length) chunks.push(cur); cur = []; };
-  for (const tok of text.split(" ")) {
-    const c = COUNT[tok.replace(/[.,?]$/, "")] ?? 1, w = { tok, a: when(id, n), b: plan.voice[id] + spoken[id][n + c - 1][2] };
-    if (cur.map((x) => x.tok).join(" ").length + tok.length > max) flush();
-    cur.push(w); n += c;
-    if (/[.,?]$/.test(tok) && !/^p\.m\.$/.test(tok) && cur.map((x) => x.tok).join(" ").length > 8) flush();
+  let n = 0;
+  const line = text.split(" ").map((tok) => { const c = COUNT[tok.replace(/[.,?]$/, "")] ?? 1, w = { tok, a: when(id, n), b: plan.voice[id] + spoken[id][n + c - 1][2] }; n += c; return w; });
+  const size = (ws) => ws.map((x) => x.tok).join(" ").length, max = T ? 34 : 46;
+  // whole sentences if they fit, else at a comma, else in even parts
+  const cut = (ws, end) => ws.reduce((out, w) => { out.at(-1).push(w); if (end.test(w.tok)) out.push([]); return out; }, [[]]).filter((x) => x.length);
+  const even = (ws) => { if (size(ws) <= max) return [ws]; let best = 1, gap = 1e9; for (let i = 1; i < ws.length; i++) { const g = Math.abs(size(ws.slice(0, i)) - size(ws.slice(i))); if (g < gap) { gap = g; best = i; } } return [...even(ws.slice(0, best)), ...even(ws.slice(best))]; };
+  for (const s of cut(line, /[^m][.?]$/)) {
+    const parts = [[]]; // comma pieces, joined again while they fit
+    for (const c of cut(s, /,$/)) if (size([...parts.at(-1), ...c]) <= max) parts.at(-1).push(...c); else parts.push(c);
+    for (const c of parts) if (c.length) chunks.push(...even(c));
   }
-  flush();
   if (n !== spoken[id].length) throw new Error(`caption words do not match the voice in ${id}: ${n} and ${spoken[id].length}`);
 }
 const cap = add(stage, h("div")); cap.id = "cap"; const capBox = add(cap, h("div"));
 function caption(t) {
   let i = -1; chunks.forEach((c, j) => { if (t >= c[0].a - 0.06) i = j; });
   const c = chunks[i], next = chunks[i + 1];
-  const until = c && Math.min(c.at(-1).b + 0.35, next ? next[0].a - 0.06 : 1e9);
+  const end = c?.at(-1).b, until = c && Math.min(end + 0.35, Math.max(end, scenes.find((s) => s.from > end - 0.1)?.from ?? 1e9), next ? next[0].a - 0.06 : 1e9);
   if (!c || t > until) { cap.style.visibility = "hidden"; return; }
   cap.style.visibility = "";
   capBox.innerHTML = c.map((w, j) => { const on = t >= w.a - 0.03 && (j === c.length - 1 || t < c[j + 1].a - 0.03); return on ? `<b>${w.tok}</b>` : w.tok; }).join(" ");
@@ -70,7 +72,7 @@ function seek(t) {
       put(p.el, { x: -s.a * W * e, y: -s.b * H * e }); put(s.el, { x: s.a * W * (1 - e), y: s.b * H * (1 - e) });
       if (Math.abs(x - 0.5) < 0.24) p.el.style.filter = s.el.style.filter = `url(#${s.a ? "bx" : "by"})`;
     } else if (s.join === "burst") {
-      const D = 0.3, x = (t - (s.from - D)) / D; if (x <= 0 || x >= 1) continue;
+      const D = 0.3, x = (t - (s.from - 0.21)) / D; if (x <= 0 || x >= 1) continue;
       show.add(i); show.add(i - 1); const e = x ** 1.7;
       s.el.style.clipPath = burst(e * 1.55, 17, i); rim.style.clipPath = burst(e * 1.55 + 0.16, 17, i); rim.style.background = s.a; rim.style.zIndex = i; // under the new scene, over the old
       p.el.style.zIndex = i - 0; s.el.style.zIndex = i + 1; put(p.el, { s: 1 + 0.06 * e });

@@ -1,7 +1,7 @@
 /** The career facts shown in the "My journey" section. Presentation lives in
  *  components/journey; this file is only the content. */
 
-export const intro = { lede: "Education and career, from 2014 to today." };
+export const intro = { lede: "From Class 10 in 2014 to phData today." };
 
 export const school = [
   { year: 2014, title: "Class 10", note: "Completed Class 10" },
@@ -24,13 +24,13 @@ export const bt = {
 export const phdata = {
   when: "Dec 2022",
   title: "Joined phData",
-  note: "Moved to phData in December 2022",
-  role: "Project Manager",
+  note: "I still work here, remotely from Kolkata",
+  role: "Project Manager, Data & AI",
 };
 
 export const award = {
   title: "phData AI Champion Award",
-  desc: "For building Claude and Glean agents for project work, and helping the PMO team adopt AI.",
+  desc: "For building Claude and Glean agents for project work, and helping the PMO team start using AI.",
 };
 
 /** `name` is the credential's full name; `short` is the label used in the index. */
