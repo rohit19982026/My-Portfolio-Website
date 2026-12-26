@@ -261,6 +261,48 @@ button {
   bottom: var(--floor);
   width: var(--dock-w);
 }
+/* The icons hop one after another, as in the Mac dock, so the bar isn't missed at
+   the bottom of the screen. Every 7 seconds for about a minute, then it rests. */
+.dock li {
+  animation: hop 7s 1.2s 8;
+}
+.dock li:nth-child(2) {
+  animation-delay: 1.3s;
+}
+.dock li:nth-child(3) {
+  animation-delay: 1.4s;
+}
+.dock li:nth-child(4) {
+  animation-delay: 1.5s;
+}
+.dock li:nth-child(5) {
+  animation-delay: 1.6s;
+}
+.dock:focus-within li {
+  animation-play-state: paused;
+}
+@keyframes hop {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  4% {
+    transform: translateY(-16px) scale(1.14);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  8% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  10% {
+    transform: translateY(-4px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  12%,
+  100% {
+    transform: none;
+  }
+}
 .live-caption {
   position: fixed;
   z-index: 35;
@@ -396,6 +438,9 @@ button {
 @media (prefers-reduced-motion: reduce) {
   [data-home] :is(.traveller, .dock, .corner-ui) {
     animation-name: none;
+  }
+  .dock li {
+    animation: none;
   }
   [data-home] .traveller:not([data-docked]) {
     transform: translate(

@@ -8,10 +8,12 @@ const tiles = {
   "claude-code": { label: "Claude Code", tile: "bg-[#f3efe6]", logo: "size-[68%]" },
   snowflake: { label: "Snowflake", tile: "bg-white", logo: "size-[62%]" },
   aws: { label: "AWS", tile: "bg-linear-to-b from-[#36465c] to-[#1c2738]", logo: "size-[66%]" },
+  azure: { label: "Azure", tile: "bg-white", logo: "size-[62%]" },
   jira: { label: "Jira", tile: "bg-white", logo: "size-[58%]" },
   slack: { label: "Slack", tile: "bg-white", logo: "size-[56%]" },
   supabase: { label: "Supabase", tile: "bg-linear-to-b from-[#34383d] to-[#17191c]", logo: "size-[58%]" },
   vercel: { label: "Vercel", tile: "bg-linear-to-b from-[#34383d] to-black", logo: "size-[50%]" },
+  phdata: { label: "phData", tile: "bg-linear-to-br from-[#7db5aa] to-[#4f7f7f]", logo: "size-[72%]" },
   bt: { label: "BT", tile: "bg-linear-to-b from-[#7a2be0] to-[#5514b4]", logo: "size-[66%]" },
 } as const;
 

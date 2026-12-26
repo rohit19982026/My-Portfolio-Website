@@ -1,14 +1,14 @@
 import {
   IoArrowForward,
-  IoCalendar,
   IoChatbubbles,
   IoChevronForward,
   IoDownloadOutline,
   IoEye,
-  IoMegaphone,
   IoPeople,
+  IoReceipt,
   IoRibbon,
-  IoShieldCheckmark,
+  IoRocket,
+  IoServer,
   IoTrendingUp,
   IoTrophy,
 } from "react-icons/io5";
@@ -29,18 +29,18 @@ import {
   phData,
   RESUME_FILENAME,
   RESUME_PATH,
+  technologies,
 } from "@/lib/content";
 
 const phDataPoints: Point[] = [
-  { Icon: IoPeople, tile: "[background:var(--i1)]", text: phData.points.clients },
-  { Icon: IoCalendar, tile: "[background:var(--i2)]", text: phData.points.deadlines },
-  { Icon: IoShieldCheckmark, tile: "[background:var(--i3)]", text: phData.points.risks },
-  { Icon: IoTrophy, tile: "[background:var(--i4)]", text: phData.points.award },
+  { Icon: IoTrendingUp, tile: "[background:var(--i1)]", ...phData.points.growth },
+  { Icon: IoReceipt, tile: "[background:var(--i3)]", ...phData.points.billing },
+  { Icon: IoTrophy, tile: "[background:var(--i4)]", ...phData.points.award },
 ];
 
 const btPoints: Point[] = [
-  { Icon: IoTrendingUp, tile: "[background:var(--i3)]", text: bt.points.promoted },
-  { Icon: IoMegaphone, tile: "[background:var(--i2)]", text: bt.points.voice },
+  { Icon: IoServer, tile: "[background:var(--i3)]", ...bt.points.changes },
+  { Icon: IoRocket, tile: "[background:var(--i2)]", ...bt.points.promoted },
 ];
 
 const WORKING_DAYS = Array.from({ length: 20 }, (_, day) => day);
@@ -102,20 +102,31 @@ export default function Home() {
           aria-labelledby="phdata"
           className="widget col-span-2 bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5"
         >
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <AppIcon name="phdata" size={42} decorative />
             <div>
               <h2 id="phdata" className="text-[17px] font-bold leading-6 tracking-[-0.015em]">
                 {phData.title}
               </h2>
               <p className="text-[15px] leading-5 text-ink-2">{phData.when}</p>
             </div>
-            <div className="flex gap-1.5">
-              <AppIcon name="claude" size={34} />
-              <AppIcon name="snowflake" size={34} />
-              <AppIcon name="aws" size={34} />
-            </div>
           </div>
-          <Points items={phDataPoints} className="mt-3.5 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:gap-y-3 lg:space-y-0" />
+          <Points items={phDataPoints} className="mt-4 space-y-3.5" />
+        </section>
+
+        <section aria-labelledby="technologies" className="widget glass col-span-2 p-4 lg:p-5">
+          <h2 id="technologies" className="text-[17px] font-bold leading-6 tracking-[-0.015em]">
+            {technologies.title}
+          </h2>
+          <p className="text-[15px] leading-5 text-on/85">{technologies.where}</p>
+          <ul className="mt-3.5 grid grid-cols-4">
+            {technologies.items.map(({ icon, name }) => (
+              <li key={icon} className="flex flex-col items-center gap-1.5 text-[15px] font-medium leading-5 lg:flex-row lg:gap-2.5 lg:text-[16px]">
+                <AppIcon name={icon} size={46} decorative />
+                {name}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <div className="widget flex flex-col gap-3 tile-hours p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5">
@@ -162,7 +173,7 @@ export default function Home() {
             15+ AI agents and automations
           </h2>
           <p className="mt-0.5 text-[16px] leading-[22px] text-white/90">
-            One cut the month-end billing check from 10 hours to under 30 minutes.
+            Some draft the weekly client update. Others show what&apos;s blocked in Jira.
           </p>
           <Link
             href="/ai-work"
@@ -183,7 +194,7 @@ export default function Home() {
             </div>
             <AppIcon name="bt" size={34} decorative />
           </div>
-          <Points items={btPoints} className="mt-3.5 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:space-y-0" />
+          <Points items={btPoints} className="mt-4 space-y-3.5" />
         </section>
 
         <section aria-label="More certificates" className="widget glass col-span-2 px-4 lg:px-5">
