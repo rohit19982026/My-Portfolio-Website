@@ -261,6 +261,75 @@ button {
   bottom: var(--floor);
   width: var(--dock-w);
 }
+/* The welcome notification: drops into the middle of the screen a second after the
+   page opens, stays long enough to read, then goes back up. */
+.welcome {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 12px;
+  pointer-events: none;
+}
+.welcome-banner {
+  background: linear-gradient(rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.74));
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    0 0 0 0.5px rgb(var(--shade) / 0.3),
+    0 24px 60px -12px rgb(var(--shade) / 0.55);
+  pointer-events: auto;
+  touch-action: none;
+  animation: welcome 6.6s 1s both;
+}
+.welcome-banner[data-leaving] {
+  animation: welcome-leave 320ms cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+@media (hover: hover) {
+  .welcome-banner:not([data-leaving]):hover {
+    animation-play-state: paused;
+  }
+}
+@keyframes welcome {
+  0% {
+    transform: translateY(-62vh) scale(0.55);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  6% {
+    transform: translateY(8px) scale(1.02);
+    animation-timing-function: ease-in-out;
+  }
+  10%,
+  94% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  100% {
+    transform: translateY(-62vh) scale(0.55);
+  }
+}
+@keyframes welcome-leave {
+  to {
+    transform: translateY(-62vh) scale(0.55);
+  }
+}
+@keyframes welcome-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  94% {
+    opacity: 1;
+  }
+}
+@keyframes welcome-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 /* The icons hop one after another, as in the Mac dock, so the bar isn't missed at
    the bottom of the screen. Every 7 seconds for about a minute, then it rests. */
 .dock li {
@@ -441,6 +510,12 @@ button {
   }
   .dock li {
     animation: none;
+  }
+  .welcome-banner {
+    animation-name: welcome-fade;
+  }
+  .welcome-banner[data-leaving] {
+    animation-name: welcome-fade-out;
   }
   [data-home] .traveller:not([data-docked]) {
     transform: translate(

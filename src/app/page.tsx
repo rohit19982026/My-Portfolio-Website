@@ -18,6 +18,7 @@ import ContactCard from "@/components/ContactCard";
 import LinkIcons from "@/components/LinkIcons";
 import PlayButton from "@/components/PlayButton";
 import Points, { type Point } from "@/components/Points";
+import Welcome from "@/components/Welcome";
 import {
   bt,
   certificates,
@@ -48,6 +49,7 @@ const WORKING_DAYS = Array.from({ length: 20 }, (_, day) => day);
 export default function Home() {
   return (
     <div className="mx-auto w-full max-w-[520px] px-4 pb-[var(--tail)] lg:grid lg:max-w-[1060px] lg:grid-cols-[var(--panel-w)_1fr] lg:items-start lg:gap-5 lg:px-8 lg:py-[var(--panel-top)]">
+      <Welcome />
       {/* The space at the top is held open for the video, which is drawn by IntroPlayer. */}
       <header className="px-1 pb-6 pt-[calc(var(--cam-top)+var(--cam)+16px)] text-center lg:sticky lg:top-[var(--panel-top)] lg:rounded-[32px] lg:p-7 lg:pt-[calc(var(--cam)+52px)] lg:before:pointer-events-none">
         <div className="glass absolute! inset-0 hidden rounded-[32px] lg:block" aria-hidden />

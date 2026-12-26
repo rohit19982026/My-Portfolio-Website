@@ -15,6 +15,12 @@ export const INTRO_VIDEO = "/video/intro.mp4";
 export const INTRO_POSTER = "/video/intro-poster.webp";
 export const INTRO_CAPTIONS = "/video/intro.vtt";
 
+/** The notification that pops up a second after the home page opens. */
+export const welcome = {
+  title: "Thanks for stopping by",
+  text: "You're busy, so this takes 2 minutes. See who I am and how I can help.",
+};
+
 // Facts come from the resume in public/resume, so update both together. Two are
 // from Rohit and not in it yet: the hours given back, and the early BT promotion.
 export const phData = {
