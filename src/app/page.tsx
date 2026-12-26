@@ -24,6 +24,7 @@ import {
   claudeCertificate,
   hoursBack,
   human,
+  INTRO_READY,
   NAME,
   phData,
   RESUME_FILENAME,
@@ -59,7 +60,7 @@ export default function Home() {
             I run data and AI projects for US Fortune 500 clients, and build the AI agents that handle the reporting.
           </p>
           <div className="mt-5 flex justify-center gap-2.5">
-            <PlayButton />
+            {INTRO_READY && <PlayButton />}
             <a
               href={RESUME_PATH}
               download={RESUME_FILENAME}

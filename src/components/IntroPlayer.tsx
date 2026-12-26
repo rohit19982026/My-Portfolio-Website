@@ -4,7 +4,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IoClose, IoPlay } from "react-icons/io5";
-import { INTRO_CAPTIONS, INTRO_POSTER, INTRO_VIDEO, NAME } from "@/lib/content";
+import { INTRO_CAPTIONS, INTRO_POSTER, INTRO_READY, INTRO_VIDEO, NAME } from "@/lib/content";
 import { intro, useIntro } from "@/lib/intro";
 import GlassLens from "./GlassLens";
 import LinkIcons from "./LinkIcons";
@@ -105,23 +105,25 @@ export default function IntroPlayer() {
               sizes="(min-width: 1024px) 248px, 240px"
               className="absolute inset-0 size-full object-cover"
             />
-            <video
-              ref={video}
-              src={INTRO_VIDEO}
-              preload="none"
-              playsInline
-              aria-label={`${NAME}, intro video`}
-              className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ${open ? "" : "opacity-0"}`}
-              onPlay={() => intro.set("playing")}
-              onPause={() => intro.get() === "playing" && intro.set("paused")}
-              onTimeUpdate={(e) => {
-                const { currentTime, duration } = e.currentTarget;
-                if (duration) setProgress(currentTime / duration);
-              }}
-              onEnded={reset}
-            >
-              <track kind="captions" src={INTRO_CAPTIONS} srcLang="en" label="English" />
-            </video>
+            {INTRO_READY && (
+              <video
+                ref={video}
+                src={INTRO_VIDEO}
+                preload="none"
+                playsInline
+                aria-label={`${NAME}, intro video`}
+                className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ${open ? "" : "opacity-0"}`}
+                onPlay={() => intro.set("playing")}
+                onPause={() => intro.get() === "playing" && intro.set("paused")}
+                onTimeUpdate={(e) => {
+                  const { currentTime, duration } = e.currentTarget;
+                  if (duration) setProgress(currentTime / duration);
+                }}
+                onEnded={reset}
+              >
+                <track kind="captions" src={INTRO_CAPTIONS} srcLang="en" label="English" />
+              </video>
+            )}
           </div>
 
           {open && (
@@ -141,24 +143,26 @@ export default function IntroPlayer() {
             </svg>
           )}
 
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={state === "playing" ? "Pause intro" : "Play intro"}
-            className="absolute inset-0 cursor-pointer rounded-full"
-          >
-            {!docked && state !== "playing" && (
-              <span className="absolute bottom-[3%] right-[3%] grid size-12 place-items-center rounded-full bg-white text-ink shadow-[0_4px_14px_rgb(var(--shade)/0.35)]">
-                <IoPlay size={22} className="translate-x-[1.5px]" aria-hidden />
-              </span>
-            )}
-          </button>
+          {INTRO_READY && (
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={state === "playing" ? "Pause intro" : "Play intro"}
+              className="absolute inset-0 cursor-pointer rounded-full"
+            >
+              {!docked && state !== "playing" && (
+                <span className="absolute bottom-[3%] right-[3%] grid size-12 place-items-center rounded-full bg-white text-ink shadow-[0_4px_14px_rgb(var(--shade)/0.35)]">
+                  <IoPlay size={22} className="translate-x-[1.5px]" aria-hidden />
+                </span>
+              )}
+            </button>
+          )}
         </div>
       </div>
 
       <div className="corner-ui" data-open={open || undefined} inert={!docked || hidden}>
         <div className={`grow-box ${hidden ? "opacity-0" : ""}`}>
-          {state !== "playing" && (
+          {INTRO_READY && state !== "playing" && (
             <span className="absolute -bottom-0.5 -right-0.5 grid size-8 place-items-center rounded-full bg-white text-ink shadow-[0_2px_8px_rgb(var(--shade)/0.35)]">
               <IoPlay size={15} className="translate-x-px" aria-hidden />
             </span>
@@ -170,7 +174,7 @@ export default function IntroPlayer() {
                 reset();
                 setDismissed(true);
               }}
-              aria-label="Close intro video"
+              aria-label={INTRO_READY ? "Close intro video" : "Close photo"}
               className="press pointer-events-auto absolute -left-3 -top-3 grid size-11 cursor-pointer place-items-center text-white"
             >
               <span className="grid size-6 place-items-center rounded-full bg-[#1c1c1e]/90 shadow-[0_0_0_1px_rgb(255_255_255/0.35)]">

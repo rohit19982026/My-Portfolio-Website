@@ -9,6 +9,8 @@ export const GITHUB_URL = "https://github.com/rohit19982026?tab=repositories";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/rohit-kumar-singh-a61746156/";
 
 /** To change the intro, replace these three files. See "Intro video" in README.md. */
+/** The real clip isn't filmed yet. Set to true once it replaces the stand-in, to show every play button. */
+export const INTRO_READY: boolean = false;
 export const INTRO_VIDEO = "/video/intro.mp4";
 export const INTRO_POSTER = "/video/intro-poster.webp";
 export const INTRO_CAPTIONS = "/video/intro.vtt";
