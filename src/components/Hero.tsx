@@ -9,6 +9,7 @@ import ToolsPanel from "./ToolsPanel";
 import HeroPortrait from "./HeroPortrait";
 import ValueSnapshot from "./ValueSnapshot";
 import AiCover from "./AiCover";
+import ExplainerVideo from "./ExplainerVideo";
 
 /** Intro stagger slot (see `data-intro` in globals.css). */
 const D = (n: number) => ({ "--d": n }) as React.CSSProperties;
@@ -143,6 +144,10 @@ export default function Hero() {
           </motion.div>
         </div>
 
+        <div className="mt-14">
+          <ExplainerVideo />
+        </div>
+
         <div className="mt-16">
           <ValueSnapshot />
         </div>
@@ -202,6 +207,10 @@ export default function Hero() {
             <div data-intro="arch" className="relative aspect-[5/7] w-full">
               <HeroPortrait />
             </div>
+          </div>
+
+          <div className="mt-6">
+            <ExplainerVideo />
           </div>
 
           <p
