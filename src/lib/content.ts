@@ -37,6 +37,18 @@ export const phData = {
   },
 };
 
+// Azure is from Rohit. The resume only lists Azure DevOps.
+export const technologies = {
+  title: "Technologies",
+  where: "Behind the projects I've managed",
+  items: [
+    { icon: "claude", name: "Claude" },
+    { icon: "snowflake", name: "Snowflake" },
+    { icon: "aws", name: "AWS" },
+    { icon: "azure", name: "Azure" },
+  ],
+} as const;
+
 export const hoursBack = {
   lead: "25–30",
   unit: "hours",

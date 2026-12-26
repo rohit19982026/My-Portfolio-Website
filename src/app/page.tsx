@@ -29,6 +29,7 @@ import {
   phData,
   RESUME_FILENAME,
   RESUME_PATH,
+  technologies,
 } from "@/lib/content";
 
 const phDataPoints: Point[] = [
@@ -103,21 +104,29 @@ export default function Home() {
         >
           <div className="flex items-center gap-2.5">
             <AppIcon name="phdata" size={42} decorative />
-            <div className="min-w-0 flex-1">
+            <div>
               <h2 id="phdata" className="text-[17px] font-bold leading-6 tracking-[-0.015em]">
                 {phData.title}
               </h2>
-              <div className="flex items-center justify-between">
-                <p className="text-[15px] leading-5 text-ink-2">{phData.when}</p>
-                <div className="flex gap-1">
-                  <AppIcon name="claude" size={22} />
-                  <AppIcon name="snowflake" size={22} />
-                  <AppIcon name="aws" size={22} />
-                </div>
-              </div>
+              <p className="text-[15px] leading-5 text-ink-2">{phData.when}</p>
             </div>
           </div>
           <Points items={phDataPoints} className="mt-4 space-y-3.5" />
+        </section>
+
+        <section aria-labelledby="technologies" className="widget glass col-span-2 p-4 lg:p-5">
+          <h2 id="technologies" className="text-[17px] font-bold leading-6 tracking-[-0.015em]">
+            {technologies.title}
+          </h2>
+          <p className="text-[15px] leading-5 text-on/85">{technologies.where}</p>
+          <ul className="mt-3.5 grid grid-cols-4">
+            {technologies.items.map(({ icon, name }) => (
+              <li key={icon} className="flex flex-col items-center gap-1.5 text-[15px] font-medium leading-5 lg:flex-row lg:gap-2.5 lg:text-[16px]">
+                <AppIcon name={icon} size={46} decorative />
+                {name}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <div className="widget flex flex-col gap-3 tile-hours p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5">
