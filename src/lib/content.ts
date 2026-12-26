@@ -1,24 +1,112 @@
-export const navLinks = [
-  { label: "AI work", href: "#pm-demo" },
-  { label: "Resume", href: "#resume" },
-  { label: "Experience", href: "#experience" },
-  { label: "Credentials", href: "#credentials" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
+export const NAME = "Rohit Kumar Singh";
+export const EMAIL = "singhrohit.25119@gmail.com";
+export const PHONE = "+91 89677 25119";
+export const PHONE_URL = `tel:${PHONE.replaceAll(" ", "")}`;
+
+export const RESUME_PATH = "/resume/Rohit-Kumar-Singh-Resume.pdf";
+export const RESUME_FILENAME = "Rohit-Kumar-Singh-Resume.pdf";
+export const GITHUB_URL = "https://github.com/rohit19982026?tab=repositories";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/rohit-kumar-singh-a61746156/";
+
+/** To change the intro, replace these three files. See "Intro video" in README.md. */
+/** The real clip isn't filmed yet. Set to true once it replaces the stand-in, to show every play button. */
+export const INTRO_READY: boolean = false;
+export const INTRO_VIDEO = "/video/intro.mp4";
+export const INTRO_POSTER = "/video/intro-poster.webp";
+export const INTRO_CAPTIONS = "/video/intro.vtt";
+
+// Facts come from the resume in public/resume, so update both together. Two are
+// from Rohit and not in it yet: the hours given back, and the early BT promotion.
+export const phData = {
+  title: "Project Manager, phData",
+  when: "Dec 2022 to now, remote",
+  points: {
+    clients: "Won repeat work from 3 Fortune 500s",
+    deadlines: "Reset deadlines that couldn't work",
+    risks: "Caught risks before they went live",
+    award: "Named AI Champion, trained 80 people",
+  },
+};
+
+export const hoursBack = {
+  lead: "25–30",
+  unit: "hours",
+  rest: "back each month for each person using the agents and skills I built. That's over 3 working days.",
+  saved: "Up to $300K saved, estimated",
+};
+
+export const human = {
+  lead: "The part AI can't do",
+  rest: "Win people over, negotiate, and look at a problem the way an outsider would.",
+  learned: "I learned it from my own mistakes",
+};
+
+export const bt = {
+  title: "Change Manager, British Telecom",
+  when: "My first job, Aug 2020 to Nov 2022",
+  points: {
+    promoted: "Moved from a non-tech role into tech, with a promotion in under 18 months",
+    voice: "Made mistakes, learned from them, and found the voice to speak up",
+  },
+};
+
+// The name is as shown on the Credly page.
+export const claudeCertificate = {
+  name: "Claude Certified Architect – Foundations",
+  proof: "Issued by Anthropic",
+  href: "https://www.credly.com/badges/a388e87c-806c-4686-ad52-6b0703386abe",
+};
+
+export const certificates: { name: string; from: string; href?: string }[] = [
+  {
+    name: "Professional Scrum Master I",
+    from: "Scrum.org",
+    href: "https://www.credly.com/badges/dbedad99-3dcb-4d10-b727-53574049235d",
+  },
+  { name: "ITIL Foundation", from: "Axelos" },
 ];
 
-export const skillMarqueeItems = [
-  "SNOWFLAKE",
-  "DATABRICKS",
-  "DBT",
-  "AIRFLOW",
-  "JIRA",
-  "KANTATA",
-  "CLAUDE",
-  "N8N",
-  "CLAUDE CERTIFIED ARCHITECT",
-  "PSM I CERTIFIED",
-  "ITIL FOUNDATION",
-  "$250K–$1M PROGRAM BUDGETS",
-  "4–5 CONCURRENT PROGRAMS",
+// "In production" is only claimed for the billing agent, so the rest say what they do.
+export const agents: { name: string; does: string; tools: ("jira" | "slack")[] }[] = [
+  {
+    tools: ["jira", "slack"],
+    name: "Weekly status",
+    does: "Reads Jira, Slack and reports, scores each project and drafts the client update. I check it before it goes out.",
+  },
+  {
+    tools: ["jira"],
+    name: "Project setup",
+    does: "Starts when a contract is signed. Creates the Jira board, risk log and templates.",
+  },
+  {
+    tools: [],
+    name: "Standup brief",
+    does: "One page before the daily call: what moved, what's stuck and whether the sprint is on track.",
+  },
+  {
+    tools: ["jira"],
+    name: "Jira blocker tracker",
+    does: "Shows which tickets hold up others, and for how many days. One team dropped its weekly status meeting because of it.",
+  },
+];
+
+export const dashboards = [
+  {
+    name: "Program view",
+    does: "Every project for one client",
+    href: "/demos/program-overview/index.html",
+    image: "/work/program-overview.webp",
+  },
+  {
+    name: "Project view",
+    does: "Budget, risks and days left",
+    href: "/demos/project-hub/index.html",
+    image: "/work/project-hub.webp",
+  },
+  {
+    name: "Project goals",
+    does: "What's promised and what's done",
+    href: "/demos/project-objectives/index.html",
+    image: "/work/project-objectives.webp",
+  },
 ];

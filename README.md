@@ -20,6 +20,23 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Intro video
+
+The home page plays `public/video/intro.mp4` with captions from `public/video/intro.vtt`. `public/video/intro-poster.webp` is the picture shown before it plays.
+The clip there now is a stand-in made from the portrait photo. Until the real one is ready, `INTRO_READY` in `src/lib/content.ts` is `false`, which hides every play button and shows only the photo. To use the real one, replace all three files, keep the names, and set `INTRO_READY` to `true`.
+
+Film it upright, with the face in the upper middle. The page shows the top square of the frame in a circle, so keep the hair just below the top edge and the corners empty. This makes a file of about 10 MB for 60 seconds:
+
+```bash
+ffmpeg -i recording.mov -vf "scale=720:-2,crop=720:900:0:(ih-900)/3" -c:v libx264 -crf 23 -maxrate 1200k -bufsize 2400k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart public/video/intro.mp4
+# The picture shown before it plays: the first frame, cut to the same square
+ffmpeg -i public/video/intro.mp4 -vf "crop=iw:iw:0:0,scale=640:-2" -frames:v 1 -c:v libwebp -quality 88 public/video/intro-poster.webp
+```
+
+The picture is shown as a circle, set in `src/components/IntroPlayer.tsx`. The video shrinks into the corner as the page scrolls and keeps playing on the next page. Its sizes and movement are in `src/app/globals.css` under "Travelling video".
+
+The browser only downloads it when someone presses play. The words and numbers on both pages are in `src/lib/content.ts`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

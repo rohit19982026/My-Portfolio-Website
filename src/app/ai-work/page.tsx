@@ -1,0 +1,128 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { IoArrowForward, IoChevronBack } from "react-icons/io5";
+import AppIcon from "@/components/AppIcon";
+import ContactCard from "@/components/ContactCard";
+import { agents, dashboards } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "AI work",
+  description: "The AI agents, dashboards and store Rohit Kumar Singh has built, in one short page.",
+};
+
+export default function AiWork() {
+  return (
+    <div className="mx-auto w-full max-w-[560px] px-4 pb-[var(--tail)] pt-[calc(12px+env(safe-area-inset-top))] sm:max-w-[880px] lg:px-8 lg:pb-28 lg:pt-8">
+      <Link
+        href="/"
+        aria-label="Back to the home page"
+        className="press glass glass-clear grid size-11 place-items-center rounded-full"
+      >
+        <IoChevronBack size={22} className="-translate-x-px" aria-hidden />
+      </Link>
+
+      <header className="on-wallpaper px-2 pb-6 pt-6 lg:pb-10 lg:pt-8">
+        <AppIcon name="claude" size={56} />
+        <h1 className="mt-4 text-[40px] font-bold leading-none tracking-[-0.04em] lg:text-[60px]">AI work</h1>
+        <p className="mt-3 max-w-[36rem] text-[17px] leading-6 text-on/85 lg:text-xl lg:leading-7">
+          I&apos;ve built 15+ agents and automations, mostly with Claude and Glean. They save an estimated $200K to $300K.
+        </p>
+      </header>
+
+      <div className="grid gap-2.5 sm:grid-cols-2 lg:gap-3.5">
+        <section aria-labelledby="billing" className="widget bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(var(--shade)/0.5)] sm:col-span-2 lg:p-5">
+          <h2 id="billing" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">
+            Month-end billing review
+          </h2>
+          <p className="mt-1 max-w-[36rem] text-[16px] leading-[22px] text-ink-2">
+            Runs 17 checks on timesheets, billing rates and project setup, then lists what to fix.
+          </p>
+          {/* Bar lengths are to scale: 30 minutes is 5% of 10 hours. */}
+          <dl className="mt-5 space-y-4">
+            <div>
+              <dt className="text-[15px] leading-5 text-ink-2">
+                By hand, <span className="font-semibold text-ink">10 hours</span>
+              </dt>
+              <dd className="mt-1.5 h-3.5 rounded-full bg-ink/20" aria-hidden />
+            </div>
+            <div>
+              <dt className="text-[15px] leading-5 text-ink-2">
+                With the agent, <span className="font-semibold text-ink">under 30 minutes</span>
+              </dt>
+              <dd className="mt-1.5 h-3.5 w-[5%] rounded-full bg-green" aria-hidden />
+            </div>
+          </dl>
+        </section>
+
+        {agents.map((a) => (
+          <section key={a.name} className="widget glass p-4 lg:p-5">
+            <div className="flex min-h-9 items-center justify-between gap-3">
+              <h2 className="text-[18px] font-bold leading-6 tracking-[-0.02em]">{a.name}</h2>
+              <div className="flex gap-2">
+                {a.tools.map((t) => (
+                  <AppIcon key={t} name={t} size={32} />
+                ))}
+              </div>
+            </div>
+            <p className="mt-2 text-[16px] leading-[22px] text-on/85">{a.does}</p>
+          </section>
+        ))}
+
+        <section aria-labelledby="dashboards" className="widget bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(var(--shade)/0.5)] sm:col-span-2 lg:p-5">
+          <h2 id="dashboards" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">
+            Dashboards you can open
+          </h2>
+          <p className="mt-1 text-[16px] leading-[22px] text-ink-2">
+            Working copies of the ones I use. All names and numbers in them are made up.
+          </p>
+          <ul className="mt-5 grid gap-6 sm:grid-cols-3 sm:gap-4">
+            {dashboards.map((d) => (
+              <li key={d.name}>
+                <a href={d.href} target="_blank" rel="noopener noreferrer" className="press block">
+                  <Image
+                    src={d.image}
+                    alt=""
+                    width={1280}
+                    height={800}
+                    sizes="(min-width: 640px) 290px, 88vw"
+                    className="w-full rounded-2xl shadow-[0_0_0_0.5px_rgb(var(--shade)/0.18),0_8px_20px_-10px_rgb(var(--shade)/0.35)]"
+                  />
+                  <span className="mt-3 flex items-start justify-between gap-3">
+                    <span>
+                      <span className="block text-[17px] font-semibold leading-6">{d.name}</span>
+                      <span className="block text-[15px] leading-5 text-ink-2">{d.does}</span>
+                    </span>
+                    <IoArrowForward size={18} className="mt-[3px] shrink-0 -rotate-45 text-ink-2" aria-hidden />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          aria-labelledby="store"
+          className="widget bg-linear-to-b from-[#2c2c30] to-[#111113] p-4 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_32px_-12px_rgb(var(--shade)/0.6)] sm:col-span-2 lg:p-5"
+        >
+          <div className="flex gap-2.5">
+            <AppIcon name="claude-code" size={40} />
+            <AppIcon name="supabase" size={40} />
+            <AppIcon name="vercel" size={40} />
+          </div>
+          <h2 id="store" className="mt-4 text-[20px] font-bold leading-6 tracking-[-0.025em]">
+            Online store
+          </h2>
+          <p className="mt-1 max-w-[36rem] text-[16px] leading-[22px] text-white/80">
+            A live shop with a product catalog, checkout and its own domain. I built it with Claude Code, Supabase and
+            Vercel.
+          </p>
+        </section>
+
+        <div className="sm:col-span-2">
+          <ContactCard />
+        </div>
+      </div>
+    </div>
+  );
+}
