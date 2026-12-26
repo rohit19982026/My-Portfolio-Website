@@ -12,6 +12,7 @@ const tiles = {
   slack: { label: "Slack", tile: "bg-white", logo: "size-[56%]" },
   supabase: { label: "Supabase", tile: "bg-linear-to-b from-[#34383d] to-[#17191c]", logo: "size-[58%]" },
   vercel: { label: "Vercel", tile: "bg-linear-to-b from-[#34383d] to-black", logo: "size-[50%]" },
+  phdata: { label: "phData", tile: "bg-linear-to-br from-[#7db5aa] to-[#4f7f7f]", logo: "size-[72%]" },
   bt: { label: "BT", tile: "bg-linear-to-b from-[#7a2be0] to-[#5514b4]", logo: "size-[66%]" },
 } as const;
 

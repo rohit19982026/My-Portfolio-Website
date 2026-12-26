@@ -101,17 +101,20 @@ export default function Home() {
           aria-labelledby="phdata"
           className="widget col-span-2 bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5"
         >
-          <div className="flex items-start justify-between gap-3">
-            <div>
+          <div className="flex items-center gap-2.5">
+            <AppIcon name="phdata" size={42} decorative />
+            <div className="min-w-0 flex-1">
               <h2 id="phdata" className="text-[17px] font-bold leading-6 tracking-[-0.015em]">
                 {phData.title}
               </h2>
-              <p className="text-[15px] leading-5 text-ink-2">{phData.when}</p>
-            </div>
-            <div className="flex gap-1.5">
-              <AppIcon name="claude" size={34} />
-              <AppIcon name="snowflake" size={34} />
-              <AppIcon name="aws" size={34} />
+              <div className="flex items-center justify-between">
+                <p className="text-[15px] leading-5 text-ink-2">{phData.when}</p>
+                <div className="flex gap-1">
+                  <AppIcon name="claude" size={22} />
+                  <AppIcon name="snowflake" size={22} />
+                  <AppIcon name="aws" size={22} />
+                </div>
+              </div>
             </div>
           </div>
           <Points items={phDataPoints} className="mt-4 space-y-3.5" />

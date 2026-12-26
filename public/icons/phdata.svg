@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 78 715 854" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <mask id="m" maskUnits="userSpaceOnUse" x="80" y="70" width="730" height="870">
+    <path fill="#fff" stroke="#fff" stroke-width="44" d="M110 100 445 283 781 100V722L445 910 110 722Z"/>
+    <path fill="#000" d="M469 298 757 142V325L469 482ZM469 512 757 350V530L469 688ZM469 716 757 555V710L469 868Z"/>
+    <path stroke="#fff" stroke-width="44" d="M530 361 646 299M530 567 646 504M530 757 646 694M706 265h.1M706 470h.1M705 658h.1"/>
+    <g stroke="#000" stroke-width="25">
+      <path id="z" d="M170 218c22 0 32 16 32 43s-10 44-32 44-32-17-32-44 10-43 32-43Z"/>
+      <use href="#z" x="214" y="115"/>
+      <use href="#z" x="106" y="245"/>
+      <use href="#z" y="390"/>
+      <use href="#z" x="214" y="505"/>
+    </g>
+    <g fill="#000">
+      <path id="o" d="M273 375V293L250 296 244 279 276 265H299V375Z"/>
+      <use href="#o" x="-107" y="143"/>
+      <use href="#o" x="106" y="257"/>
+      <use href="#o" y="390"/>
+    </g>
+  </mask>
+  <path fill="#fff" d="M80 70H810V940H80Z" mask="url(#m)"/>
+</svg>
