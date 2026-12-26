@@ -4,10 +4,11 @@ import {
   IoChevronForward,
   IoDownloadOutline,
   IoEye,
-  IoMegaphone,
   IoPeople,
   IoReceipt,
   IoRibbon,
+  IoRocket,
+  IoServer,
   IoTrendingUp,
   IoTrophy,
 } from "react-icons/io5";
@@ -37,8 +38,8 @@ const phDataPoints: Point[] = [
 ];
 
 const btPoints: Point[] = [
-  { Icon: IoTrendingUp, tile: "[background:var(--i3)]", text: bt.points.promoted },
-  { Icon: IoMegaphone, tile: "[background:var(--i2)]", text: bt.points.voice },
+  { Icon: IoServer, tile: "[background:var(--i3)]", ...bt.points.changes },
+  { Icon: IoRocket, tile: "[background:var(--i2)]", ...bt.points.promoted },
 ];
 
 const WORKING_DAYS = Array.from({ length: 20 }, (_, day) => day);
@@ -181,7 +182,7 @@ export default function Home() {
             </div>
             <AppIcon name="bt" size={34} decorative />
           </div>
-          <Points items={btPoints} className="mt-3.5 space-y-2.5 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:space-y-0" />
+          <Points items={btPoints} className="mt-4 space-y-3.5" />
         </section>
 
         <section aria-label="More certificates" className="widget glass col-span-2 px-4 lg:px-5">

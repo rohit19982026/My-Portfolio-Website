@@ -54,8 +54,14 @@ export const bt = {
   title: "Change Manager, British Telecom",
   when: "My first job, Aug 2020 to Nov 2022",
   points: {
-    promoted: "Moved from a non-tech role into tech, with a promotion in under 18 months",
-    voice: "Made mistakes, learned from them, and found the voice to speak up",
+    changes: {
+      text: "Delivered 50+ live IT changes a year with no service disruption",
+      how: "by checking risks first, keeping a rollback plan ready and testing after each release.",
+    },
+    promoted: {
+      text: "Got promoted in under 18 months",
+      how: "by moving from a non-tech role into tech, learning from my mistakes and speaking up.",
+    },
   },
 };
 
