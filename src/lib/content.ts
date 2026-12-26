@@ -7,8 +7,9 @@ export const RESUME_FILENAME = "Rohit-Kumar-Singh-Resume.pdf";
 export const GITHUB_URL = "https://github.com/rohit19982026?tab=repositories";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/rohit-kumar-singh-a61746156/";
 
-/** To change the intro, replace these two files. See "Intro video" in README.md. */
+/** To change the intro, replace these three files. See "Intro video" in README.md. */
 export const INTRO_VIDEO = "/video/intro.mp4";
+export const INTRO_POSTER = "/video/intro-poster.webp";
 export const INTRO_CAPTIONS = "/video/intro.vtt";
 
 // Every fact below comes from the resume in public/resume. Update both together.
@@ -29,12 +30,14 @@ export const bt = {
   scope: { lead: "50+ changes a year", rest: "to live networks and servers, with no service disruption" },
 };
 
+// The name is as shown on the Credly page.
+export const claudeCertificate = {
+  name: "Claude Certified Architect – Foundations",
+  proof: "Issued by Anthropic",
+  href: "https://www.credly.com/badges/a388e87c-806c-4686-ad52-6b0703386abe",
+};
+
 export const certificates: { name: string; from: string; href?: string }[] = [
-  {
-    name: "Claude Certified Architect",
-    from: "Anthropic, Foundations level",
-    href: "https://www.credly.com/badges/a388e87c-806c-4686-ad52-6b0703386abe",
-  },
   {
     name: "Professional Scrum Master I",
     from: "Scrum.org",
@@ -44,28 +47,28 @@ export const certificates: { name: string; from: string; href?: string }[] = [
 ];
 
 // "In production" is only claimed for the billing agent, so the rest say what they do.
-export const agents = [
+export const agents: { name: string; does: string; tools: ("jira" | "slack")[] }[] = [
   {
-    icon: "status",
+    tools: ["jira", "slack"],
     name: "Weekly status",
     does: "Reads Jira, Slack and reports, scores each project and drafts the client update. I check it before it goes out.",
   },
   {
-    icon: "setup",
+    tools: ["jira"],
     name: "Project setup",
     does: "Starts when a contract is signed. Creates the Jira board, risk log and templates.",
   },
   {
-    icon: "standup",
+    tools: [],
     name: "Standup brief",
     does: "One page before the daily call: what moved, what's stuck and whether the sprint is on track.",
   },
   {
-    icon: "tracker",
+    tools: ["jira"],
     name: "Jira blocker tracker",
     does: "Shows which tickets hold up others, and for how many days. One team dropped its weekly status meeting because of it.",
   },
-] as const;
+];
 
 export const dashboards = [
   {

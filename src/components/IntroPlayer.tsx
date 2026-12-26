@@ -1,22 +1,13 @@
 "use client";
 
-import { Play, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { INTRO_CAPTIONS, INTRO_VIDEO, NAME } from "@/lib/content";
-import LinkBar from "./LinkBar";
-
-// A soft squircle: rounder than a rounded rectangle, with no straight edges.
-const SHAPE = "M.5 0C.9545 0 1 .0455 1 .5C1 .9545 .9545 1 .5 1C.0455 1 0 .9545 0 .5C0 .0455 .0455 0 .5 0Z";
-// The same bottom half with an open top, in a box 30% taller than the shape.
-// It lets the head rise out of the top while the sides and bottom stay cut.
-const POP_OUT = "M0 0H1V.6154C1 .965 .9545 1 .5 1C.0455 1 0 .965 0 .6154Z";
-// The outline as a 100 x 125 drawing, starting at the top centre.
-const OUTLINE =
-  "M50 0C95.45 0 100 5.69 100 62.5C100 119.31 95.45 125 50 125C4.55 125 0 119.31 0 62.5C0 5.69 4.55 0 50 0Z";
-
-type State = "idle" | "playing" | "paused";
+import { IoClose, IoPlay } from "react-icons/io5";
+import { INTRO_CAPTIONS, INTRO_POSTER, INTRO_VIDEO, NAME } from "@/lib/content";
+import { intro, useIntro } from "@/lib/intro";
+import GlassLens from "./GlassLens";
+import LinkIcons from "./LinkIcons";
 
 /**
  * The intro video. It lives in the root layout, outside the pages, so it keeps
@@ -26,7 +17,7 @@ export default function IntroPlayer() {
   const home = usePathname() === "/";
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const [state, setState] = useState<State>("idle");
+  const state = useIntro();
   const [progress, setProgress] = useState(0);
   const [caption, setCaption] = useState("");
   const [settled, setSettled] = useState(false);
@@ -40,10 +31,13 @@ export default function IntroPlayer() {
     const el = video.current;
     if (!el) return;
     if (!el.paused) return el.pause();
-    // Hidden, not disabled: the captions load and are drawn inside the shape below.
+    // Hidden, not disabled: the captions load and are drawn in the bubble below.
     if (el.textTracks[0]) el.textTracks[0].mode = "hidden";
-    el.play().catch(() => setState("idle"));
+    setDismissed(false);
+    el.play().catch(() => intro.set("idle"));
   }, []);
+
+  useEffect(() => intro.onToggle(toggle), [toggle]);
 
   const reset = useCallback(() => {
     const el = video.current;
@@ -51,7 +45,7 @@ export default function IntroPlayer() {
       el.pause();
       el.currentTime = 0;
     }
-    setState("idle");
+    intro.set("idle");
     setProgress(0);
     setCaption("");
   }, []);
@@ -65,7 +59,7 @@ export default function IntroPlayer() {
     const update = () => {
       frame = 0;
       const done = Math.min(1, Math.max(0, window.scrollY / travel));
-      setSettled(!wide.matches && done > 0.8);
+      setSettled(!wide.matches && done > 0.85);
       if (done === 0) setDismissed(false);
       if (native) return;
       for (const animation of root.current?.getAnimations({ subtree: true }) ?? []) {
@@ -95,37 +89,31 @@ export default function IntroPlayer() {
 
   return (
     <div ref={root} data-home={home || undefined}>
-      <svg width="0" height="0" className="absolute" aria-hidden>
-        <clipPath id="intro-shape" clipPathUnits="objectBoundingBox">
-          <path d={SHAPE} />
-        </clipPath>
-        <clipPath id="intro-pop" clipPathUnits="objectBoundingBox">
-          <path d={POP_OUT} />
-        </clipPath>
-        <linearGradient id="intro-rim" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
-          <stop offset="0.45" stopColor="#fff" stopOpacity="0.25" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0.7" />
-        </linearGradient>
-      </svg>
+      <GlassLens />
 
-      <div
-        className="traveller"
-        data-docked={docked || undefined}
-        data-open={open || undefined}
-        inert={hidden}
-      >
-        <div className={`grow relative h-full w-full ${hidden ? "opacity-0" : ""}`}>
-          <div className="absolute inset-0 bg-linear-to-b from-[#dfe9f7] to-[#7fa5d6] [clip-path:url(#intro-shape)]">
+      <div className="traveller" data-docked={docked || undefined} data-open={open || undefined} inert={hidden}>
+        <div className={`grow relative size-full ${hidden ? "opacity-0" : ""}`}>
+          {/* The rim is a band of glass around the picture, not a line on top of it. */}
+          <div className="glass glass-clear absolute! inset-0 rounded-full" />
+          <div className="absolute inset-[4.5%] overflow-hidden rounded-full bg-[#d9dade] shadow-[0_0_0_0.5px_rgb(4_12_40/0.25)]">
+            <Image
+              src={INTRO_POSTER}
+              alt={`${NAME}, smiling, in a navy suit`}
+              width={640}
+              height={640}
+              preload
+              sizes="(min-width: 1024px) 248px, 240px"
+              className="absolute inset-0 size-full object-cover"
+            />
             <video
               ref={video}
               src={INTRO_VIDEO}
               preload="none"
               playsInline
               aria-label={`${NAME}, intro video`}
-              className={`h-full w-full object-cover transition-opacity duration-300 ${open ? "" : "opacity-0"}`}
-              onPlay={() => setState("playing")}
-              onPause={() => setState((s) => (s === "idle" ? s : "paused"))}
+              className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ${open ? "" : "opacity-0"}`}
+              onPlay={() => intro.set("playing")}
+              onPause={() => intro.get() === "playing" && intro.set("paused")}
               onTimeUpdate={(e) => {
                 const { currentTime, duration } = e.currentTarget;
                 if (duration) setProgress(currentTime / duration);
@@ -136,69 +124,43 @@ export default function IntroPlayer() {
             </video>
           </div>
 
-          {/* Drawn before the photo, so the head passes in front of the rim. */}
-          <svg viewBox="0 0 100 125" className="pointer-events-none absolute inset-0 overflow-visible" aria-hidden>
-            <path d={OUTLINE} fill="none" stroke="url(#intro-rim)" strokeWidth={docked ? 4 : 1.6} />
-          </svg>
-
-          <div
-            className={`pointer-events-none absolute inset-x-0 bottom-0 h-[130%] transition-opacity duration-300 [clip-path:url(#intro-pop)] ${open ? "opacity-0" : ""}`}
-          >
-            <Image
-              src="/hero/rohit-cutout.webp"
-              alt={`${NAME}, smiling, arms folded, in a navy suit`}
-              width={720}
-              height={1062}
-              preload
-              sizes="(min-width: 1024px) 420px, 84vw"
-              className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2"
-            />
-          </div>
-
-          <svg viewBox="0 0 100 125" className="pointer-events-none absolute inset-0 overflow-visible" aria-hidden>
-            {open && (
-              <path
-                d={OUTLINE}
+          {open && (
+            <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 -rotate-90" aria-hidden>
+              <circle
+                cx="50"
+                cy="50"
+                r="47.75"
                 fill="none"
                 pathLength={1}
                 strokeDasharray="1 1"
                 strokeDashoffset={1 - progress}
                 strokeLinecap="round"
-                strokeWidth={docked ? 4 : 1.6}
-                className="stroke-sun transition-[stroke-dashoffset] duration-300 ease-linear"
+                strokeWidth={docked ? 4 : 2.6}
+                className="stroke-white transition-[stroke-dashoffset] duration-300 ease-linear"
               />
-            )}
-          </svg>
-
-          {open && caption && !docked && (
-            <p className="pointer-events-none absolute inset-x-[10%] bottom-[9%] text-balance text-center text-[15px] font-medium leading-7 text-white">
-              <span className="rounded-lg bg-night/80 box-decoration-clone px-2 py-0.5">{caption}</span>
-            </p>
+            </svg>
           )}
 
           <button
             type="button"
             onClick={toggle}
             aria-label={state === "playing" ? "Pause intro" : "Play intro"}
-            className="absolute inset-0 cursor-pointer rounded-[36%]"
+            className="absolute inset-0 cursor-pointer rounded-full"
           >
-            {state !== "playing" && (
-              <span className="hero-only absolute inset-x-0 bottom-[7%] flex justify-center">
-                <span className="glass press inline-flex h-[50px] items-center gap-2 whitespace-nowrap rounded-full bg-white/85! pl-5 pr-6 text-[17px] font-semibold text-ink">
-                  <Play size={18} strokeWidth={1.5} className="fill-current" aria-hidden />
-                  {open ? "Resume" : "Play intro"}
-                </span>
+            {!docked && state !== "playing" && (
+              <span className="absolute bottom-[3%] right-[3%] grid size-12 place-items-center rounded-full bg-white text-ink shadow-[0_4px_14px_rgb(4_12_40/0.35)]">
+                <IoPlay size={22} className="translate-x-[1.5px]" aria-hidden />
               </span>
             )}
           </button>
         </div>
       </div>
 
-      <div className="pip-ui" data-open={open || undefined} inert={!docked || hidden}>
+      <div className="corner-ui" data-open={open || undefined} inert={!docked || hidden}>
         <div className={`grow-box ${hidden ? "opacity-0" : ""}`}>
           {state !== "playing" && (
-            <span className="glass absolute bottom-1.5 left-1/2 grid size-9 bg-white/85! -translate-x-1/2 place-items-center rounded-full text-ink">
-              <Play size={16} strokeWidth={1.5} className="translate-x-px fill-current" aria-hidden />
+            <span className="absolute -bottom-0.5 -right-0.5 grid size-8 place-items-center rounded-full bg-white text-ink shadow-[0_2px_8px_rgb(4_12_40/0.35)]">
+              <IoPlay size={15} className="translate-x-px" aria-hidden />
             </span>
           )}
           {docked && !hidden && (
@@ -209,17 +171,25 @@ export default function IntroPlayer() {
                 setDismissed(true);
               }}
               aria-label="Close intro video"
-              className="press pointer-events-auto absolute -left-4 -top-4 grid size-11 cursor-pointer place-items-center text-ink"
+              className="press pointer-events-auto absolute -left-3 -top-3 grid size-11 cursor-pointer place-items-center text-white"
             >
-              <span className="glass grid size-7 place-items-center rounded-full">
-                <X size={14} strokeWidth={2} aria-hidden />
+              <span className="grid size-6 place-items-center rounded-full bg-[#1b2745]/90 shadow-[0_0_0_1px_rgb(255_255_255/0.35)]">
+                <IoClose size={16} aria-hidden />
               </span>
             </button>
           )}
         </div>
       </div>
 
-      <LinkBar />
+      {open && caption && (
+        <p className="live-caption rounded-[20px] bg-[#0d1730]/95 px-4 py-2.5 text-[15px] font-medium leading-5 text-white">
+          {caption}
+        </p>
+      )}
+
+      <nav aria-label="Contact links" className="dock glass glass-clear dock-glass fixed! rounded-[28px] p-3">
+        <LinkIcons size={48} />
+      </nav>
     </div>
   );
 }

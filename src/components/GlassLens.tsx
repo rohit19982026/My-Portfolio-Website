@@ -1,0 +1,25 @@
+/**
+ * How light bends at the rim of the dock: red shifts sideways, green shifts up
+ * and down, grey stays put. Drawn for the dock's exact size, 240 by 72, corner 28.
+ */
+const RIM_MAP =
+  "data:image/png;base64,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";
+
+export default function GlassLens() {
+  return (
+    <svg width="0" height="0" className="absolute" aria-hidden>
+      <filter
+        id="lens"
+        x="0"
+        y="0"
+        width="240"
+        height="72"
+        filterUnits="userSpaceOnUse"
+        colorInterpolationFilters="sRGB"
+      >
+        <feImage href={RIM_MAP} x="0" y="0" width="240" height="72" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="34" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+  );
+}

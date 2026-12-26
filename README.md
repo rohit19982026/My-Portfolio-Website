@@ -22,16 +22,18 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Intro video
 
-The home page plays `public/video/intro.mp4` with captions from `public/video/intro.vtt`.
-The clip there now is a stand-in made from the portrait photo. To use the real one, replace both files and keep the names.
+The home page plays `public/video/intro.mp4` with captions from `public/video/intro.vtt`. `public/video/intro-poster.webp` is the picture shown before it plays.
+The clip there now is a stand-in made from the portrait photo. To use the real one, replace all three files and keep the names.
 
-Film it upright, with the face in the upper middle. The page shows a 4:5 part of the frame in a rounded shape, so the corners are cut off. This makes a file of about 10 MB for 60 seconds:
+Film it upright, with the face in the upper middle. The page shows the top square of the frame in a circle, so keep the hair just below the top edge and the corners empty. This makes a file of about 10 MB for 60 seconds:
 
 ```bash
 ffmpeg -i recording.mov -vf "scale=720:-2,crop=720:900:0:(ih-900)/3" -c:v libx264 -crf 23 -maxrate 1200k -bufsize 2400k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart public/video/intro.mp4
+# The picture shown before it plays: the first frame, cut to the same square
+ffmpeg -i public/video/intro.mp4 -vf "crop=iw:iw:0:0,scale=640:-2" -frames:v 1 -c:v libwebp -quality 88 public/video/intro-poster.webp
 ```
 
-The video shrinks into the corner as the page scrolls and keeps playing on the next page. Its sizes and movement are in `src/app/globals.css` under "Travelling video".
+The picture is shown as a circle, set in `src/components/IntroPlayer.tsx`. The video shrinks into the corner as the page scrolls and keeps playing on the next page. Its sizes and movement are in `src/app/globals.css` under "Travelling video".
 
 The browser only downloads it when someone presses play. The words and numbers on both pages are in `src/lib/content.ts`.
 

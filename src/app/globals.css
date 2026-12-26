@@ -7,46 +7,32 @@
 @theme {
   --font-sans: var(--font-inter), system-ui, sans-serif;
 
-  /* Every colour is taken from the dawn wallpaper or the suit in the photo. */
-  --color-ink: #0e1a34;
-  --color-ink-2: #36425e;
-  --color-night: #0e1a34;
-  --color-night-2: #1d2d52;
-  --color-sun: #ff8f4f;
+  --color-ink: #0b1a3a;
+  --color-ink-2: #47536e;
+  --color-night: #0a1c54;
+  --color-green: #34c759;
+  --color-clay: #a8431f;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---- Sizes shared by the hero, the travelling video and the link bar ----
-   The video is a fixed element that starts exactly over the space the hero
+/* ---- Sizes shared by the page and the travelling video ----
+   The video is a fixed element that starts exactly over the space the page
    leaves for it, so both read their numbers from here. */
 :root {
   --edge: 12px;
   --floor: calc(12px + env(safe-area-inset-bottom));
-  --name: min(14.4vw, 104px, 13svh);
-  --shape-w: max(140px, min(82vw, 380px, calc((100svh - 240px) * 0.68)));
-  --shape-h: calc(var(--shape-w) * 1.25);
-  /* The photo's hair rises this far above the shape. */
-  --rise: calc(var(--shape-h) * 0.178);
-  --name-top: calc(20px + env(safe-area-inset-top));
-  --shape-top: calc(var(--name-top) + 30px + var(--name) * 1.7 + var(--rise));
-  /* Size of the video once it has settled in the corner. */
-  --small: 0.36;
+  --cam: clamp(120px, min(52vw, 26svh), 240px);
+  --cam-top: calc(20px + env(safe-area-inset-top));
+  /* Its size once it has settled in the corner, and how much it grows there while playing. */
+  --small: 0.42;
+  --playing: 1.32;
   /* How much scrolling it takes to get there. */
-  --travel: 280px;
-  --bar-w: 220px;
+  --travel: 260px;
+  --dock-w: 240px;
+  --dock-h: 72px;
   /* Clear space at the end of a page, so the corner video never hides the last line. */
-  /* The first card starts just below the link bar, so only its edge shows at first. */
-  --hero-h: max(var(--shape-top) + var(--shape-h) + 84px, min(100svh - 28px, 880px));
-  --tail: calc(var(--floor) + var(--shape-h) * var(--small) * 1.3 + 24px);
-}
-@media (max-height: 480px) and (max-width: 1023px) {
-  :root {
-    --small: 0.6;
-  }
-  [data-home] .link-bar {
-    animation-name: none !important;
-  }
+  --tail: calc(var(--floor) + max(var(--dock-h), var(--cam) * var(--small) * var(--playing)) + 20px);
 }
 
 html {
@@ -55,7 +41,7 @@ html {
 }
 
 body {
-  color: var(--color-ink);
+  color: white;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -81,117 +67,186 @@ button {
   inset: 0 0 auto;
   z-index: -1;
   height: 100lvh;
-  background: url("/hero/dawn-phone.webp") center / cover;
+  background: url("/hero/folds-phone.webp") center / cover;
 }
 @media (min-aspect-ratio: 1/1) {
   .wallpaper {
-    background-image: url("/hero/dawn-wide.webp");
+    background-image: url("/hero/folds-wide.webp");
+  }
+}
+
+/* ---- Shapes ----
+   iPhone corners ease into the curve instead of starting it at one point.
+   Browsers with corner-shape draw that, the rest draw plain round corners. */
+.widget {
+  border-radius: 26px;
+}
+.app-icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 23%;
+  box-shadow: 0 2px 6px rgb(4 12 40 / 0.22);
+}
+/* The light that catches the top edge of an app icon. */
+.app-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.5),
+    inset 0 -0.5px 0.5px rgb(255 255 255 / 0.18),
+    inset 0 0 0 0.5px rgb(4 12 40 / 0.1);
+}
+@supports (corner-shape: squircle) {
+  .widget {
+    border-radius: 40px;
+    corner-shape: superellipse(1.6);
+  }
+  .app-icon {
+    border-radius: 36%;
+    corner-shape: superellipse(1.6);
   }
 }
 
 /* ---- Glass ----
-   .card sits on the wallpaper, which is already soft, so it needs no live blur
-   and costs nothing to scroll. .glass floats over moving content and does blur. */
-.card {
-  position: relative;
-  border-radius: 28px;
-  background:
-    linear-gradient(140deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 45%), rgb(243 246 252 / 0.78);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.85),
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.6),
-    0 12px 32px -12px rgb(8 16 38 / 0.35);
-}
+   Clear, not milky: the wallpaper stays visible and the edge does the work.
+   The rim is brightest where light from the top left meets the edge, and
+   again on the far corner, as on a real lens. */
 .glass {
-  background: rgb(244 247 252 / 0.68);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.7),
-    0 8px 28px rgb(8 16 38 / 0.24),
-    0 1px 3px rgb(8 16 38 / 0.12);
+  position: relative;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 40%), rgb(6 28 84 / 0.6);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 10px 30px -10px rgb(4 12 40 / 0.45);
+}
+.glass-clear {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.12) 50%, rgb(255 255 255 / 0.2));
+  -webkit-backdrop-filter: blur(5px) saturate(180%) brightness(1.06);
+  backdrop-filter: blur(5px) saturate(180%) brightness(1.06);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  corner-shape: inherit;
+  padding: 1.25px;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.85),
+    rgb(255 255 255 / 0.18) 28%,
+    rgb(255 255 255 / 0.1) 62%,
+    rgb(255 255 255 / 0.6)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* Real glass also bends what passes under its rim. Only Chrome can do that to a
+   live page, and only the dock gets it, because it is small and always there.
+   The second test keeps Safari out: it reads url() here but draws nothing. */
+@supports (corner-shape: squircle) and (not (font: -apple-system-body)) {
+  .dock-glass {
+    backdrop-filter: url("#lens") blur(5px) saturate(180%);
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.4), rgb(236 243 255 / 0.26));
+    box-shadow:
+      0 0 0 0.5px rgb(4 12 40 / 0.12),
+      0 10px 30px -6px rgb(4 12 40 / 0.4);
+  }
+}
+@media (max-width: 347px) {
+  .dock-glass {
+    backdrop-filter: blur(5px) saturate(180%);
+  }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: rgb(244 247 252 / 0.96);
+    background: rgb(14 48 122 / 0.94);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .card,
   .glass {
-    background: #f3f6fc;
+    background: #0e307a;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 
+/* Keeps text readable where a bright fold of the wallpaper passes behind it. */
+.on-wallpaper {
+  text-shadow: 0 1px 10px rgb(6 20 70 / 0.5);
+}
+
 .press {
-  transition: transform 200ms var(--ease-out), background-color 200ms;
+  transition: transform 200ms var(--ease-out);
 }
 .press:active {
-  transform: scale(0.96);
+  transform: scale(0.94);
 }
 
 /* ---- Travelling video ----
-   Fixed in the corner at full size, then moved and scaled with transforms only.
-   At the top of the home page it covers the hero space; as the page scrolls it
-   shrinks into the corner and stays there. Browsers with scroll timelines run
-   this off the main thread. IntroPlayer.tsx drives it by hand in the others. */
+   A round camera view, fixed in the corner at full size, then moved and scaled
+   with transforms only. At the top of the home page it covers the space left
+   for it. As the page scrolls it moves out to the right edge first, so it
+   passes beside the text, and settles in the corner. Browsers with scroll
+   timelines run this off the main thread. IntroPlayer.tsx drives the others. */
 .traveller,
-.pip-ui {
+.corner-ui {
   position: fixed;
   z-index: 40;
   right: var(--edge);
   bottom: var(--floor);
 }
 .traveller {
-  width: var(--shape-w);
-  height: var(--shape-h);
+  width: var(--cam);
+  height: var(--cam);
   transform: scale(var(--small));
   transform-origin: 100% 100%;
   will-change: transform;
 }
-.pip-ui {
-  width: calc(var(--shape-w) * var(--small));
-  height: calc(var(--shape-h) * var(--small));
+.corner-ui {
+  width: calc(var(--cam) * var(--small));
+  height: calc(var(--cam) * var(--small));
   pointer-events: none;
 }
-.link-bar {
+.dock {
   position: fixed;
   z-index: 30;
   left: var(--edge);
   bottom: var(--floor);
-  width: var(--bar-w);
+  width: var(--dock-w);
 }
-
-.hero-only {
-  opacity: 0;
-}
-[data-home] .hero-only {
-  opacity: 1;
+.live-caption {
+  position: fixed;
+  z-index: 35;
+  left: var(--edge);
+  right: calc(var(--edge) + var(--cam) * var(--small) * var(--playing) + 8px);
+  bottom: calc(var(--floor) + var(--dock-h) + 8px);
 }
 
 [data-home] .traveller {
   animation-name: travel;
 }
-[data-home] .link-bar {
+[data-home] .dock {
   animation-name: step-aside;
 }
-[data-home] .hero-only {
-  animation-name: leave;
-}
-[data-home] .pip-ui {
+[data-home] .corner-ui {
   animation-name: arrive;
 }
-[data-home] :is(.traveller, .link-bar, .hero-only, .pip-ui) {
+[data-home] :is(.traveller, .dock, .corner-ui) {
   animation-duration: 1s;
-  animation-timing-function: cubic-bezier(0.25, 0.3, 0.3, 1);
+  animation-timing-function: linear;
   animation-fill-mode: both;
   animation-play-state: paused;
 }
 @supports (animation-timeline: scroll()) {
-  [data-home] :is(.traveller, .link-bar, .hero-only, .pip-ui) {
+  [data-home] :is(.traveller, .dock, .corner-ui) {
     animation-play-state: running;
     animation-timeline: scroll(root);
     animation-range: 0px var(--travel);
@@ -201,10 +256,15 @@ button {
 @keyframes travel {
   from {
     transform: translate(
-        calc(var(--shape-w) / 2 + var(--edge) - 50vw),
-        calc(var(--shape-top) + var(--shape-h) + var(--floor) - 100dvh)
+        calc(var(--cam) / 2 + var(--edge) - 50vw),
+        calc(var(--cam-top) + var(--cam) + var(--floor) - 100dvh)
       )
       scale(1);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.7, 1);
+  }
+  45% {
+    transform: translate(0px, calc((var(--cam-top) + var(--cam) * 0.8 + var(--floor) - 100dvh) * 0.9)) scale(0.5);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
   }
   to {
     transform: translate(0px, 0px) scale(var(--small));
@@ -212,34 +272,27 @@ button {
 }
 @keyframes step-aside {
   from {
-    transform: translateX(calc(50vw - var(--bar-w) / 2 - var(--edge)));
+    transform: translateX(calc(50vw - var(--dock-w) / 2 - var(--edge)));
   }
   to {
     transform: translateX(0px);
   }
 }
-@keyframes leave {
-  30%,
-  to {
-    opacity: 0;
-  }
-}
 @keyframes arrive {
   from,
-  70% {
+  80% {
     opacity: 0;
   }
 }
 
-/* Once settled, it grows a little while it plays. */
 .grow {
   transform-origin: 100% 100%;
   transition: transform 360ms var(--ease-out), opacity 200ms;
 }
 .traveller[data-docked][data-open] .grow {
-  transform: scale(1.3);
+  transform: scale(var(--playing));
 }
-.pip-ui > .grow-box {
+.grow-box {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -247,53 +300,76 @@ button {
   height: 100%;
   transition: width 360ms var(--ease-out), height 360ms var(--ease-out), opacity 200ms;
 }
-.pip-ui[data-open] > .grow-box {
-  width: 130%;
-  height: 130%;
+.corner-ui[data-open] > .grow-box {
+  width: calc(100% * var(--playing));
+  height: calc(100% * var(--playing));
+}
+
+/* Narrow phones: a smaller dock, so the video still fits beside it. */
+@media (max-width: 347px) {
+  :root {
+    --dock-w: 208px;
+  }
+  .dock .app-icon {
+    width: 42px !important;
+    height: 42px !important;
+  }
 }
 
 @media (min-width: 1024px) {
   :root {
     --floor: 24px;
-    --gutter: max(32px, calc(50% - 560px));
-    --shape-w: min(380px, calc((100svh - 230px) * 0.68));
-    --name: min(8.4vw, 116px);
-    --name-top: 64px;
-    --shape-top: calc(40px + var(--rise));
-    --small: 0.5;
     --edge: 24px;
+    --gutter: max(32px, calc(50% - 568px));
+    --panel-w: 360px;
+    --panel-top: 40px;
+    --cam: clamp(140px, 30svh, 248px);
+    --cam-top: calc(var(--panel-top) + 32px);
+    --small: 0.62;
   }
-  /* A computer has room, so on the home page the video keeps its own column
-     and simply stays beside whatever is being read. */
+  /* A computer has room, so on the home page the video sits in the profile
+     panel, which stays beside whatever is being read. */
   [data-home] .traveller {
-    top: var(--shape-top);
-    right: var(--gutter);
+    top: var(--cam-top);
+    right: auto;
     bottom: auto;
+    left: calc(var(--gutter) + (var(--panel-w) - var(--cam)) / 2);
     transform: none;
     animation: none;
   }
-  [data-home] .link-bar {
-    top: calc(var(--shape-top) + var(--shape-h) + 24px);
-    right: calc(var(--gutter) + (var(--shape-w) - var(--bar-w)) / 2);
-    bottom: auto;
-    left: auto;
-    animation: none;
-  }
-  [data-home] .hero-only {
-    animation: none;
-  }
-  [data-home] .pip-ui {
+  [data-home] :is(.dock, .corner-ui) {
     display: none;
+  }
+  [data-home] .live-caption {
+    top: calc(var(--cam-top) + var(--cam) + 12px);
+    right: auto;
+    bottom: auto;
+    left: calc(var(--gutter) + 20px);
+    width: calc(var(--panel-w) - 40px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-home] :is(.traveller, .link-bar, .hero-only, .pip-ui) {
-    animation-timing-function: step-end;
+  [data-home] :is(.traveller, .dock, .corner-ui) {
+    animation-name: none;
+  }
+  [data-home] .traveller:not([data-docked]) {
+    transform: translate(
+      calc(var(--cam) / 2 + var(--edge) - 50vw),
+      calc(var(--cam-top) + var(--cam) + var(--floor) - 100dvh)
+    );
+  }
+  [data-home] .corner-ui[inert] {
+    opacity: 0;
   }
   .press,
   .grow,
   .grow-box {
     transition: none !important;
+  }
+  @media (min-width: 1024px) {
+    [data-home] .traveller:not([data-docked]) {
+      transform: none;
+    }
   }
 }
