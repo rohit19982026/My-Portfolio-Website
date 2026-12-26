@@ -111,7 +111,7 @@ export default function IntroPlayer() {
                 src={INTRO_VIDEO}
                 preload="none"
                 playsInline
-                aria-label={`${NAME}, intro video`}
+                aria-label={`${NAME}, intro video. Voice: elevenlabs.io`}
                 className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ${open ? "" : "opacity-0"}`}
                 onPlay={() => intro.set("playing")}
                 onPause={() => intro.get() === "playing" && intro.set("paused")}
