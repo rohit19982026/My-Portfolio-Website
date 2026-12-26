@@ -31,7 +31,7 @@ export default function AiWork() {
       </header>
 
       <div className="grid gap-2.5 sm:grid-cols-2 lg:gap-3.5">
-        <section aria-labelledby="billing" className="widget bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(40_4_32/0.5)] sm:col-span-2 lg:p-5">
+        <section aria-labelledby="billing" className="widget bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(var(--shade)/0.5)] sm:col-span-2 lg:p-5">
           <h2 id="billing" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">
             Month-end billing review
           </h2>
@@ -69,7 +69,7 @@ export default function AiWork() {
           </section>
         ))}
 
-        <section aria-labelledby="dashboards" className="widget bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(40_4_32/0.5)] sm:col-span-2 lg:p-5">
+        <section aria-labelledby="dashboards" className="widget bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(var(--shade)/0.5)] sm:col-span-2 lg:p-5">
           <h2 id="dashboards" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">
             Dashboards you can open
           </h2>
@@ -86,7 +86,7 @@ export default function AiWork() {
                     width={1280}
                     height={800}
                     sizes="(min-width: 640px) 290px, 88vw"
-                    className="w-full rounded-2xl shadow-[0_0_0_0.5px_rgb(40_4_32/0.18),0_8px_20px_-10px_rgb(40_4_32/0.35)]"
+                    className="w-full rounded-2xl shadow-[0_0_0_0.5px_rgb(var(--shade)/0.18),0_8px_20px_-10px_rgb(var(--shade)/0.35)]"
                   />
                   <span className="mt-3 flex items-start justify-between gap-3">
                     <span>
@@ -103,7 +103,7 @@ export default function AiWork() {
 
         <section
           aria-labelledby="store"
-          className="widget bg-linear-to-b from-[#2b2329] to-[#110b10] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_32px_-12px_rgb(40_4_32/0.6)] sm:col-span-2 lg:p-5"
+          className="widget bg-linear-to-b from-[#22302c] to-[#0a1210] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_32px_-12px_rgb(var(--shade)/0.6)] sm:col-span-2 lg:p-5"
         >
           <div className="flex gap-2.5">
             <AppIcon name="claude-code" size={40} />
