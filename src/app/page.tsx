@@ -31,15 +31,15 @@ import {
 } from "@/lib/content";
 
 const phDataPoints: Point[] = [
-  { Icon: IoPeople, tile: "bg-linear-to-b from-[#8d67f2] to-[#5a34c8]", text: phData.points.clients },
-  { Icon: IoCalendar, tile: "bg-linear-to-b from-[#ff9d3d] to-[#e8590c]", text: phData.points.deadlines },
-  { Icon: IoShieldCheckmark, tile: "bg-linear-to-b from-[#2fc7a4] to-[#0b8a78]", text: phData.points.risks },
-  { Icon: IoTrophy, tile: "bg-linear-to-b from-[#ffc93c] to-[#e09400]", text: phData.points.award },
+  { Icon: IoPeople, tile: "[background:var(--i1)]", text: phData.points.clients },
+  { Icon: IoCalendar, tile: "[background:var(--i2)]", text: phData.points.deadlines },
+  { Icon: IoShieldCheckmark, tile: "[background:var(--i3)]", text: phData.points.risks },
+  { Icon: IoTrophy, tile: "[background:var(--i4)]", text: phData.points.award },
 ];
 
 const btPoints: Point[] = [
-  { Icon: IoTrendingUp, tile: "bg-linear-to-b from-[#2fc7a4] to-[#0b8a78]", text: bt.points.promoted },
-  { Icon: IoMegaphone, tile: "bg-linear-to-b from-[#ff9d3d] to-[#e8590c]", text: bt.points.voice },
+  { Icon: IoTrendingUp, tile: "[background:var(--i3)]", text: bt.points.promoted },
+  { Icon: IoMegaphone, tile: "[background:var(--i2)]", text: bt.points.voice },
 ];
 
 const WORKING_DAYS = Array.from({ length: 20 }, (_, day) => day);
@@ -81,20 +81,20 @@ export default function Home() {
           href={claudeCertificate.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="press widget col-span-2 flex items-center gap-3.5 bg-linear-to-br from-[#fffaf0] to-[#ffdcc2] p-3.5 text-ink shadow-[inset_0_1px_0_#fff,0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:gap-4 lg:p-5"
+          className="press widget col-span-2 flex items-center gap-3.5 tile-cert p-3.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:gap-4 lg:p-5"
         >
           <AppIcon name="claude" size={54} decorative />
           <span className="min-w-0 flex-1">
             <span className="block text-[min(18px,4.6vw)] font-bold leading-[1.2] tracking-[-0.025em] lg:text-[23px]">
               {claudeCertificate.name}
             </span>
-            <span className="mt-1 flex items-center gap-1.5 text-[15px] leading-5 text-[#5b4a45]">
+            <span className="mt-1 flex items-center gap-1.5 text-[15px] leading-5 opacity-85">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/icons/anthropic.svg" alt="" className="size-4" />
+              <img src="/icons/anthropic.svg" alt="" className="size-4 [filter:var(--cert-mark)]" />
               {claudeCertificate.proof}
             </span>
           </span>
-          <IoChevronForward size={18} className="shrink-0 text-clay" aria-hidden />
+          <IoChevronForward size={18} className="shrink-0" aria-hidden />
         </a>
 
         <section
@@ -117,23 +117,23 @@ export default function Home() {
           <Points items={phDataPoints} className="mt-3.5 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:gap-y-3 lg:space-y-0" />
         </section>
 
-        <div className="widget flex flex-col gap-3 bg-linear-to-br from-[#6d45dc] to-[#3d209c] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5">
+        <div className="widget flex flex-col gap-3 tile-hours p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5">
           {/* A month of working days. The 3 lit ones are the time given back. */}
           <div className="grid w-fit grid-cols-10 gap-1" aria-hidden>
             {WORKING_DAYS.map((day) => (
-              <span key={day} className={`size-2.5 rounded-[3px] ${day < 3 ? "bg-[#ffd84d]" : "bg-white/25"}`} />
+              <span key={day} className={`size-2.5 rounded-[3px] ${day < 3 ? "bg-[var(--hours-note)]" : "bg-current opacity-20"}`} />
             ))}
           </div>
-          <p className="flex-1 text-[15px] leading-5 text-white">
+          <p className="flex-1 text-[15px] leading-5">
             <span className="mb-1 block whitespace-nowrap text-[min(34px,8.2vw)] font-bold leading-9 tracking-[-0.045em]">
               {hoursBack.lead}
               <span className="ml-1 text-[0.54em] tracking-[-0.02em]">{hoursBack.unit}</span>
             </span>
             {hoursBack.rest}
           </p>
-          <p className="text-[15px] font-semibold leading-5 text-[#ffe27a]">{hoursBack.saved}</p>
+          <p className="text-[15px] font-semibold leading-5 text-[var(--hours-note)]">{hoursBack.saved}</p>
         </div>
-        <div className="widget flex flex-col gap-3 bg-linear-to-br from-[#ffd95a] to-[#ffae2e] p-4 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5">
+        <div className="widget flex flex-col gap-3 tile-people p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5">
           {/* People, negotiation, an outside view. */}
           <div className="flex h-6 items-center gap-2.5" aria-hidden>
             <IoPeople size={26} />
@@ -149,7 +149,7 @@ export default function Home() {
 
         <section
           aria-labelledby="ai"
-          className="widget col-span-2 bg-linear-to-b from-[#22302c] to-[#0a1210] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_32px_-12px_rgb(var(--shade)/0.6)] lg:p-5"
+          className="widget col-span-2 bg-linear-to-b from-[#2c2c30] to-[#111113] p-4 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_32px_-12px_rgb(var(--shade)/0.6)] lg:p-5"
         >
           <div className="flex gap-2">
             <AppIcon name="claude" size={40} />
@@ -178,7 +178,7 @@ export default function Home() {
               <h2 id="bt" className="text-[17px] font-bold leading-6 tracking-[-0.015em]">
                 {bt.title}
               </h2>
-              <p className="text-[15px] leading-5 text-white/90">{bt.when}</p>
+              <p className="text-[15px] leading-5 text-on/85">{bt.when}</p>
             </div>
             <AppIcon name="bt" size={34} decorative />
           </div>
@@ -186,14 +186,14 @@ export default function Home() {
         </section>
 
         <section aria-label="More certificates" className="widget glass col-span-2 px-4 lg:px-5">
-          <ul className="divide-y divide-white/15">
+          <ul className="divide-y divide-on/15">
             {certificates.map((c) => {
               const text = (
                 <>
                   <IoRibbon size={22} className="shrink-0" aria-hidden />
                   <span className="flex-1">
                     <span className="block text-[16px] font-semibold leading-5">{c.name}</span>
-                    <span className="block text-[15px] leading-5 text-white/90">{c.from}</span>
+                    <span className="block text-[15px] leading-5 text-on/85">{c.from}</span>
                   </span>
                 </>
               );
@@ -202,7 +202,7 @@ export default function Home() {
                   {c.href ? (
                     <a href={c.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3.5 py-3">
                       {text}
-                      <IoChevronForward size={18} className="shrink-0 text-white/70" aria-hidden />
+                      <IoChevronForward size={18} className="shrink-0 text-on/60" aria-hidden />
                     </a>
                   ) : (
                     <div className="flex items-center gap-3.5 py-3">{text}</div>

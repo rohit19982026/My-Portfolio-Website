@@ -10,7 +10,7 @@ export default function PlayButton({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={intro.toggle}
-      className={`press inline-flex h-[46px] px-5 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white text-[16px] font-semibold text-ink ${className}`}
+      className={`press inline-flex h-[46px] px-5 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--btn)] text-[16px] font-semibold text-[var(--btn-ink)] ${className}`}
     >
       <Icon size={18} aria-hidden />
       {state === "playing" ? "Pause intro" : "Play intro"}

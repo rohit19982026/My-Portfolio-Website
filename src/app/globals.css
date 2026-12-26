@@ -7,11 +7,11 @@
 @theme {
   --font-sans: var(--font-inter), system-ui, sans-serif;
 
-  --color-ink: #12211d;
-  --color-ink-2: #51625c;
-  --color-night: #03302d;
+  --color-ink: #1c1c1e;
+  --color-ink-2: #5c5c63;
+  --color-night: var(--root);
+  --color-on: var(--on);
   --color-green: #34c759;
-  --color-clay: #a8431f;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -20,9 +20,28 @@
    The video is a fixed element that starts exactly over the space the page
    leaves for it, so both read their numbers from here. */
 :root {
-  /* Colours of the glass and of the shadows. They follow the wallpaper. */
-  --tint: 4 46 40;
-  --shade: 2 24 21;
+  /* Colours that change together with the wallpaper: text and glass on it, then the
+     coloured tiles and the small icons in the achievement lists. */
+  --on: #1c1c1e;
+  --root: #c5d2f9;
+  --shade: 46 52 92;
+  --glass: linear-gradient(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.46) 50%, rgb(255 255 255 / 0.56));
+  --glass-solid: #f6f4f1;
+  --halo: none;
+  --cert: linear-gradient(135deg, #ffe0c9, #ffb890);
+  --cert-ink: #1c1c1e;
+  --cert-mark: none;
+  --hours: linear-gradient(135deg, #0c7a71, #085a61);
+  --hours-ink: #fff;
+  --hours-note: #ffe08a;
+  --people: linear-gradient(135deg, #e6dcff, #c6b4ff);
+  --people-ink: #1c1c1e;
+  --i1: linear-gradient(#7a6cf0, #5548d6);
+  --i2: linear-gradient(#ff9a52, #e26a1f);
+  --i3: linear-gradient(#24b8a2, #0c8a7e);
+  --i4: linear-gradient(#ffc64a, #de9612);
+  --btn: #1c1c1e;
+  --btn-ink: #ffffff;
 
   --edge: 12px;
   --floor: calc(12px + env(safe-area-inset-bottom));
@@ -46,7 +65,7 @@ html {
 }
 
 body {
-  color: white;
+  color: var(--on);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -124,7 +143,7 @@ button {
    above, so the rim is brightest along the top and again along the bottom. */
 .glass {
   position: relative;
-  background: linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 45%), rgb(var(--tint) / 0.66);
+  background: var(--glass);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   box-shadow:
@@ -173,12 +192,12 @@ button {
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: rgb(var(--tint) / 0.95);
+    background: var(--glass-solid);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass {
-    background: rgb(var(--tint));
+    background: var(--glass-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -186,7 +205,21 @@ button {
 
 /* Keeps text readable where a bright fold of the wallpaper passes behind it. */
 .on-wallpaper {
-  text-shadow: 0 1px 10px rgb(var(--shade) / 0.55);
+  text-shadow: var(--halo);
+}
+
+/* ---- Tiles that carry colour ---- */
+.tile-cert {
+  background: var(--cert);
+  color: var(--cert-ink);
+}
+.tile-hours {
+  background: var(--hours);
+  color: var(--hours-ink);
+}
+.tile-people {
+  background: var(--people);
+  color: var(--people-ink);
 }
 
 .press {

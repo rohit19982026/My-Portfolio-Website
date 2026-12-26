@@ -136,7 +136,7 @@ export default function IntroPlayer() {
                 strokeDashoffset={1 - progress}
                 strokeLinecap="round"
                 strokeWidth={docked ? 4 : 2.6}
-                className="stroke-white transition-[stroke-dashoffset] duration-300 ease-linear"
+                className="stroke-on transition-[stroke-dashoffset] duration-300 ease-linear"
               />
             </svg>
           )}
@@ -173,7 +173,7 @@ export default function IntroPlayer() {
               aria-label="Close intro video"
               className="press pointer-events-auto absolute -left-3 -top-3 grid size-11 cursor-pointer place-items-center text-white"
             >
-              <span className="grid size-6 place-items-center rounded-full bg-[#0f2a25]/90 shadow-[0_0_0_1px_rgb(255_255_255/0.35)]">
+              <span className="grid size-6 place-items-center rounded-full bg-[#1c1c1e]/90 shadow-[0_0_0_1px_rgb(255_255_255/0.35)]">
                 <IoClose size={16} aria-hidden />
               </span>
             </button>
@@ -182,7 +182,7 @@ export default function IntroPlayer() {
       </div>
 
       {open && caption && (
-        <p className="live-caption rounded-[20px] bg-[#0c211d]/95 px-4 py-2.5 text-[15px] font-medium leading-5 text-white">
+        <p className="live-caption rounded-[20px] bg-[#1c1c1e]/95 px-4 py-2.5 text-[15px] font-medium leading-5 text-white">
           {caption}
         </p>
       )}

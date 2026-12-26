@@ -25,7 +25,7 @@ export default function AiWork() {
       <header className="on-wallpaper px-2 pb-6 pt-6 lg:pb-10 lg:pt-8">
         <AppIcon name="claude" size={56} />
         <h1 className="mt-4 text-[40px] font-bold leading-none tracking-[-0.04em] lg:text-[60px]">AI work</h1>
-        <p className="mt-3 max-w-[36rem] text-[17px] leading-6 text-white/90 lg:text-xl lg:leading-7">
+        <p className="mt-3 max-w-[36rem] text-[17px] leading-6 text-on/85 lg:text-xl lg:leading-7">
           I&apos;ve built 15+ agents and automations, mostly with Claude and Glean. They save an estimated $200K to $300K.
         </p>
       </header>
@@ -65,7 +65,7 @@ export default function AiWork() {
                 ))}
               </div>
             </div>
-            <p className="mt-2 text-[16px] leading-[22px] text-white/90">{a.does}</p>
+            <p className="mt-2 text-[16px] leading-[22px] text-on/85">{a.does}</p>
           </section>
         ))}
 
@@ -103,7 +103,7 @@ export default function AiWork() {
 
         <section
           aria-labelledby="store"
-          className="widget bg-linear-to-b from-[#22302c] to-[#0a1210] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_32px_-12px_rgb(var(--shade)/0.6)] sm:col-span-2 lg:p-5"
+          className="widget bg-linear-to-b from-[#2c2c30] to-[#111113] p-4 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_32px_-12px_rgb(var(--shade)/0.6)] sm:col-span-2 lg:p-5"
         >
           <div className="flex gap-2.5">
             <AppIcon name="claude-code" size={40} />
