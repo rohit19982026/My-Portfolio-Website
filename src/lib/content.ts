@@ -15,10 +15,10 @@ export const INTRO_VIDEO = "/video/intro.mp4";
 export const INTRO_POSTER = "/video/intro-poster.webp";
 export const INTRO_CAPTIONS = "/video/intro.vtt";
 
-/** The notification that pops up a second after the home page opens. */
+/** The message that pops up a second after the home page opens. */
 export const welcome = {
-  title: "Thanks for stopping by",
-  text: "You're busy, so this takes 2 minutes. See who I am and how I can help.",
+  from: "Rohit",
+  text: "Hi, thanks for visiting! Resumes can be a long read, so I put the good parts here. It takes about 2 minutes.",
 };
 
 // Facts come from the resume in public/resume, so update both together. Two are
