@@ -23,7 +23,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 ## Intro video
 
 The home page plays `public/video/intro.mp4` with captions from `public/video/intro.vtt`. `public/video/intro-poster.webp` is the picture shown before it plays.
-The clip there now is a stand-in made from the portrait photo. Until the real one is ready, `INTRO_READY` in `src/lib/content.ts` is `false`, which hides every play button and shows only the photo. To use the real one, replace all three files, keep the names, and set `INTRO_READY` to `true`.
+The clip there now is a 60-second animated story about Rohit, for use until he records his own. The narrator is a stock computer voice (Kokoro-82M, Apache 2.0), not his voice, and the music was made in code. To use the real one, replace all three files and keep the names. Setting `INTRO_READY` to `false` in `src/lib/content.ts` hides every play button and shows only the photo.
 
 Film it upright, with the face in the upper middle. The page shows the top square of the frame in a circle, so keep the hair just below the top edge and the corners empty. This makes a file of about 10 MB for 60 seconds:
 
