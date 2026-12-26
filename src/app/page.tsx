@@ -7,8 +7,8 @@ import {
   IoEye,
   IoMegaphone,
   IoPeople,
+  IoReceipt,
   IoRibbon,
-  IoShieldCheckmark,
   IoTrendingUp,
   IoTrophy,
 } from "react-icons/io5";
@@ -32,10 +32,10 @@ import {
 } from "@/lib/content";
 
 const phDataPoints: Point[] = [
-  { Icon: IoPeople, tile: "[background:var(--i1)]", text: phData.points.clients },
-  { Icon: IoCalendar, tile: "[background:var(--i2)]", text: phData.points.deadlines },
-  { Icon: IoShieldCheckmark, tile: "[background:var(--i3)]", text: phData.points.risks },
-  { Icon: IoTrophy, tile: "[background:var(--i4)]", text: phData.points.award },
+  { Icon: IoTrendingUp, tile: "[background:var(--i1)]", ...phData.points.growth },
+  { Icon: IoCalendar, tile: "[background:var(--i2)]", ...phData.points.onTime },
+  { Icon: IoReceipt, tile: "[background:var(--i3)]", ...phData.points.billing },
+  { Icon: IoTrophy, tile: "[background:var(--i4)]", ...phData.points.award },
 ];
 
 const btPoints: Point[] = [
@@ -115,7 +115,7 @@ export default function Home() {
               <AppIcon name="aws" size={34} />
             </div>
           </div>
-          <Points items={phDataPoints} className="mt-3.5 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:gap-y-3 lg:space-y-0" />
+          <Points items={phDataPoints} className="mt-4 space-y-3.5 lg:grid lg:grid-cols-2 lg:gap-x-6 lg:gap-y-4 lg:space-y-0" />
         </section>
 
         <div className="widget flex flex-col gap-3 tile-hours p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5">
@@ -162,7 +162,7 @@ export default function Home() {
             15+ AI agents and automations
           </h2>
           <p className="mt-0.5 text-[16px] leading-[22px] text-white/90">
-            One cut the month-end billing check from 10 hours to under 30 minutes.
+            Some draft the weekly client update. Others show what&apos;s blocked in Jira.
           </p>
           <Link
             href="/ai-work"
@@ -183,7 +183,7 @@ export default function Home() {
             </div>
             <AppIcon name="bt" size={34} decorative />
           </div>
-          <Points items={btPoints} className="mt-3.5 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:space-y-0" />
+          <Points items={btPoints} className="mt-3.5 space-y-2.5 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:space-y-0" />
         </section>
 
         <section aria-label="More certificates" className="widget glass col-span-2 px-4 lg:px-5">

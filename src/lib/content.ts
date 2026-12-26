@@ -20,11 +20,24 @@ export const INTRO_CAPTIONS = "/video/intro.vtt";
 export const phData = {
   title: "Project Manager, phData",
   when: "Dec 2022 to now, remote",
+  // Each one reads as a single sentence: the result and its number, then how it was done.
   points: {
-    clients: "Won repeat work from 3 Fortune 500s",
-    deadlines: "Reset deadlines that couldn't work",
-    risks: "Caught risks before they went live",
-    award: "Named AI Champion, trained 80 people",
+    growth: {
+      text: "Won $750K+ in repeat work",
+      how: "from 3 Fortune 500 clients, by delivering their data migrations and earning their trust.",
+    },
+    onTime: {
+      text: "Delivered 95% of milestones on time",
+      how: "by agreeing realistic dates and scope with clients.",
+    },
+    billing: {
+      text: "Cut billing review from 10 hours to under 30 minutes",
+      how: "every month, by building an AI agent that runs 17 checks.",
+    },
+    award: {
+      text: "Trained an 80-person PMO team on AI",
+      how: "by bringing Claude and Glean into their daily work, and won the AI Champion Award.",
+    },
   },
 };
 
