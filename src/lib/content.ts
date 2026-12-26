@@ -12,22 +12,39 @@ export const INTRO_VIDEO = "/video/intro.mp4";
 export const INTRO_POSTER = "/video/intro-poster.webp";
 export const INTRO_CAPTIONS = "/video/intro.vtt";
 
-// Every fact below comes from the resume in public/resume. Update both together.
+// Facts come from the resume in public/resume, so update both together. Two are
+// from Rohit and not in it yet: the hours given back, and the early BT promotion.
 export const phData = {
   title: "Project Manager, phData",
   when: "Dec 2022 to now, remote",
-  scope: {
-    lead: "4 to 5 client projects at once",
-    rest: "$500K to $2M each, with teams of 12 to 15 engineers",
+  points: {
+    clients: "Won repeat work from 3 Fortune 500s",
+    deadlines: "Reset deadlines that couldn't work",
+    risks: "Caught risks before they went live",
+    award: "Named AI Champion, trained 80 people",
   },
-  onTime: { percent: 95, rest: "of milestones on schedule, on Snowflake and AWS programs" },
-  renewed: { lead: "$750K+", rest: "of further work, signed by 3 enterprise clients who stayed on" },
+};
+
+export const hoursBack = {
+  lead: "25–30",
+  unit: "hours",
+  rest: "back each month for each person using the agents and skills I built. That's over 3 working days.",
+  saved: "Up to $300K saved, estimated",
+};
+
+export const human = {
+  lead: "The part AI can't do",
+  rest: "Win people over, negotiate, and look at a problem the way an outsider would.",
+  learned: "I learned it from my own mistakes",
 };
 
 export const bt = {
   title: "Change Manager, British Telecom",
-  when: "Aug 2020 to Nov 2022, Kolkata",
-  scope: { lead: "50+ changes a year", rest: "to live networks and servers, with no service disruption" },
+  when: "My first job, Aug 2020 to Nov 2022",
+  points: {
+    promoted: "Moved from a non-tech role into tech, with a promotion in under 18 months",
+    voice: "Made mistakes, learned from them, and found the voice to speak up",
+  },
 };
 
 // The name is as shown on the Credly page.

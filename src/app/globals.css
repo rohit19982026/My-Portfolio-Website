@@ -7,9 +7,9 @@
 @theme {
   --font-sans: var(--font-inter), system-ui, sans-serif;
 
-  --color-ink: #0b1a3a;
-  --color-ink-2: #47536e;
-  --color-night: #0a1c54;
+  --color-ink: #25121f;
+  --color-ink-2: #665563;
+  --color-night: #420a3e;
   --color-green: #34c759;
   --color-clay: #a8431f;
 
@@ -37,7 +37,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--color-night);
+  /* The top colour of the wallpaper. Safari colours its status bar from this and ignores theme-color. */
+  background-color: var(--color-night);
 }
 
 body {
@@ -79,7 +80,7 @@ button {
    iPhone corners ease into the curve instead of starting it at one point.
    Browsers with corner-shape draw that, the rest draw plain round corners. */
 .widget {
-  border-radius: 26px;
+  border-radius: 24px;
 }
 .app-icon {
   position: relative;
@@ -88,7 +89,7 @@ button {
   place-items: center;
   overflow: hidden;
   border-radius: 23%;
-  box-shadow: 0 2px 6px rgb(4 12 40 / 0.22);
+  box-shadow: 0 2px 6px rgb(40 4 32 / 0.22);
 }
 /* The light that catches the top edge of an app icon. */
 .app-icon::after {
@@ -100,11 +101,11 @@ button {
   box-shadow:
     inset 0 1px 0.5px rgb(255 255 255 / 0.5),
     inset 0 -0.5px 0.5px rgb(255 255 255 / 0.18),
-    inset 0 0 0 0.5px rgb(4 12 40 / 0.1);
+    inset 0 0 0 0.5px rgb(40 4 32 / 0.1);
 }
 @supports (corner-shape: squircle) {
   .widget {
-    border-radius: 40px;
+    border-radius: 36px;
     corner-shape: superellipse(1.6);
   }
   .app-icon {
@@ -114,20 +115,22 @@ button {
 }
 
 /* ---- Glass ----
-   Clear, not milky: the wallpaper stays visible and the edge does the work.
-   The rim is brightest where light from the top left meets the edge, and
-   again on the far corner, as on a real lens. */
+   Tuned to iOS 27: it spreads what is behind it more evenly than iOS 26 did, a
+   thin dark line sets it apart from the page, and the light comes from straight
+   above, so the rim is brightest along the top and again along the bottom. */
 .glass {
   position: relative;
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 40%), rgb(6 28 84 / 0.6);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
-  box-shadow: 0 10px 30px -10px rgb(4 12 40 / 0.45);
+  background: linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 45%), rgb(54 6 44 / 0.56);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    0 0 0 0.5px rgb(40 4 32 / 0.35),
+    0 10px 30px -10px rgb(40 4 32 / 0.45);
 }
 .glass-clear {
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.12) 50%, rgb(255 255 255 / 0.2));
-  -webkit-backdrop-filter: blur(5px) saturate(180%) brightness(1.06);
-  backdrop-filter: blur(5px) saturate(180%) brightness(1.06);
+  background: linear-gradient(rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.24) 50%, rgb(255 255 255 / 0.32));
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(180%);
 }
 .glass::before {
   content: "";
@@ -138,11 +141,10 @@ button {
   corner-shape: inherit;
   padding: 1.25px;
   background: linear-gradient(
-    135deg,
-    rgb(255 255 255 / 0.85),
-    rgb(255 255 255 / 0.18) 28%,
-    rgb(255 255 255 / 0.1) 62%,
-    rgb(255 255 255 / 0.6)
+    rgb(255 255 255 / 0.9),
+    rgb(255 255 255 / 0.22) 30%,
+    rgb(255 255 255 / 0.16) 70%,
+    rgb(255 255 255 / 0.65)
   );
   mask:
     linear-gradient(#000 0 0) content-box exclude,
@@ -153,26 +155,26 @@ button {
    The second test keeps Safari out: it reads url() here but draws nothing. */
 @supports (corner-shape: squircle) and (not (font: -apple-system-body)) {
   .dock-glass {
-    backdrop-filter: url("#lens") blur(5px) saturate(180%);
-    background: linear-gradient(135deg, rgb(255 255 255 / 0.4), rgb(236 243 255 / 0.26));
+    backdrop-filter: url("#lens") blur(9px) saturate(180%);
+    background: linear-gradient(rgb(255 255 255 / 0.5), rgb(255 244 238 / 0.34));
     box-shadow:
-      0 0 0 0.5px rgb(4 12 40 / 0.12),
-      0 10px 30px -6px rgb(4 12 40 / 0.4);
+      0 0 0 0.5px rgb(40 4 32 / 0.3),
+      0 10px 30px -6px rgb(40 4 32 / 0.4);
   }
 }
 @media (max-width: 347px) {
   .dock-glass {
-    backdrop-filter: blur(5px) saturate(180%);
+    backdrop-filter: blur(10px) saturate(180%);
   }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: rgb(14 48 122 / 0.94);
+    background: rgb(92 16 66 / 0.95);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass {
-    background: #0e307a;
+    background: #5c1042;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -180,7 +182,7 @@ button {
 
 /* Keeps text readable where a bright fold of the wallpaper passes behind it. */
 .on-wallpaper {
-  text-shadow: 0 1px 10px rgb(6 20 70 / 0.5);
+  text-shadow: 0 1px 10px rgb(50 4 38 / 0.55);
 }
 
 .press {
@@ -320,10 +322,10 @@ button {
   :root {
     --floor: 24px;
     --edge: 24px;
-    --gutter: max(32px, calc(50% - 568px));
-    --panel-w: 360px;
+    --gutter: max(32px, calc(50% - 498px));
+    --panel-w: 320px;
     --panel-top: 40px;
-    --cam: clamp(140px, 30svh, 248px);
+    --cam: clamp(140px, 28svh, 224px);
     --cam-top: calc(var(--panel-top) + 32px);
     --small: 0.62;
   }

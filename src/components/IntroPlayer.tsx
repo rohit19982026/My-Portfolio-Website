@@ -95,7 +95,7 @@ export default function IntroPlayer() {
         <div className={`grow relative size-full ${hidden ? "opacity-0" : ""}`}>
           {/* The rim is a band of glass around the picture, not a line on top of it. */}
           <div className="glass glass-clear absolute! inset-0 rounded-full" />
-          <div className="absolute inset-[4.5%] overflow-hidden rounded-full bg-[#d9dade] shadow-[0_0_0_0.5px_rgb(4_12_40/0.25)]">
+          <div className="absolute inset-[4.5%] overflow-hidden rounded-full bg-[#d9dade] shadow-[0_0_0_0.5px_rgb(40_4_32/0.25)]">
             <Image
               src={INTRO_POSTER}
               alt={`${NAME}, smiling, in a navy suit`}
@@ -148,7 +148,7 @@ export default function IntroPlayer() {
             className="absolute inset-0 cursor-pointer rounded-full"
           >
             {!docked && state !== "playing" && (
-              <span className="absolute bottom-[3%] right-[3%] grid size-12 place-items-center rounded-full bg-white text-ink shadow-[0_4px_14px_rgb(4_12_40/0.35)]">
+              <span className="absolute bottom-[3%] right-[3%] grid size-12 place-items-center rounded-full bg-white text-ink shadow-[0_4px_14px_rgb(40_4_32/0.35)]">
                 <IoPlay size={22} className="translate-x-[1.5px]" aria-hidden />
               </span>
             )}
@@ -159,7 +159,7 @@ export default function IntroPlayer() {
       <div className="corner-ui" data-open={open || undefined} inert={!docked || hidden}>
         <div className={`grow-box ${hidden ? "opacity-0" : ""}`}>
           {state !== "playing" && (
-            <span className="absolute -bottom-0.5 -right-0.5 grid size-8 place-items-center rounded-full bg-white text-ink shadow-[0_2px_8px_rgb(4_12_40/0.35)]">
+            <span className="absolute -bottom-0.5 -right-0.5 grid size-8 place-items-center rounded-full bg-white text-ink shadow-[0_2px_8px_rgb(40_4_32/0.35)]">
               <IoPlay size={15} className="translate-x-px" aria-hidden />
             </span>
           )}
@@ -173,7 +173,7 @@ export default function IntroPlayer() {
               aria-label="Close intro video"
               className="press pointer-events-auto absolute -left-3 -top-3 grid size-11 cursor-pointer place-items-center text-white"
             >
-              <span className="grid size-6 place-items-center rounded-full bg-[#1b2745]/90 shadow-[0_0_0_1px_rgb(255_255_255/0.35)]">
+              <span className="grid size-6 place-items-center rounded-full bg-[#2c1526]/90 shadow-[0_0_0_1px_rgb(255_255_255/0.35)]">
                 <IoClose size={16} aria-hidden />
               </span>
             </button>
@@ -182,7 +182,7 @@ export default function IntroPlayer() {
       </div>
 
       {open && caption && (
-        <p className="live-caption rounded-[20px] bg-[#0d1730]/95 px-4 py-2.5 text-[15px] font-medium leading-5 text-white">
+        <p className="live-caption rounded-[20px] bg-[#25101f]/95 px-4 py-2.5 text-[15px] font-medium leading-5 text-white">
           {caption}
         </p>
       )}
