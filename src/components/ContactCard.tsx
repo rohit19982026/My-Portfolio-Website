@@ -1,4 +1,4 @@
-import { EMAIL, PHONE } from "@/lib/content";
+import { EMAIL, PHONE, PHONE_URL } from "@/lib/content";
 
 /** Written out so it can be copied, for visitors without a mail app set up. */
 export default function ContactCard() {
@@ -7,7 +7,7 @@ export default function ContactCard() {
       <a className="inline-flex min-h-11 items-center hover:text-on" href={`mailto:${EMAIL}`}>
         {EMAIL}
       </a>
-      <a className="inline-flex min-h-11 items-center hover:text-on" href={`tel:${PHONE.replaceAll(" ", "")}`}>
+      <a className="inline-flex min-h-11 items-center hover:text-on" href={PHONE_URL}>
         {PHONE}
       </a>
       <span className="inline-flex min-h-11 items-center">Kolkata, India</span>

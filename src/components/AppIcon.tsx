@@ -1,5 +1,5 @@
 import { FaLinkedinIn } from "react-icons/fa6";
-import { IoDocumentText, IoMail } from "react-icons/io5";
+import { IoCall, IoDocumentText, IoMail } from "react-icons/io5";
 
 /** How each logo sits on its tile. The files are in public/icons, credits in the README there. */
 const tiles = {
@@ -18,6 +18,7 @@ const tiles = {
 /** Single-colour icons, from react-icons (Font Awesome and Ionicons). */
 const glyphs = {
   linkedin: { tile: "bg-linear-to-b from-[#1b7ddb] to-[#0a5cb0] text-white", Glyph: FaLinkedinIn },
+  call: { tile: "bg-linear-to-b from-[#6ff27d] to-[#0fc22f] text-white", Glyph: IoCall },
   mail: { tile: "bg-linear-to-b from-[#3fc3ff] to-[#1476f2] text-white", Glyph: IoMail },
   resume: { tile: "bg-linear-to-b from-white to-[#e6eaf1] text-[#e5482f]", Glyph: IoDocumentText },
 };

@@ -52,8 +52,8 @@
   --playing: 1.32;
   /* How much scrolling it takes to get there. */
   --travel: 260px;
-  --dock-w: 240px;
-  --dock-h: 72px;
+  --dock-w: 248px;
+  --dock-h: 64px;
   /* Clear space at the end of a page, so the corner video never hides the last line. */
   --tail: calc(var(--floor) + max(var(--dock-h), var(--cam) * var(--small) * var(--playing)) + 20px);
 }
@@ -344,14 +344,19 @@ button {
   height: calc(100% * var(--playing));
 }
 
-/* Narrow phones: a smaller dock, so the video still fits beside it. */
+/* Narrow phones: a smaller video while it plays, then a smaller dock, so both fit side by side. */
+@media (max-width: 379px) {
+  :root {
+    --playing: 1.1;
+  }
+}
 @media (max-width: 347px) {
   :root {
-    --dock-w: 208px;
+    --dock-w: 214px;
   }
   .dock .app-icon {
-    width: 42px !important;
-    height: 42px !important;
+    width: 33px !important;
+    height: 33px !important;
   }
 }
 

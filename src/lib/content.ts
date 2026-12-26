@@ -1,6 +1,7 @@
 export const NAME = "Rohit Kumar Singh";
 export const EMAIL = "singhrohit.25119@gmail.com";
 export const PHONE = "+91 89677 25119";
+export const PHONE_URL = `tel:${PHONE.replaceAll(" ", "")}`;
 
 export const RESUME_PATH = "/resume/Rohit-Kumar-Singh-Resume.pdf";
 export const RESUME_FILENAME = "Rohit-Kumar-Singh-Resume.pdf";

@@ -69,8 +69,8 @@ export default function Home() {
               Resume
             </a>
           </div>
-          <nav aria-label="Contact links" className="mx-auto mt-6 hidden max-w-[232px] lg:block">
-            <LinkIcons size={46} />
+          <nav aria-label="Contact links" className="mx-auto mt-6 hidden max-w-[258px] lg:block">
+            <LinkIcons size={42} />
           </nav>
         </div>
       </header>

@@ -187,8 +187,8 @@ export default function IntroPlayer() {
         </p>
       )}
 
-      <nav aria-label="Contact links" className="dock glass glass-clear dock-glass fixed! rounded-[28px] p-3">
-        <LinkIcons size={48} />
+      <nav aria-label="Contact links" className="dock glass glass-clear dock-glass fixed! rounded-[26px] p-[9px]">
+        <LinkIcons size={40} />
       </nav>
     </div>
   );
