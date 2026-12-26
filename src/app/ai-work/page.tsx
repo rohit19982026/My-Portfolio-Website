@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { IoArrowForward, IoChevronBack } from "react-icons/io5";
 import AppIcon from "@/components/AppIcon";
+import Arrive from "@/components/Arrive";
 import ContactCard from "@/components/ContactCard";
 import { agents, dashboards } from "@/lib/content";
 
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function AiWork() {
   return (
     <div className="mx-auto w-full max-w-[560px] px-4 pb-[var(--tail)] pt-[calc(12px+env(safe-area-inset-top))] sm:max-w-[880px] lg:px-8 lg:pb-28 lg:pt-8">
+      <Arrive />
       <Link
         href="/"
         aria-label="Back to the home page"
@@ -31,7 +33,7 @@ export default function AiWork() {
       </header>
 
       <div className="grid gap-2.5 sm:grid-cols-2 lg:gap-3.5">
-        <section aria-labelledby="billing" className="widget bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(var(--shade)/0.5)] sm:col-span-2 lg:p-5">
+        <section aria-labelledby="billing" className="widget tile-white p-4 text-ink sm:col-span-2 lg:p-5">
           <h2 id="billing" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">
             Month-end billing review
           </h2>
@@ -44,13 +46,13 @@ export default function AiWork() {
               <dt className="text-[15px] leading-5 text-ink-2">
                 By hand, <span className="font-semibold text-ink">10 hours</span>
               </dt>
-              <dd className="mt-1.5 h-3.5 rounded-full bg-ink/20" aria-hidden />
+              <dd className="bar mt-1.5 h-3.5 rounded-full bg-ink/20" aria-hidden />
             </div>
             <div>
               <dt className="text-[15px] leading-5 text-ink-2">
                 With the agent, <span className="font-semibold text-ink">under 30 minutes</span>
               </dt>
-              <dd className="mt-1.5 h-3.5 w-[5%] rounded-full bg-green" aria-hidden />
+              <dd className="bar mt-1.5 h-3.5 w-[5%] rounded-full bg-green" aria-hidden />
             </div>
           </dl>
         </section>
@@ -69,7 +71,7 @@ export default function AiWork() {
           </section>
         ))}
 
-        <section aria-labelledby="dashboards" className="widget bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(var(--shade)/0.5)] sm:col-span-2 lg:p-5">
+        <section aria-labelledby="dashboards" className="widget tile-white p-4 text-ink sm:col-span-2 lg:p-5">
           <h2 id="dashboards" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">
             Dashboards you can open
           </h2>
@@ -103,7 +105,7 @@ export default function AiWork() {
 
         <section
           aria-labelledby="store"
-          className="widget bg-linear-to-b from-[#2c2c30] to-[#111113] p-4 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_32px_-12px_rgb(var(--shade)/0.6)] sm:col-span-2 lg:p-5"
+          className="widget tile-dark p-4 text-white sm:col-span-2 lg:p-5"
         >
           <div className="flex gap-2.5">
             <AppIcon name="claude-code" size={40} />
