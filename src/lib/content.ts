@@ -12,28 +12,22 @@ export const INTRO_VIDEO = "/video/intro.mp4";
 export const INTRO_CAPTIONS = "/video/intro.vtt";
 
 // Every fact below comes from the resume in public/resume. Update both together.
-export const jobs = [
-  {
-    company: "phData",
-    role: "Project Manager",
-    dates: "Dec 2022 to now",
-    place: "Remote",
-    results: [
-      { lead: "4 to 5 client projects at once,", rest: "$500K to $2M each, with teams of 12 to 15 engineers" },
-      { lead: "95% of milestones on schedule", rest: "across Snowflake and AWS programs" },
-      { lead: "3 enterprise clients stayed on", rest: "and signed $750K+ of further work" },
-    ],
+export const phData = {
+  title: "Project Manager, phData",
+  when: "Dec 2022 to now, remote",
+  scope: {
+    lead: "4 to 5 client projects at once",
+    rest: "$500K to $2M each, with teams of 12 to 15 engineers",
   },
-  {
-    company: "British Telecom",
-    role: "Change Manager",
-    dates: "Aug 2020 to Nov 2022",
-    place: "Kolkata",
-    results: [
-      { lead: "50+ changes a year", rest: "to live networks and servers, with no service disruption" },
-    ],
-  },
-];
+  onTime: { percent: 95, rest: "of milestones on schedule, on Snowflake and AWS programs" },
+  renewed: { lead: "$750K+", rest: "of further work, signed by 3 enterprise clients who stayed on" },
+};
+
+export const bt = {
+  title: "Change Manager, British Telecom",
+  when: "Aug 2020 to Nov 2022, Kolkata",
+  scope: { lead: "50+ changes a year", rest: "to live networks and servers, with no service disruption" },
+};
 
 export const certificates: { name: string; from: string; href?: string }[] = [
   {

@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
+import IntroPlayer from "@/components/IntroPlayer";
 import "./globals.css";
 
-const instrument = Instrument_Sans({
-  variable: "--font-instrument",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  axes: ["wdth"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -17,7 +18,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f1f2ee",
+  themeColor: "#0e1a34",
 };
 
 export const metadata: Metadata = {
@@ -30,8 +31,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${instrument.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} h-full`}>
       <body className="flex min-h-full flex-col">
+        <div className="wallpaper" aria-hidden />
+        <IntroPlayer />
         <main className="flex flex-1 flex-col">{children}</main>
       </body>
     </html>

@@ -31,6 +31,8 @@ Film it upright, with the face in the upper middle. The page shows a 4:5 part of
 ffmpeg -i recording.mov -vf "scale=720:-2,crop=720:900:0:(ih-900)/3" -c:v libx264 -crf 23 -maxrate 1200k -bufsize 2400k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart public/video/intro.mp4
 ```
 
+The video shrinks into the corner as the page scrolls and keeps playing on the next page. Its sizes and movement are in `src/app/globals.css` under "Travelling video".
+
 The browser only downloads it when someone presses play. The words and numbers on both pages are in `src/lib/content.ts`.
 
 ## Learn More

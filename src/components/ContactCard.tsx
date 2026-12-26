@@ -1,9 +1,9 @@
 import { EMAIL, PHONE } from "@/lib/content";
 
 /** Written out so it can be copied, for visitors without a mail app set up. */
-export default function ContactLine() {
+export default function ContactCard() {
   return (
-    <footer className="flex flex-wrap justify-center gap-x-6 px-4 py-6 text-sm text-ink-2">
+    <footer className="card flex flex-wrap gap-x-6 px-5 py-2 text-[15px] text-ink-2">
       <a className="inline-flex min-h-11 items-center hover:text-ink" href={`mailto:${EMAIL}`}>
         {EMAIL}
       </a>
