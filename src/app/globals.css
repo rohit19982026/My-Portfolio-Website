@@ -124,7 +124,7 @@ button {
    above, so the rim is brightest along the top and again along the bottom. */
 .glass {
   position: relative;
-  background: linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 45%), rgb(var(--tint) / 0.56);
+  background: linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 45%), rgb(var(--tint) / 0.66);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   box-shadow:
