@@ -21,6 +21,13 @@ export const welcome = {
   text: "Hi, thanks for visiting! Resumes can be a long read, so I put the good parts here. It takes about 2 minutes.",
 };
 
+// One sentence, split over the title and the line under it. Each part is backed by a
+// tile below: $750K+ in repeat work, 50+ changes with no disruption, 25 to 30 hours back.
+export const help = {
+  title: "I can help you",
+  text: "keep clients, go live without outages, and save your team hours with AI.",
+};
+
 // Facts come from the resume in public/resume, so update both together. Two are
 // from Rohit and not in it yet: the hours given back, and the early BT promotion.
 export const phData = {

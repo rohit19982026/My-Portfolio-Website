@@ -9,11 +9,14 @@ import {
   IoRibbon,
   IoRocket,
   IoServer,
+  IoShieldCheckmark,
+  IoTime,
   IoTrendingUp,
   IoTrophy,
 } from "react-icons/io5";
 import Link from "next/link";
 import AppIcon from "@/components/AppIcon";
+import Arrive from "@/components/Arrive";
 import ContactCard from "@/components/ContactCard";
 import LinkIcons from "@/components/LinkIcons";
 import PlayButton from "@/components/PlayButton";
@@ -23,6 +26,7 @@ import {
   bt,
   certificates,
   claudeCertificate,
+  help,
   hoursBack,
   human,
   INTRO_READY,
@@ -44,12 +48,20 @@ const btPoints: Point[] = [
   { Icon: IoRocket, tile: "[background:var(--i2)]", ...bt.points.promoted },
 ];
 
+// In the order the sentence names them: clients, going live, hours.
+const helpIcons = [
+  { Icon: IoPeople, tile: "[background:var(--i2)]" },
+  { Icon: IoShieldCheckmark, tile: "[background:var(--i1)]" },
+  { Icon: IoTime, tile: "[background:var(--i3)]", className: "clock" },
+];
+
 const WORKING_DAYS = Array.from({ length: 20 }, (_, day) => day);
 
 export default function Home() {
   return (
     <div className="mx-auto w-full max-w-[520px] px-4 pb-[var(--tail)] lg:grid lg:max-w-[1060px] lg:grid-cols-[var(--panel-w)_1fr] lg:items-start lg:gap-5 lg:px-8 lg:py-[var(--panel-top)]">
       <Welcome />
+      <Arrive />
       {/* The space at the top is held open for the video, which is drawn by IntroPlayer. */}
       <header className="px-1 pb-6 pt-[calc(var(--cam-top)+var(--cam)+16px)] text-center lg:sticky lg:top-[var(--panel-top)] lg:rounded-[32px] lg:p-7 lg:pt-[calc(var(--cam)+52px)] lg:before:pointer-events-none">
         <div className="glass absolute! inset-0 hidden rounded-[32px] lg:block" aria-hidden />
@@ -84,7 +96,7 @@ export default function Home() {
           href={claudeCertificate.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="press widget col-span-2 flex items-center gap-3.5 tile-cert p-3.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:gap-4 lg:p-5"
+          className="press widget shine col-span-2 flex items-center gap-3.5 tile-cert p-3.5 lg:gap-4 lg:p-5"
         >
           <AppIcon name="claude" size={54} decorative />
           <span className="min-w-0 flex-1">
@@ -100,9 +112,25 @@ export default function Home() {
           <IoChevronForward size={18} className="shrink-0" aria-hidden />
         </a>
 
+        <section aria-labelledby="help" className="widget glass shine col-span-2 p-4 lg:p-5">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="help" className="text-[22px] font-bold leading-7 tracking-[-0.03em] lg:text-[24px]">
+              {help.title}
+            </h2>
+            <div className="flex gap-2" aria-hidden>
+              {helpIcons.map(({ Icon, tile, className }) => (
+                <span key={tile} className={`app-icon size-[34px] text-white ${tile}`}>
+                  <Icon size={20} className={className} />
+                </span>
+              ))}
+            </div>
+          </div>
+          <p className="mt-1.5 text-[16px] leading-[22px] lg:text-[17px]">{help.text}</p>
+        </section>
+
         <section
           aria-labelledby="phdata"
-          className="widget col-span-2 bg-white p-4 text-ink shadow-[0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5"
+          className="widget col-span-2 tile-white p-4 text-ink lg:p-5"
         >
           <div className="flex items-center gap-2.5">
             <AppIcon name="phdata" size={42} decorative />
@@ -131,11 +159,11 @@ export default function Home() {
           </ul>
         </section>
 
-        <div className="widget flex flex-col gap-3 tile-hours p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5">
+        <div className="widget flex flex-col gap-3 tile-hours p-4 lg:p-5">
           {/* A month of working days. The 3 lit ones are the time given back. */}
           <div className="grid w-fit grid-cols-10 gap-1" aria-hidden>
             {WORKING_DAYS.map((day) => (
-              <span key={day} className={`size-2.5 rounded-[3px] ${day < 3 ? "bg-[var(--hours-note)]" : "bg-current opacity-20"}`} />
+              <span key={day} className={`size-2.5 rounded-[3px] ${day < 3 ? "day bg-[var(--hours-note)]" : "bg-current opacity-20"}`} />
             ))}
           </div>
           <p className="flex-1 text-[15px] leading-5">
@@ -147,7 +175,7 @@ export default function Home() {
           </p>
           <p className="text-[15px] font-semibold leading-5 text-[var(--hours-note)]">{hoursBack.saved}</p>
         </div>
-        <div className="widget flex flex-col gap-3 tile-people p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5">
+        <div className="widget flex flex-col gap-3 tile-people p-4 lg:p-5">
           {/* People, negotiation, an outside view. */}
           <div className="flex h-6 items-center gap-2.5" aria-hidden>
             <IoPeople size={26} />
@@ -163,7 +191,7 @@ export default function Home() {
 
         <section
           aria-labelledby="ai"
-          className="widget col-span-2 bg-linear-to-b from-[#2c2c30] to-[#111113] p-4 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_32px_-12px_rgb(var(--shade)/0.6)] lg:p-5"
+          className="widget tile-dark col-span-2 p-4 text-white lg:p-5"
         >
           <div className="flex gap-2">
             <AppIcon name="claude" size={40} />
@@ -214,7 +242,7 @@ export default function Home() {
               return (
                 <li key={c.name}>
                   {c.href ? (
-                    <a href={c.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3.5 py-3">
+                    <a href={c.href} target="_blank" rel="noopener noreferrer" className="press flex items-center gap-3.5 py-3">
                       {text}
                       <IoChevronForward size={18} className="shrink-0 text-on/60" aria-hidden />
                     </a>
