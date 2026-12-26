@@ -1,7 +1,7 @@
 "use client";
 
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { Pause, Play, Volume2, VolumeX, X } from "lucide-react";
+import { useEffect, useId, useImperativeHandle, useRef, useState, type Ref } from "react";
 
 /*
  * The 92-second explainer under the hero photo. Made in video/explainer (see
@@ -11,34 +11,44 @@ import { useEffect, useId, useRef, useState } from "react";
  * with captions. "Play with sound" starts it again from the top. It stops when
  * it leaves the screen or when the visitor pauses it, and it never starts by
  * itself for reduced motion or data saver. Phones get their own 4:5 cut with
- * bigger type. The hero has a desktop and a phone layout, so this is on the
- * page twice; the hidden one never comes into view, so it never loads.
+ * bigger type.
+ *
+ * Once it plays with sound, scrolling on doesn't stop it: it docks in the
+ * bottom left corner, so people can watch while they look at the resume.
  */
 const WIDE = "(min-width: 640px)";
 
-export default function ExplainerVideo() {
+export type ExplainerHandle = { playWithSound: () => void };
+
+export default function ExplainerVideo({ ref: handle }: { ref?: Ref<ExplainerHandle> }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const textId = useId();
   const stoppedByVisitor = useRef(false);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [time, setTime] = useState(0);
+  const [docked, setDocked] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
-    if (!video) return;
+    if (!video || !frame.current) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) video.pause();
-        else if (!stoppedByVisitor.current && !reduced.matches && !saveData) video.play().catch(() => {});
+        const listening = !video.muted && !video.paused;
+        setDocked(!entry.isIntersecting && listening);
+        if (!entry.isIntersecting) {
+          if (!listening) video.pause();
+        } else if (!stoppedByVisitor.current && !reduced.matches && !saveData) video.play().catch(() => {});
       },
       { threshold: 0.35 },
     );
-    io.observe(video);
+    // the frame keeps its place on the page while the video is docked
+    io.observe(frame.current);
 
     // the browser picks a <source> once, so ask again if a tablet is turned
     const wide = window.matchMedia(WIDE);
@@ -79,43 +89,73 @@ export default function ExplainerVideo() {
     stoppedByVisitor.current = false;
     video.play().catch(() => {});
   };
+  useImperativeHandle(handle, () => ({ playWithSound }));
+
+  const closeDock = () => {
+    stoppedByVisitor.current = true;
+    ref.current?.pause();
+    setDocked(false);
+  };
 
   return (
-    <figure>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-[#0d0d0f] ring-1 ring-fg/10 sm:aspect-video sm:rounded-[1.75rem]">
-        <picture>
-          <source media={WIDE} srcSet="/video/explainer-wide.webp" />
-          <img
-            src="/video/explainer-tall.webp"
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </picture>
-        <video
-          ref={ref}
-          muted
-          loop={muted}
-          playsInline
-          preload="none"
-          aria-label="Explainer video: what Rohit does when a project runs late, and where he has done it"
-          aria-describedby={textId}
-          onClick={togglePlay}
-          onPlaying={() => {
-            setStarted(true);
-            setPlaying(true);
-          }}
-          onPause={() => setPlaying(false)}
-          onEnded={() => (stoppedByVisitor.current = true)}
-          onTimeUpdate={(e) => setTime(e.currentTarget.currentTime / (e.currentTarget.duration || 1))}
-          className="absolute inset-0 h-full w-full cursor-pointer object-cover"
-          style={{ opacity: started ? 1 : 0 }}
+    <figure id="intro">
+      <div ref={frame} className="aspect-[4/5] rounded-[1.25rem] bg-[#0d0d0f] sm:aspect-video sm:rounded-[1.75rem]">
+        <div
+          className={`overflow-hidden bg-[#0d0d0f] ring-1 ring-fg/10 ${
+            docked
+              ? "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] aspect-[4/5] w-36 rounded-2xl shadow-[0_18px_40px_-12px_rgba(8,12,40,0.6)] sm:aspect-video sm:w-80"
+              : "relative h-full w-full rounded-[inherit]"
+          }`}
         >
-          <source media={WIDE} src="/video/explainer-wide.mp4" type="video/mp4" />
-          <source src="/video/explainer-tall.mp4" type="video/mp4" />
-        </video>
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-white/25">
-          <div className="h-full origin-left bg-lime" style={{ transform: `scaleX(${time})` }} />
+          <picture>
+            <source media={WIDE} srcSet="/video/explainer-wide.webp" />
+            <img
+              src="/video/explainer-tall.webp"
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </picture>
+          <video
+            ref={ref}
+            muted
+            loop={muted}
+            playsInline
+            preload="none"
+            aria-label="Explainer video: what Rohit does when a project runs late, and where he has done it"
+            aria-describedby={textId}
+            onClick={togglePlay}
+            onPlaying={() => {
+              setStarted(true);
+              setPlaying(true);
+            }}
+            onPause={() => setPlaying(false)}
+            onEnded={() => {
+              stoppedByVisitor.current = true;
+              setDocked(false);
+            }}
+            onTimeUpdate={(e) => setTime(e.currentTarget.currentTime / (e.currentTarget.duration || 1))}
+            className="absolute inset-0 h-full w-full cursor-pointer object-cover"
+            style={{ opacity: started ? 1 : 0 }}
+          >
+            <source media={WIDE} src="/video/explainer-wide.mp4" type="video/mp4" />
+            <source src="/video/explainer-tall.mp4" type="video/mp4" />
+          </video>
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-white/25">
+            <div className="h-full origin-left bg-lime" style={{ transform: `scaleX(${time})` }} />
+          </div>
+          {docked && (
+            <button
+              type="button"
+              onClick={closeDock}
+              aria-label="Stop and close the video"
+              className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center"
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white">
+                <X size={16} aria-hidden />
+              </span>
+            </button>
+          )}
         </div>
       </div>
 

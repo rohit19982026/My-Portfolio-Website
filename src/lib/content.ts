@@ -1,11 +1,14 @@
 export const navLinks = [
-  { label: "Dashboards", href: "#pm-demo" },
-  { label: "Resume", href: "#resume" },
-  { label: "Experience", href: "#experience" },
-  { label: "Credentials", href: "#credentials" },
-  { label: "Tools", href: "#stack" },
+  { label: "Intro", href: "#intro" },
+  { label: "AI projects", href: "#pm-demo" },
+  { label: "Resume & GitHub", href: "#resume" },
   { label: "Contact", href: "#contact" },
 ];
+
+export const RESUME_PATH = "/resume/Rohit-Kumar-Singh-Resume.pdf";
+export const RESUME_FILENAME = "Rohit-Kumar-Singh-Resume.pdf";
+export const GITHUB_URL = "https://github.com/rohit19982026?tab=repositories";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/rohit-kumar-singh-a61746156/";
 
 export const skillMarqueeItems = [
   "SNOWFLAKE",

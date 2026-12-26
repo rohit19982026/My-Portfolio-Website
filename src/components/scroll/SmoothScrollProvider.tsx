@@ -26,7 +26,7 @@ function LenisBridge() {
 /** Smooth wheel scrolling for pointer devices. Touch keeps the browser's own
  *  momentum scrolling (Lenis' default), which is what a phone user expects. */
 export default function SmoothScrollProvider({ children }: { children: ReactNode }) {
-  // In-page links ("/#experience") land with the section heading just below
+  // In-page links ("/#resume") land with the section heading just below
   // the sticky header, glide there, and keep the URL hash in sync. Links to
   // other pages, new tabs and modified clicks are left alone.
   useEffect(() => {

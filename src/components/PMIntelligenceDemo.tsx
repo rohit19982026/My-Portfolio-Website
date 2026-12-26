@@ -106,7 +106,7 @@ export default function PMIntelligenceDemo() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* ---- heading ---- */}
         <SectionHeading
-          eyebrow="LIVE DEMO"
+          eyebrow="AI PROJECTS, LIVE DEMO"
           segments={[
             { text: "Try the dashboards", style: "fill" },
             { text: "I run projects with.", style: "lime" },

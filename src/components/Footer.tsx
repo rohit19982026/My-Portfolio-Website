@@ -1,6 +1,7 @@
 "use client";
 
 import SectionHeading from "./ui/SectionHeading";
+import { GITHUB_URL, LINKEDIN_URL } from "@/lib/content";
 import { scrollToTop } from "@/lib/scrollTo";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,8 +9,6 @@ import { ArrowRight, ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 
 const EMAIL = "mailto:singhrohit.25119@gmail.com";
 const PHONE = "tel:+918967725119";
-const LINKEDIN = "https://www.linkedin.com/in/rohit-kumar-singh-a61746156/";
-const GITHUB = "https://github.com/rohit19982026?tab=repositories";
 
 const INK = "#0d0d1f";
 const MUTED = "#6b6880";
@@ -118,8 +117,8 @@ export default function Footer() {
             </p>
             <div className="mt-5 flex items-center gap-5">
               {[
-                { href: LINKEDIN, label: "LinkedIn profile (opens in a new tab)", src: "/footer/icon-linkedin.png" },
-                { href: GITHUB, label: "GitHub repositories (opens in a new tab)", src: "/footer/icon-github.png" },
+                { href: LINKEDIN_URL, label: "LinkedIn profile (opens in a new tab)", src: "/footer/icon-linkedin.png" },
+                { href: GITHUB_URL, label: "GitHub repositories (opens in a new tab)", src: "/footer/icon-github.png" },
               ].map((l) => (
                 <a
                   key={l.src}

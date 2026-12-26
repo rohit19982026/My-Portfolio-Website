@@ -1,15 +1,15 @@
 import Hero from "@/components/Hero";
 import Marquee from "@/components/ui/Marquee";
-import Experience from "@/components/Experience";
-import Credentials from "@/components/Credentials";
 import PMIntelligenceDemo from "@/components/PMIntelligenceDemo";
-import DeliveryExposure from "@/components/DeliveryExposure";
 import Resume from "@/components/Resume";
 import Footer from "@/components/Footer";
 import { skillMarqueeItems } from "@/lib/content";
 
-// The case studies and the "small agents" (tools built) sections are switched
-// off for now. Their components stay in the repo (CaseStudies, ToolsBuilt).
+// A video resume: intro video, AI projects, resume and GitHub, contact. Short
+// enough to watch and scan in under four minutes, so think twice before adding
+// a section. The case studies and the "small agents" (tools built) sections
+// are switched off for now; their components stay in the repo (CaseStudies,
+// ToolsBuilt).
 export default function Home() {
   return (
     <>
@@ -17,9 +17,6 @@ export default function Home() {
       <Marquee items={skillMarqueeItems} variant="lime" tilt />
       <PMIntelligenceDemo />
       <Resume />
-      <Experience />
-      <Credentials />
-      <DeliveryExposure />
       <Footer />
     </>
   );

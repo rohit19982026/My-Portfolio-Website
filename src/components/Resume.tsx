@@ -8,10 +8,8 @@ import SectionHeading from "./ui/SectionHeading";
 import GithubMark from "./icons/GithubMark";
 import ResumePreview from "./ResumePreview";
 import GitHubPreview from "./GitHubPreview";
+import { GITHUB_URL, RESUME_FILENAME, RESUME_PATH } from "@/lib/content";
 
-const RESUME_PATH = "/resume/Rohit-Kumar-Singh-Resume.pdf";
-const RESUME_FILENAME = "Rohit-Kumar-Singh-Resume.pdf";
-const GITHUB_URL = "https://github.com/rohit19982026?tab=repositories";
 
 // The two cards are a fixed light "paper" design in both themes, built from
 // the supplied reference: the illustrations are cropped from it
@@ -169,7 +167,7 @@ export default function Resume() {
     <section id="resume" data-flow="sheet" className="relative overflow-hidden py-14 bg-surface border-t-2 border-fg/10 sm:py-24">
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         <SectionHeading
-          eyebrow="01 / RESUME & GITHUB"
+          eyebrow="RESUME & GITHUB"
           segments={[
             { text: "Resume", style: "fill" },
             { text: "and GitHub.", style: "lime" },
