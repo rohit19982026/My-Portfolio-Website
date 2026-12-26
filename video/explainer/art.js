@@ -229,6 +229,64 @@ export function dev() {
   return { el, pose };
 }
 
+/* ---------- Sales: wants more, and has a good reason ---------- */
+export function sales() {
+  const id = `sl${uid++}`;
+  const c = { skin: "#f3c39b", skinSh: "#dd9a78", skinLine: "#b4664d", irisDark: "#12291f" };
+  const face = "M168 240 C165 324 178 380 213 425 C240 461 276 487 300 489 C324 487 360 461 387 425 C422 380 435 324 432 240 C430 122 170 122 168 240Z";
+  const el = svg(`<defs>
+    <linearGradient id="${id}iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a2b"/><stop offset=".6" stop-color="#2f8a5c"/><stop offset="1" stop-color="#b6f08a"/></linearGradient>
+    <linearGradient id="${id}hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4472f"/><stop offset="1" stop-color="#8e2a2c"/></linearGradient>
+    <clipPath id="${id}face"><path d="${face}"/></clipPath>
+    <clipPath id="${id}body"><path d="M206 606 C150 622 78 646 48 720 C26 780 16 850 12 960 H588 C584 850 574 780 552 720 C522 646 450 622 394 606 L300 760Z"/></clipPath></defs>
+  <g data-k="all">
+    <path data-k="hairback" d="M300 66 C140 60 104 180 112 300 C116 372 112 420 96 462 C140 480 190 474 214 452 H386 C410 474 460 480 504 462 C488 420 484 372 488 300 C496 180 460 60 300 66Z" fill="#74202a" stroke="${LINE}" stroke-width="6" stroke-linejoin="round"/>
+    <g data-k="body">
+      <path d="M254 440 V570 C254 606 230 616 214 622 L300 720 L386 622 C370 616 346 606 346 570 V440Z" fill="${c.skin}" stroke="${LINE}" stroke-width="5"/>
+      <path d="M255 462 C280 506 322 508 345 464 V530 C316 560 280 552 255 520Z" fill="${c.skinSh}"/>
+      <path d="M206 606 C150 622 78 646 48 720 C26 780 16 850 12 960 H588 C584 850 574 780 552 720 C522 646 450 622 394 606 L300 760Z" fill="#17a398" stroke="${LINE}" stroke-width="6" stroke-linejoin="round"/>
+      <g clip-path="url(#${id}body)"><path d="M12 960 C16 850 26 780 48 720 C60 690 80 668 104 654 C92 740 100 860 120 960Z M588 960 C584 850 574 780 552 720 C544 700 530 684 514 672 C500 760 470 860 420 960Z" fill="#0d7a75"/></g>
+      <path d="M222 622 L300 730 L378 622 L396 640 L326 960 H274 L204 640Z" fill="#ff7a5c" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M218 616 C246 660 276 690 300 700 C324 690 354 660 382 616 L346 596 C340 640 322 662 300 668 C278 662 260 640 254 596Z" fill="${c.skin}"/>
+      <path d="M206 604 L166 632 L146 712 L194 720 L172 748 L278 958 L286 900 C262 800 240 700 214 622Z M394 604 L434 632 L454 712 L406 720 L428 748 L322 958 L314 900 C338 800 360 700 386 622Z" fill="#3cc4b6" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+    <g data-k="head">
+      <path d="${face}" fill="${c.skin}" stroke="${LINE}" stroke-width="5"/>
+      <g clip-path="url(#${id}face)"><path d="M150 130 H450 V262 C420 292 392 262 366 280 C336 298 306 262 276 284 C250 300 226 276 206 300 C190 320 184 340 180 366 L150 300Z" fill="${c.skinSh}" opacity=".6"/>
+        <path d="M432 240 C436 336 416 396 376 438 C346 470 322 487 300 489 C356 480 422 434 446 354Z" fill="${c.skinSh}" opacity=".55"/></g>
+      <g data-k="face">
+        <g><ellipse cx="206" cy="400" rx="27" ry="13" fill="#ff6b6b" opacity=".36"/><ellipse cx="394" cy="400" rx="27" ry="13" fill="#ff6b6b" opacity=".36"/></g>
+        ${eyeMarkup(id, "l", c)}${eyeMarkup(id, "r", c)}
+        <path d="M303 388 L296 403 L305 405" fill="none" stroke="${c.skinLine}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        ${mouthMarkup(id)}
+      </g>
+      <g data-k="bangs">
+        <path d="M352 74 C214 40 118 122 122 262 C122 330 118 372 108 430 C142 422 164 396 170 352 C176 312 196 272 236 244 C288 208 340 190 366 140 C376 196 404 232 424 262 C434 296 434 326 440 356 C446 396 462 422 492 430 C482 372 480 330 478 262 C480 150 440 86 352 74Z" fill="url(#${id}hair)" stroke="${LINE}" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M156 214 C170 166 214 132 268 122 L254 144 L292 122 C314 118 328 118 342 120 C322 150 278 170 238 188 C204 204 176 224 156 250Z" fill="#f08a5a" opacity=".6"/>
+        <path d="M366 140 C364 116 358 96 350 80 M400 150 C424 172 440 206 446 250" stroke="#5e1720" stroke-width="4" fill="none" opacity=".6"/>
+      </g>
+      <g data-k="brows" fill="#5e1720"><path data-k="brow-l"/><path data-k="brow-r"/></g>
+      <g fill="#fff" stroke="${LINE}" stroke-width="4"><circle cx="158" cy="402" r="11"/><circle cx="442" cy="402" r="11"/></g>
+    </g>
+  </g>`, "0 0 600 960", "char");
+  const q = (k) => el.querySelector(`[data-k="${k}"]`);
+  const eyes = ["l", "r"].map((s) => Object.assign(el.querySelector(`[data-eye="${s}"]`), { brow: q(`brow-${s}`) }));
+  function pose(p = {}) {
+    const t = p.t ?? 0, turn = p.turn ?? 0, nod = p.nod ?? 0, breath = Math.sin(t * 2) * 2;
+    q("body").setAttribute("transform", `translate(0 ${breath - 52})`);
+    q("head").setAttribute("transform", `translate(${turn * 6} ${breath * 1.4 + nod * 8}) rotate(${p.tiltHead ?? 0} 300 520)`);
+    q("hairback").setAttribute("transform", `translate(${-turn * 9} ${breath * 1.2 + nod * 4}) rotate(${(p.tiltHead ?? 0) * 0.85} 300 520)`);
+    q("face").setAttribute("transform", `translate(${turn * 20} ${nod * 16})`);
+    q("brows").setAttribute("transform", `translate(${turn * 20} ${nod * 16})`);
+    q("bangs").setAttribute("transform", `translate(${turn * 9} ${nod * 5})`);
+    const e = { open: 1, ...p };
+    setEye(eyes[0], -1, 236, 342, e, 39); setEye(eyes[1], 1, 364, 342, e, 39);
+    setMouth(el, 300, 440, p);
+  }
+  pose();
+  return { el, pose };
+}
+
 /* ---------- Late: the delay, as a monster ---------- */
 export function late() {
   const id = `lt${uid++}`;

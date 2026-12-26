@@ -1,5 +1,6 @@
 // Draws the explainer video from index.html, frame by frame.
 //   node video/explainer/render.mjs stills DIR 1.2 4 ...   only these moments, to look at
+//   node video/explainer/render.mjs board DIR              the storyboard, one picture for each line
 //   node video/explainer/render.mjs SOUND.wav              both cuts, into public/video
 // Needs Playwright's Chromium, ffmpeg and the internet for the three typefaces.
 import { createRequire } from "node:module";
@@ -21,13 +22,13 @@ const server = createServer((q, r) => {
   r.setHeader("content-type", TYPE[path.extname(f)] ?? "application/octet-stream"); r.end(readFileSync(f));
 }).listen(0, "127.0.0.1");
 await new Promise((ok) => server.once("listening", ok));
-const base = `http://127.0.0.1:${server.address().port}/index.html`;
+const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 
-async function open(cut) {
+async function open(cut, file = "index.html") {
   const page = await browser.newPage({ viewport: cut === "tall" ? { width: 1080, height: 1350 } : { width: 1920, height: 1080 } });
   page.on("pageerror", (e) => { console.error(cut, e); process.exit(1); });
-  await page.goto(`${base}#${cut}`, { waitUntil: "load" });
+  await page.goto(`${base}/${file}#${cut}`, { waitUntil: "load" });
   await page.waitForSelector("[data-ready]", { state: "attached", timeout: 20000 });
   await page.evaluate(async () => {
     await Promise.all(['800 40px Inter', '400 40px Anton', '700 40px "Space Grotesk"', '500 40px "Space Grotesk"'].map((f) => document.fonts.load(f)));
@@ -46,6 +47,13 @@ if (mode === "stills") {
     const page = await open(cut);
     for (const t of times) writeFileSync(path.join(dir, `${cut}-${(+t).toFixed(2).padStart(5, "0")}.jpg`), await shoot(page, +t, 85));
   }));
+} else if (mode === "board") {
+  mkdirSync(dir, { recursive: true });
+  const page = await open("wide", "board.html"), n = await page.evaluate(() => window.board.frames.length);
+  for (let i = 0; i < n; i++) if (!times.length || times.includes(String(i + 1))) {
+    await page.evaluate(async (x) => { window.board.show(x); await Promise.all([...document.images].map((e) => e.decode())); }, i);
+    await page.screenshot({ path: path.join(dir, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 90 });
+  }
 } else {
   const out = path.join(repo, "public/video"); mkdirSync(out, { recursive: true });
   await Promise.all(["wide", "tall"].map((cut) => film(cut, mode, out)));

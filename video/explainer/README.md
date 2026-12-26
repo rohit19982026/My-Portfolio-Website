@@ -30,3 +30,7 @@ It needs ffmpeg, and Playwright with Chromium.
 - The photo is his real one, only cut out.
 
 The older 29-second cut is in `video/hook`.
+
+## Storyboard for the next version
+
+`storyboard.json` has the new lines, one per frame. `deal.js` holds the new scenes as stills. `node video/explainer/render.mjs board DIR` draws them. They are not in the film yet: `script.json`, the voice and the timing still belong to the current 92-second cut.
