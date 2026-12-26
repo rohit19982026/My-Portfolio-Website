@@ -22,23 +22,23 @@
 :root {
   /* Colours that change together with the wallpaper: text and glass on it, then the
      coloured tiles and the small icons in the achievement lists. */
-  --on: #1c1c1e;
-  --root: #c5d2f9;
-  --shade: 46 52 92;
+  --on: #2a1c10;
+  --root: #fedca8;
+  --shade: 110 60 10;
   --glass: linear-gradient(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.46) 50%, rgb(255 255 255 / 0.56));
-  --glass-solid: #f6f4f1;
+  --glass-solid: #fdf3e4;
   --halo: none;
-  --cert: linear-gradient(135deg, #ffe0c9, #ffb890);
+  --cert: linear-gradient(135deg, #ffffff, #ffe0c0);
   --cert-ink: #1c1c1e;
   --cert-mark: none;
   --hours: linear-gradient(135deg, #0c7a71, #085a61);
   --hours-ink: #fff;
   --hours-note: #ffe08a;
-  --people: linear-gradient(135deg, #e6dcff, #c6b4ff);
-  --people-ink: #1c1c1e;
-  --i1: linear-gradient(#7a6cf0, #5548d6);
+  --people: linear-gradient(135deg, #d5f4e8, #a3e2ce);
+  --people-ink: #2a1c10;
+  --i1: linear-gradient(#24b8a2, #0c8a7e);
   --i2: linear-gradient(#ff9a52, #e26a1f);
-  --i3: linear-gradient(#24b8a2, #0c8a7e);
+  --i3: linear-gradient(#6d8df0, #3f62d0);
   --i4: linear-gradient(#ffc64a, #de9612);
   --btn: #1c1c1e;
   --btn-ink: #ffffff;
