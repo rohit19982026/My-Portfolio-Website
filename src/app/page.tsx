@@ -1,6 +1,5 @@
 import {
   IoArrowForward,
-  IoCalendar,
   IoChatbubbles,
   IoChevronForward,
   IoDownloadOutline,
@@ -33,7 +32,6 @@ import {
 
 const phDataPoints: Point[] = [
   { Icon: IoTrendingUp, tile: "[background:var(--i1)]", ...phData.points.growth },
-  { Icon: IoCalendar, tile: "[background:var(--i2)]", ...phData.points.onTime },
   { Icon: IoReceipt, tile: "[background:var(--i3)]", ...phData.points.billing },
   { Icon: IoTrophy, tile: "[background:var(--i4)]", ...phData.points.award },
 ];
@@ -115,7 +113,7 @@ export default function Home() {
               <AppIcon name="aws" size={34} />
             </div>
           </div>
-          <Points items={phDataPoints} className="mt-4 space-y-3.5 lg:grid lg:grid-cols-2 lg:gap-x-6 lg:gap-y-4 lg:space-y-0" />
+          <Points items={phDataPoints} className="mt-4 space-y-3.5" />
         </section>
 
         <div className="widget flex flex-col gap-3 tile-hours p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_12px_32px_-12px_rgb(var(--shade)/0.5)] lg:p-5">

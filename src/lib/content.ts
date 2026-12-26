@@ -26,10 +26,6 @@ export const phData = {
       text: "Won $750K+ in repeat work",
       how: "from 3 Fortune 500 clients, by delivering their data migrations and earning their trust.",
     },
-    onTime: {
-      text: "Delivered 95% of milestones on time",
-      how: "by agreeing realistic dates and scope with clients.",
-    },
     billing: {
       text: "Cut billing review from 10 hours to under 30 minutes",
       how: "every month, by building an AI agent that runs 17 checks.",
