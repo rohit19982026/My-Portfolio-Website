@@ -2,25 +2,14 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="min-h-dvh flex flex-col items-center justify-center text-center px-6 bg-surface">
-      <div
-        className="mb-6 font-display text-8xl tracking-[0.02em]"
-        style={{ color: "transparent", WebkitTextStroke: "2px var(--color-accent)" }}
-      >
-        404
-      </div>
-      <h1 className="heading-display text-[clamp(1.6rem,5vw,2.25rem)] text-fg mb-3">
-        This page doesn&apos;t exist
-      </h1>
-      <p className="text-fg/65 mb-8 max-w-sm leading-relaxed">
-        The link may be out of date, or the page has been removed.
-      </p>
+    <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+      <h1 className="text-[34px] font-semibold leading-tight tracking-[-0.02em]">This page isn&apos;t here</h1>
+      <p className="mt-2 text-base text-ink-2">The link may be old, or the page has moved.</p>
       <Link
         href="/"
-        className="px-7 py-3 rounded-pill font-heading text-[12px] font-bold uppercase tracking-[0.12em] text-ink transition-all duration-200 hover:brightness-110"
-        style={{ background: "var(--color-lime)", boxShadow: "0 0 24px color-mix(in srgb, var(--color-lime) 30%, transparent)" }}
+        className="mt-6 inline-flex h-12 items-center rounded-xl bg-navy px-6 text-base font-medium text-on-navy transition-colors duration-200 hover:bg-navy-2"
       >
-        Back to home
+        Go to the home page
       </Link>
     </div>
   );

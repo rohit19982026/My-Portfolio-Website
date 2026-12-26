@@ -1,115 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Caveat, Inter, Space_Grotesk } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import ScrollToTop from "@/components/ScrollToTop";
-import ScrollProgress from "@/components/ScrollProgress";
-import GrainOverlay from "@/components/effects/GrainOverlay";
-import MagneticCursor from "@/components/cursor/MagneticCursor";
-import SmoothScrollProvider from "@/components/scroll/SmoothScrollProvider";
-import ScrollFlow from "@/components/scroll/ScrollFlow";
-import ChapterSpine from "@/components/scroll/ChapterSpine";
 
-const anton = Anton({
-  variable: "--font-anton",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  weight: "400",
+  axes: ["wdth"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  display: "swap",
-});
+const title = "Rohit Kumar Singh, Project Manager, Data & AI";
+const description =
+  "I run data and AI projects for US Fortune 500 clients at phData, and build the AI agents that handle the reporting.";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#f1f2ee",
 };
 
 export const metadata: Metadata = {
-  title: "Rohit Kumar Singh, Technical Project Manager, Data & AI",
-  description:
-    "I run data and AI projects for US Fortune 500 clients at phData, four or five at a time. The AI agents I built draft the weekly status and check the monthly billing.",
-  keywords: [
-    "Technical Project Manager",
-    "Data Delivery",
-    "Data Platform Migration",
-    "Snowflake",
-    "Databricks",
-    "AI Automation",
-    "phData",
-    "PSM I",
-    "Claude Certified Architect",
-    "ITIL",
-    "Kolkata",
-  ],
+  title: { default: title, template: "%s, Rohit Kumar Singh" },
+  description,
   authors: [{ name: "Rohit Kumar Singh" }],
-  openGraph: {
-    title: "Rohit Kumar Singh, Technical Project Manager, Data & AI",
-    description:
-      "I run data and AI projects for US Fortune 500 clients at phData, four or five at a time. The AI agents I built draft the weekly status and check the monthly billing.",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary",
-    title: "Rohit Kumar Singh, Technical Project Manager, Data & AI",
-    description:
-      "I run data and AI projects for US Fortune 500 clients at phData, four or five at a time. The AI agents I built draft the weekly status and check the monthly billing.",
-  },
+  openGraph: { title, description, type: "website", locale: "en_US" },
+  twitter: { card: "summary", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${anton.variable} ${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} h-full`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-full flex flex-col antialiased">
-        {/* Anti-FOUC: applies a stored manual theme choice (from the
-            toggle in ui/ThemeToggle.tsx) before first paint. Light is the
-            site's fixed default — the no-stored-choice case needs no JS
-            at all, since the bare `:root` values in globals.css already
-            render light — so this only ever needs to act when localStorage
-            holds an explicit "dark" override. It also switches the motion
-            system on before first paint (unless reduced motion is asked
-            for), so the hero's intro starts from its first frame. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('flow-on');}}catch(e){}})();",
-          }}
-        />
-        <SmoothScrollProvider>
-          <ScrollProgress />
-          <ScrollFlow />
-          <ChapterSpine />
-          <Navbar />
-          <main className="flex-1 relative z-[2]">{children}</main>
-          <ScrollToTop />
-        </SmoothScrollProvider>
-        <GrainOverlay />
-        <MagneticCursor />
+    <html lang="en" className={`${instrument.variable} h-full`}>
+      <body className="flex min-h-full flex-col">
+        <main className="flex flex-1 flex-col">{children}</main>
       </body>
     </html>
   );

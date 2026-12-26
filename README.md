@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Intro video
+
+The home page plays `public/video/intro.mp4` with captions from `public/video/intro.vtt`.
+The clip there now is a stand-in made from the portrait photo. To use the real one, replace both files and keep the names.
+
+Film it upright, with the face in the upper middle. The page shows a 4:5 part of the frame in a rounded shape, so the corners are cut off. This makes a file of about 10 MB for 60 seconds:
+
+```bash
+ffmpeg -i recording.mov -vf "scale=720:-2,crop=720:900:0:(ih-900)/3" -c:v libx264 -crf 23 -maxrate 1200k -bufsize 2400k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart public/video/intro.mp4
+```
+
+The browser only downloads it when someone presses play. The words and numbers on both pages are in `src/lib/content.ts`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
