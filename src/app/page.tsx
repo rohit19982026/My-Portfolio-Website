@@ -20,6 +20,7 @@ import Figures from "@/components/Figures";
 import JobHeader from "@/components/JobHeader";
 import LinkIcons from "@/components/LinkIcons";
 import PlayButton from "@/components/PlayButton";
+import NotificationStack, { type Note } from "@/components/NotificationStack";
 import Points, { type Point } from "@/components/Points";
 import WorldClock from "@/components/WorldClock";
 import {
@@ -40,11 +41,11 @@ import {
   technologies,
 } from "@/lib/content";
 
-const phDataPoints: Point[] = [
-  { Icon: IoTrendingUp, tile: "[background:var(--i1)]", ...phData.points.growth },
-  { Icon: IoReceipt, tile: "[background:var(--i3)]", ...phData.points.billing },
-  { Icon: IoRocket, tile: "[background:var(--i2)]", ...phData.points.promoted },
-  { Icon: IoTrophy, tile: "[background:var(--i4)]", ...phData.points.award },
+const phDataNotes: Note[] = [
+  { icon: <IoTrendingUp size={21} />, tile: "[background:var(--i1)]", ...phData.points.growth },
+  { icon: <IoReceipt size={21} />, tile: "[background:var(--i3)]", ...phData.points.billing },
+  { icon: <IoRocket size={21} />, tile: "[background:var(--i2)]", ...phData.points.promoted },
+  { icon: <IoTrophy size={21} />, tile: "[background:var(--i4)]", ...phData.points.award },
 ];
 
 const btPoints: Point[] = [
@@ -114,7 +115,9 @@ export default function Home() {
           className="widget col-span-2 tile-white px-4 pb-1 pt-4 text-ink lg:px-5 lg:pb-2 lg:pt-5"
         >
           <JobHeader id="phdata" icon="phdata" title={phData.title} lines={[phData.what, phData.when]} />
-          <Points items={phDataPoints} className="mt-1.5" />
+          <div className="mt-3">
+            <NotificationStack items={phDataNotes} />
+          </div>
         </section>
 
         <section aria-labelledby="account" className="widget tile-dark shine col-span-2 overflow-hidden text-white lg:flex">
