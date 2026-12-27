@@ -20,15 +20,21 @@ export const SITE_URL = "https://my-portfolio-website-flax-pi.vercel.app";
 
 export const profile = {
   title: "Technical Project Manager, Data\u00a0&\u00a0AI",
-  text: "I run data and AI projects for US Fortune 500 clients: the plan, the budget, the client calls and a team of 12 to 15 engineers. I also build AI agents for the reports and checks.",
+  text: "I run data and AI projects for US Fortune\u00a0500 clients.",
   // What recruiters look for first. All three are in the resume.
   facts: [
     { value: "6+ years", label: "in IT" },
     { value: "4 to 5", label: "projects at once" },
     { value: "$500K–$2M", label: "per project" },
   ],
-  place: "Kolkata, India. Remote since 2022",
-  hours: "US Eastern, US Central, UK or Europe hours",
+  // The questions that come next: what Rohit does, where and when.
+  details: [
+    { label: "I run", value: "Plan, budget and client calls" },
+    { label: "I lead", value: "12 to 15 engineers" },
+    { label: "I build", value: "AI agents 100+ colleagues use" },
+    { label: "Based in", value: "Kolkata, India, remote" },
+    { label: "Hours", value: "US Eastern/Central, UK, Europe" },
+  ],
 };
 
 // Facts come from the resume in public/resume, so update both together. From Rohit and
@@ -37,7 +43,7 @@ export const profile = {
 export const phData = {
   title: "Project Manager",
   what: "phData, US data and AI consulting",
-  when: "Dec 2022 to now",
+  when: "Remote, Dec 2022 to now",
   // The result in as few words as possible, then how it came about.
   points: {
     growth: {

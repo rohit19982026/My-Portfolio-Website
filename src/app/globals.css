@@ -540,7 +540,8 @@ button {
     --gutter: max(32px, calc(50% - 498px));
     --panel-w: 320px;
     --panel-top: 40px;
-    --cam: clamp(140px, 28svh, 224px);
+    /* Smaller on a short screen, so the whole panel fits beside the page. */
+    --cam: clamp(96px, calc(100svh - 650px), 212px);
     --cam-top: calc(var(--panel-top) + 32px);
     --small: 0.62;
   }

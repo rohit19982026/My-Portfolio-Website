@@ -2,13 +2,11 @@ import {
   IoArrowForward,
   IoChevronForward,
   IoDownloadOutline,
-  IoLocationSharp,
   IoMail,
   IoReceipt,
   IoRibbon,
   IoRocket,
   IoServer,
-  IoTime,
   IoTrendingUp,
   IoTrophy,
 } from "react-icons/io5";
@@ -66,51 +64,55 @@ export default function Home() {
             {NAME}
           </h1>
           <p className="mt-1 text-balance text-[min(19px,4.9vw)] font-semibold leading-6 lg:text-[17px]">{profile.title}</p>
-          <p className="mx-auto on-wallpaper mt-2 max-w-[23rem] text-pretty text-[16px] leading-[22px] lg:text-[15px]">
+          <p className="mx-auto on-wallpaper mt-1.5 max-w-[20rem] text-balance text-[17px] leading-[23px] text-on/85 lg:text-[15px] lg:leading-[21px]">
             {profile.text}
           </p>
-          <dl className="mt-4 flex justify-center divide-x divide-on/20 lg:-mx-2">
-            {profile.facts.map(({ value, label }) => (
-              <div key={label} className="flex flex-1 flex-col-reverse justify-end whitespace-nowrap px-2 lg:px-1.5">
-                <dt className="text-[14px] leading-[18px] text-on/85 lg:text-[12px]">{label}</dt>
-                <dd className="text-[min(19px,4.9vw)] font-bold leading-6 tracking-[-0.03em] lg:text-[16px]">
-                  {value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <ul className="mx-auto mt-4 w-fit space-y-1.5 text-left text-[min(15px,3.95vw)] leading-5 lg:text-[14px]">
-            <li className="flex gap-2">
-              <IoLocationSharp size={17} className="mt-px shrink-0" aria-hidden />
-              {profile.place}
-            </li>
-            <li className="flex gap-2">
-              <IoTime size={17} className="mt-px shrink-0" aria-hidden />
-              {profile.hours}
-            </li>
-          </ul>
-          <div className="mt-4 flex justify-center gap-2.5">
+          {/* One card, as in Contacts. The computer's panel is glass already, so there it has no glass of its own. */}
+          <div className="relative mt-4 px-4 pb-1.5 pt-3 lg:mt-5 lg:p-0">
+            <div className="widget glass absolute! inset-0 lg:hidden" aria-hidden />
+            <div className="relative">
+              <dl className="-mx-2 flex justify-center divide-x-[0.5px] divide-on/30 pb-3">
+                {profile.facts.map(({ value, label }) => (
+                  <div key={label} className="flex flex-1 flex-col-reverse justify-end whitespace-nowrap px-1">
+                    <dt className="text-[min(14px,3.7vw)] leading-[18px] text-on/80 lg:text-[12px]">{label}</dt>
+                    <dd className="text-[min(20px,4.9vw)] font-bold leading-6 tracking-[-0.035em] lg:text-[16px]">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <dl className="text-left text-[min(15px,3.95vw)] leading-5 lg:text-[13px]">
+                {profile.details.map(({ label, value }) => (
+                  <div key={label} className="flex gap-2 border-t-[0.5px] border-on/20 py-2 lg:py-1.5">
+                    <dt className="w-[4.1em] shrink-0 text-on/75">{label}</dt>
+                    <dd className="font-semibold tracking-[-0.01em]">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2.5 lg:mt-4">
             {INTRO_READY ? (
               <PlayButton />
             ) : (
               <a
                 href={`mailto:${EMAIL}`}
-                className="press inline-flex h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--btn)] px-5 text-[16px] font-semibold text-[var(--btn-ink)]"
+                className="press inline-flex h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--btn)] text-[17px] font-semibold text-[var(--btn-ink)] lg:h-11 lg:text-[15px]"
               >
-                <IoMail size={18} aria-hidden />
+                <IoMail size={19} aria-hidden />
                 Email me
               </a>
             )}
             <a
               href={RESUME_PATH}
               download={RESUME_FILENAME}
-              className="press glass inline-flex h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[16px] font-semibold"
+              className="press glass inline-flex h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-full text-[17px] font-semibold lg:h-11 lg:text-[15px]"
             >
-              <IoDownloadOutline size={20} aria-hidden />
+              <IoDownloadOutline size={21} aria-hidden />
               Resume
             </a>
           </div>
-          <nav aria-label="Contact links" className="mx-auto mt-6 hidden max-w-[258px] lg:block">
+          <nav aria-label="Contact links" className="mx-auto mt-5 hidden max-w-[258px] lg:block">
             <LinkIcons size={42} />
           </nav>
         </div>
