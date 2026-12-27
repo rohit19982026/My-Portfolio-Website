@@ -84,7 +84,7 @@ export default function Home() {
               <dl className="text-left text-[min(15px,3.95vw)] leading-5 lg:text-[13px]">
                 {profile.details.map(({ label, value }) => (
                   <div key={label} className="flex gap-2 border-t-[0.5px] border-on/20 py-2 lg:py-1.5">
-                    <dt className="w-[4.1em] shrink-0 text-on/75">{label}</dt>
+                    <dt className="w-[4.6em] shrink-0 text-on/75">{label}</dt>
                     <dd className="font-semibold tracking-[-0.01em]">{value}</dd>
                   </div>
                 ))}

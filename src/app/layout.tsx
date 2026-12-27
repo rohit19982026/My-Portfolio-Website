@@ -13,7 +13,7 @@ const inter = Inter({
 
 const title = "Rohit Kumar Singh, Technical Project Manager, Data & AI";
 const description =
-  "I run data and AI projects for US Fortune 500 clients, with teams of 12 to 15 engineers. I also build AI agents that 100 to 150 colleagues use.";
+  "Data and AI projects for US Fortune 500 clients, and AI agents used by 100 to 150 colleagues. Based in Kolkata, India.";
 
 export const viewport: Viewport = {
   width: "device-width",

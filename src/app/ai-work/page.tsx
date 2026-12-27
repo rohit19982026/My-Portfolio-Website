@@ -29,8 +29,7 @@ export default function AiWork() {
         <AppIcon name="claude" size={56} />
         <h1 className="mt-4 text-[40px] font-bold leading-none tracking-[-0.04em] lg:text-[60px]">AI work</h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-6 text-on/85 lg:text-xl lg:leading-7">
-          A lot of project work is reports, checks and looking for things. I build AI for that part, mostly with Claude
-          and Glean.
+          AI for the reports, checks and searching in project work. Built mostly with Claude and Glean.
         </p>
         <Figures
           rows={[
@@ -127,7 +126,7 @@ export default function AiWork() {
             Two more dashboards to try
           </h2>
           <p className="mt-1 text-[16px] leading-[22px] text-ink-2">
-            Working copies of the ones I use. All names and numbers in them are made up.
+            Working samples. All names and numbers in them are made up.
           </p>
           <ul className="mt-5 grid gap-6 sm:grid-cols-2 sm:gap-4">
             {dashboards.map((d) => (
@@ -167,8 +166,8 @@ export default function AiWork() {
             Online store
           </h2>
           <p className="mt-1 max-w-[36rem] text-[16px] leading-[22px] text-white/80">
-            I built and launched a real shop, with a product catalog, checkout and its own domain. Made with Claude Code,
-            Supabase and Vercel.
+            A live shop with a product catalog, checkout and its own domain. Made with Claude Code, Supabase and
+            Vercel.
           </p>
         </section>
 

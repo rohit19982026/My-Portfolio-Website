@@ -6,12 +6,11 @@ const rows = [
   { icon: "call", label: "Phone", value: PHONE, href: PHONE_URL },
 ] as const;
 
-/** The last tile on each page: what working together looks like, then how to get in touch. Written out so it can be copied. */
+/** The last tile on each page: how to get in touch. Written out so it can be copied. */
 export default function ContactCard() {
   return (
     <footer className="widget glass px-4 pb-1 pt-4 lg:px-5 lg:pt-5">
       <h2 className="text-balance text-[22px] font-bold leading-7 tracking-[-0.03em] lg:text-[24px]">{handover.title}</h2>
-      <p className="mt-1 max-w-[36rem] text-[16px] leading-[22px]">{handover.text}</p>
       <ul className="mt-2">
         {rows.map(({ icon, label, value, href }, i) => (
           <li key={label}>
