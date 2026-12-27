@@ -39,7 +39,7 @@
   --cert-mark: none;
   --hours: linear-gradient(135deg, #0c7a71, #085a61);
   --hours-ink: #fff;
-  --hours-note: #ffe08a;
+  --hours-note: #ffe9a6;
   --i1: linear-gradient(#24b8a2, #0c8a7e);
   --i2: linear-gradient(#ff9a52, #e26a1f);
   --i3: linear-gradient(#6d8df0, #3f62d0);
@@ -70,6 +70,13 @@
   :root {
     --spring: linear(0, 0.046, 0.156, 0.298, 0.45, 0.593, 0.72, 0.825, 0.908, 0.969, 1.01, 1.036, 1.05, 1.054, 1.052, 1.047, 1.039, 1.031, 1.023, 1.016, 1.01, 1.006, 1.002, 1, 0.998, 0.997, 0.997, 0.997, 1);
     --soft-spring: linear(0, 0.033, 0.114, 0.22, 0.336, 0.452, 0.56, 0.656, 0.739, 0.808, 0.865, 0.909, 0.943, 0.969, 0.987, 1, 1.008, 1.012, 1.015, 1.015, 1.015, 1.013, 1.012, 1.01, 1.008, 1.007, 1.005, 1.004, 1);
+  }
+}
+
+/* iPhones and Safari use Apple's own font, San Francisco. Everything else gets Inter, its closest match. */
+@supports (font: -apple-system-body) {
+  :root {
+    --font-sans: -apple-system, var(--font-inter), system-ui, sans-serif;
   }
 }
 
@@ -276,22 +283,22 @@ button {
     translate: 0 30px;
     scale: 0.95;
   }
-  .widget:not([data-in]) :is(.app-icon, .day) {
+  .widget:not([data-in]) .app-icon {
     scale: 0;
   }
   .widget[data-in] {
     animation: tile-in 760ms var(--soft-spring) var(--wait) backwards;
   }
-  .widget[data-in] :is(.app-icon, .day) {
+  .widget[data-in] .app-icon {
     animation: icon-in 560ms var(--spring) calc(var(--wait) + 160ms + var(--nth, 0) * 90ms) backwards;
   }
-  .widget :is(li, .app-icon, .day):nth-child(2) {
+  .widget :is(li, .app-icon):nth-child(2) {
     --nth: 1;
   }
-  .widget :is(li, .app-icon, .day):nth-child(3) {
+  .widget :is(li, .app-icon):nth-child(3) {
     --nth: 2;
   }
-  .widget :is(li, .app-icon, .day):nth-child(4) {
+  .widget :is(li, .app-icon):nth-child(4) {
     --nth: 3;
   }
   /* The billing chart on /ai-work draws itself from the left. */
@@ -365,6 +372,25 @@ button {
   left: var(--edge);
   bottom: var(--floor);
   width: var(--dock-w);
+}
+/* What scrolls under the dock fades into a blur first, as under every iPhone bar,
+   so words never show through the glass. */
+.scroll-edge {
+  position: fixed;
+  z-index: 20;
+  /* A blur is weaker near its own edges, so this one runs on past the bottom of the screen. */
+  inset: auto 0 -48px;
+  height: calc(var(--floor) + var(--dock-h) + 64px);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  -webkit-mask: linear-gradient(transparent, #000 32px);
+  mask: linear-gradient(transparent, #000 32px);
+}
+@media (min-width: 1024px) {
+  .scroll-edge {
+    display: none;
+  }
 }
 /* The icons hop one after another, as in the Mac dock, so the bar isn't missed at
    the bottom of the screen. Every 7 seconds for about a minute, then it rests. */

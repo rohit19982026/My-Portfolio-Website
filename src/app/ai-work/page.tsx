@@ -5,7 +5,8 @@ import { IoArrowForward, IoChevronBack } from "react-icons/io5";
 import AppIcon from "@/components/AppIcon";
 import Arrive from "@/components/Arrive";
 import ContactCard from "@/components/ContactCard";
-import { accountDashboard, agents, dashboards } from "@/lib/content";
+import Figures from "@/components/Figures";
+import { accountDashboard, agents, dashboards, dashboardSourceNames, dashboardSources } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "AI work",
@@ -28,8 +29,16 @@ export default function AiWork() {
         <AppIcon name="claude" size={56} />
         <h1 className="mt-4 text-[40px] font-bold leading-none tracking-[-0.04em] lg:text-[60px]">AI work</h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-6 text-on/85 lg:text-xl lg:leading-7">
-          A lot of project work is reports, checks and looking for things. I&apos;ve built 15+ agents and automations for that part, mostly with Claude and Glean, and 100 to 150 colleagues use them.
+          A lot of project work is reports, checks and looking for things. I build AI for that part, mostly with Claude
+          and Glean.
         </p>
+        <Figures
+          rows={[
+            { label: "Agents and automations", value: "15+" },
+            { label: "Colleagues using them", value: "100 to 150" },
+          ]}
+          className="mt-4 max-w-[36rem]"
+        />
       </header>
 
       <div className="grid gap-2.5 sm:grid-cols-2 lg:gap-3.5">
@@ -38,8 +47,7 @@ export default function AiWork() {
             {accountDashboard.more.title}
           </h2>
           <p className="mt-1 max-w-[40rem] text-[16px] leading-[22px] text-ink-2">{accountDashboard.more.text}</p>
-          <p className="mt-2 max-w-[40rem] text-[16px] font-medium leading-[22px]">{accountDashboard.more.result}</p>
-          <a href={accountDashboard.href} target="_blank" rel="noopener noreferrer" className="press mt-4 block">
+          <a href={accountDashboard.href} target="_blank" rel="noopener noreferrer" className="press mt-3.5 block">
             <Image
               src={accountDashboard.image}
               alt=""
@@ -48,12 +56,25 @@ export default function AiWork() {
               sizes="(min-width: 640px) 800px, 88vw"
               className="w-full rounded-2xl shadow-[0_0_0_0.5px_rgb(var(--shade)/0.18),0_8px_20px_-10px_rgb(var(--shade)/0.35)]"
             />
-            <span className="mt-3 flex items-center gap-2 text-[17px] font-semibold leading-6">
-              Try the sample
-              <IoArrowForward size={18} className="-rotate-45 text-ink-2" aria-hidden />
+            <span className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--btn)] px-5 text-[16px] font-semibold text-[var(--btn-ink)]">
+                Try the sample
+                <IoArrowForward size={18} className="-rotate-45" aria-hidden />
+              </span>
+              <span className="text-[15px] leading-5 text-ink-2">Names and numbers are made up</span>
             </span>
-            <span className="block text-[15px] leading-5 text-ink-2">All names and numbers in it are made up.</span>
           </a>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t-[0.5px] border-current/20 pt-3 text-[15px] leading-5 text-ink-2">
+            {accountDashboard.more.sources}
+            <span className="flex gap-1.5" role="img" aria-label={dashboardSourceNames}>
+              {dashboardSources.map((name) => (
+                <AppIcon key={name} name={name} size={28} decorative />
+              ))}
+            </span>
+          </div>
+          <p className="mt-3 border-t-[0.5px] border-ink/20 pt-3 text-[16px] font-medium leading-[22px]">
+            {accountDashboard.more.result}
+          </p>
         </section>
 
         <section aria-labelledby="billing" className="widget tile-white p-4 text-ink sm:col-span-2 lg:p-5">
@@ -66,33 +87,40 @@ export default function AiWork() {
           {/* Bar lengths are to scale: 30 minutes is 5% of 10 hours. */}
           <dl className="mt-5 space-y-4">
             <div>
-              <dt className="text-[15px] leading-5 text-ink-2">
-                By hand, <span className="font-semibold text-ink">10 hours</span>
+              <dt className="flex justify-between text-[16px] leading-5 text-ink-2">
+                By hand <span className="font-bold text-ink">10 hours</span>
               </dt>
               <dd className="bar mt-1.5 h-3.5 rounded-full bg-ink/20" aria-hidden />
             </div>
             <div>
-              <dt className="text-[15px] leading-5 text-ink-2">
-                With the agent, <span className="font-semibold text-ink">under 30 minutes</span>
+              <dt className="flex justify-between text-[16px] leading-5 text-ink-2">
+                With the agent <span className="font-bold text-ink">Under 30 minutes</span>
               </dt>
               <dd className="bar mt-1.5 h-3.5 w-[5%] rounded-full bg-green" aria-hidden />
             </div>
           </dl>
         </section>
 
-        {agents.map((a) => (
-          <section key={a.name} className="widget glass p-4 lg:p-5">
-            <div className="flex min-h-9 items-center justify-between gap-3">
-              <h2 className="text-[18px] font-bold leading-6 tracking-[-0.02em]">{a.name}</h2>
-              <div className="flex gap-2">
-                {a.tools.map((t) => (
-                  <AppIcon key={t} name={t} size={32} />
-                ))}
-              </div>
-            </div>
-            <p className="mt-2 text-[16px] leading-[22px] text-on/85">{a.does}</p>
-          </section>
-        ))}
+        <section aria-labelledby="agents" className="widget glass px-4 pb-1 pt-4 sm:col-span-2 lg:px-5 lg:pt-5">
+          <h2 id="agents" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">
+            Four more agents
+          </h2>
+          <ul className="mt-1">
+            {agents.map((a, i) => (
+              <li key={a.name} className={`py-3 ${i ? "border-t-[0.5px] border-current/20" : ""}`}>
+                <div className="flex min-h-7 items-center justify-between gap-3">
+                  <h3 className="text-[17px] font-bold leading-[22px] tracking-[-0.015em]">{a.name}</h3>
+                  <div className="flex gap-1.5">
+                    {a.tools.map((t) => (
+                      <AppIcon key={t} name={t} size={28} />
+                    ))}
+                  </div>
+                </div>
+                <p className="mt-0.5 text-[15px] leading-5 opacity-85">{a.does}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section aria-labelledby="dashboards" className="widget tile-white p-4 text-ink sm:col-span-2 lg:p-5">
           <h2 id="dashboards" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">

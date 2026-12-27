@@ -27,37 +27,41 @@ export const profile = {
     { value: "4 to 5", label: "projects at once" },
     { value: "$500K–$2M", label: "per project" },
   ],
-  place: "Kolkata, India",
-  hours: "Remote since 2022. I can work US Eastern, US Central, UK or Europe hours.",
+  place: "Kolkata, India. Remote since 2022",
+  hours: "US Eastern, US Central, UK or Europe hours",
 };
 
 // Facts come from the resume in public/resume, so update both together. From Rohit and
 // not in the resume yet: the phData promotion, the account dashboard, how many people use
 // the agents, the hours they save, and the early BT promotion.
 export const phData = {
-  title: "Project Manager, phData",
-  what: "US data and AI consulting firm.",
+  title: "Project Manager",
+  what: "phData, US data and AI consulting",
   when: "Dec 2022 to now",
-  // The result, then how it came about.
+  // The result in as few words as possible, then how it came about.
   points: {
     growth: {
-      text: "Three Fortune 500 clients came back with $750K+ of new work",
-      how: "after I ran their data migrations.",
+      value: "$750K+ of new work",
+      text: "Three Fortune 500 clients came back after I ran their data migrations.",
     },
     promoted: {
-      text: "Promoted to Project Manager in January 2025",
-      how: "after running large client projects as a Junior Project Manager.",
+      value: "Promoted in January 2025",
+      text: "From junior to Project Manager, after running large client projects.",
     },
     billing: {
-      text: "Monthly billing review takes under 30 minutes, down from 10 hours",
-      how: "I built an AI agent that runs 17 checks on timesheets, rates and project setup.",
+      value: "10 hours cut to under 30 minutes",
+      text: "I built an AI agent that runs the 17 checks in our monthly billing review.",
     },
     award: {
-      text: "Won the AI Champion Award",
-      how: "I taught our 80\u2011person project office to use Claude and Glean.",
+      value: "AI Champion Award",
+      text: "I taught our 80\u2011person project office to use Claude and Glean.",
     },
   },
 };
+
+/** What the account dashboard reads from. */
+export const dashboardSources = ["zoom", "slack", "drive", "salesforce", "jira"] as const;
+export const dashboardSourceNames = "Zoom, Slack, Google Drive, Salesforce and Jira";
 
 /** The sample opens on its Account intelligence tab. Everything in it is made up. */
 export const accountDashboard = {
@@ -65,13 +69,13 @@ export const accountDashboard = {
   image: "/work/account-dashboard.webp",
   home: {
     title: "We found new deals with a dashboard I built",
-    text: "Before client meetings, we used to dig through Zoom notes, Slack, Drive and Salesforce. Now Claude puts it all on one page, and the account has grown.",
+    text: "We used to dig through all five apps before a client meeting. Now Claude puts it on one page, and the account has grown.",
   },
   more: {
     title: "Account dashboard",
-    text: "One page for a whole client account: every project, the revenue, the open deals and the people to know. Claude fills it in from Zoom, Slack, Drive, Salesforce and our project tools.",
-    result:
-      "I drove this with our sales team and principal architect. We used it to find new deals, and the account grew.",
+    text: "One page for a whole client account: every project, the revenue, the open deals and the people to know.",
+    sources: "Claude fills it in from",
+    result: "I drove this with our sales team and principal architect. We found new deals, and the account grew.",
   },
 };
 
@@ -79,8 +83,12 @@ export const accountDashboard = {
 // $300K then values an hour at about $17 to $25.
 export const hoursBack = {
   title: "100 to 150 colleagues use the AI agents I built",
-  text: "They draft client updates, set up projects and track blockers. Each person gets about 10 hours back a month, 1,000+ in all.",
-  saved: "Estimated savings: $200K to $300K",
+  text: "They draft client updates, set up projects and track blockers.",
+  figures: [
+    { label: "Per person", value: "About 10 hours a month" },
+    { label: "All together", value: "1,000+ hours a month" },
+    { label: "Estimated savings", value: "$200K–$300K a year" },
+  ],
 };
 
 export const technologies = {
@@ -96,16 +104,17 @@ export const technologies = {
 } as const;
 
 export const bt = {
-  title: "Change Manager, British Telecom",
+  title: "Change Manager",
+  what: "British Telecom",
   when: "Aug 2020 to Nov 2022",
   points: {
     changes: {
-      text: "50+ live IT changes a year without a service disruption",
-      how: "I checked the risks first and kept a way to undo each one.",
+      value: "50+ live IT changes a year",
+      text: "No service disruption. I checked the risks and kept a way to undo each one.",
     },
     promoted: {
-      text: "Promoted within 18 months",
-      how: "after moving over from a non-tech role.",
+      value: "Promoted within 18 months",
+      text: "I had moved over from a non-tech role.",
     },
   },
 };

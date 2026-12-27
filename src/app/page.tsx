@@ -8,6 +8,7 @@ import {
   IoRibbon,
   IoRocket,
   IoServer,
+  IoTime,
   IoTrendingUp,
   IoTrophy,
 } from "react-icons/io5";
@@ -16,6 +17,8 @@ import Link from "next/link";
 import AppIcon from "@/components/AppIcon";
 import Arrive from "@/components/Arrive";
 import ContactCard from "@/components/ContactCard";
+import Figures from "@/components/Figures";
+import JobHeader from "@/components/JobHeader";
 import LinkIcons from "@/components/LinkIcons";
 import PlayButton from "@/components/PlayButton";
 import Points, { type Point } from "@/components/Points";
@@ -24,6 +27,8 @@ import {
   bt,
   certificates,
   claudeCertificate,
+  dashboardSourceNames,
+  dashboardSources,
   EMAIL,
   hoursBack,
   INTRO_READY,
@@ -47,10 +52,7 @@ const btPoints: Point[] = [
   { Icon: IoRocket, tile: "[background:var(--i2)]", ...bt.points.promoted },
 ];
 
-/** What the account dashboard reads from. */
-const sources = ["zoom", "slack", "drive", "salesforce", "jira"] as const;
-
-const WORKING_DAYS = Array.from({ length: 20 }, (_, day) => day);
+const certificateIcons = ["[background:var(--i3)]", "[background:var(--i1)]"];
 
 export default function Home() {
   return (
@@ -67,20 +69,26 @@ export default function Home() {
           <p className="mx-auto on-wallpaper mt-2 max-w-[23rem] text-pretty text-[16px] leading-[22px] lg:text-[15px]">
             {profile.text}
           </p>
-          <dl className="mt-4 flex justify-center divide-x divide-on/20 lg:-mx-3">
+          <dl className="mt-4 flex justify-center divide-x divide-on/20 lg:-mx-2">
             {profile.facts.map(({ value, label }) => (
-              <div key={label} className="flex flex-1 flex-col-reverse justify-end whitespace-nowrap px-2">
-                <dt className="text-[14px] leading-[18px] text-on/85 lg:text-[13px]">{label}</dt>
-                <dd className="text-[min(19px,4.9vw)] font-bold leading-6 tracking-[-0.03em] lg:text-[17px]">
+              <div key={label} className="flex flex-1 flex-col-reverse justify-end whitespace-nowrap px-2 lg:px-1.5">
+                <dt className="text-[14px] leading-[18px] text-on/85 lg:text-[12px]">{label}</dt>
+                <dd className="text-[min(19px,4.9vw)] font-bold leading-6 tracking-[-0.03em] lg:text-[16px]">
                   {value}
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="mx-auto mt-3.5 max-w-[23rem] text-pretty text-[15px] leading-5">
-            <IoLocationSharp size={16} className="-mt-[3px] mr-1 inline" aria-hidden />
-            <span className="font-semibold">{profile.place}.</span> {profile.hours}
-          </p>
+          <ul className="mx-auto mt-4 w-fit space-y-1.5 text-left text-[min(15px,3.95vw)] leading-5 lg:text-[14px]">
+            <li className="flex gap-2">
+              <IoLocationSharp size={17} className="mt-px shrink-0" aria-hidden />
+              {profile.place}
+            </li>
+            <li className="flex gap-2">
+              <IoTime size={17} className="mt-px shrink-0" aria-hidden />
+              {profile.hours}
+            </li>
+          </ul>
           <div className="mt-4 flex justify-center gap-2.5">
             {INTRO_READY ? (
               <PlayButton />
@@ -111,26 +119,16 @@ export default function Home() {
       <div className="grid grid-cols-2 gap-2.5 lg:gap-3.5">
         <section
           aria-labelledby="phdata"
-          className="widget col-span-2 tile-white p-4 text-ink lg:p-5"
+          className="widget col-span-2 tile-white px-4 pb-1 pt-4 text-ink lg:px-5 lg:pb-2 lg:pt-5"
         >
-          <div className="flex items-center gap-2.5">
-            <AppIcon name="phdata" size={42} decorative />
-            <div>
-              <h2 id="phdata" className="text-[17px] font-bold leading-6 tracking-[-0.015em]">
-                {phData.title}
-              </h2>
-              <p className="text-[15px] leading-5 text-ink-2">
-                <span className="inline-block">{phData.what}</span> <span className="inline-block">{phData.when}</span>
-              </p>
-            </div>
-          </div>
-          <Points items={phDataPoints} className="mt-4 space-y-3.5" />
+          <JobHeader id="phdata" icon="phdata" title={phData.title} lines={[phData.what, phData.when]} />
+          <Points items={phDataPoints} className="mt-1.5" />
         </section>
 
         <section aria-labelledby="account" className="widget tile-dark shine col-span-2 overflow-hidden text-white lg:flex">
           <div className="p-4 lg:w-[56%] lg:p-5">
-            <div className="flex gap-2" aria-hidden>
-              {sources.map((name) => (
+            <div className="flex gap-2" role="img" aria-label={dashboardSourceNames}>
+              {dashboardSources.map((name) => (
                 <AppIcon key={name} name={name} size={32} decorative />
               ))}
             </div>
@@ -148,96 +146,87 @@ export default function Home() {
               <IoArrowForward size={18} className="-rotate-45" aria-hidden />
             </a>
           </div>
-          {/* A computer has room for a look at it. */}
-          <div className="relative hidden flex-1 lg:block">
+          {/* A look at it. A phone shows the row with the counts, a computer the top of the page. */}
+          <div className="relative ml-4 h-[80px] overflow-hidden rounded-tl-xl lg:ml-2 lg:mt-9 lg:h-auto lg:flex-1 lg:rounded-tl-2xl" aria-hidden>
             <Image
               src={accountDashboard.image}
               alt=""
-              fill
-              sizes="300px"
-              className="rounded-tl-2xl object-cover object-left-top [inset:36px_0_0_8px]!"
+              width={1600}
+              height={1000}
+              sizes="620px"
+              className="absolute left-[-8px] top-[-194px] w-[620px] max-w-none lg:left-0 lg:top-0"
             />
           </div>
         </section>
 
         <section aria-labelledby="hours" className="widget tile-hours col-span-2 p-4 lg:p-5">
-          {/* A month of working days. 10 hours is one full day and a quarter of the next. */}
-          <div className="grid w-fit grid-cols-10 gap-1" aria-hidden>
-            {WORKING_DAYS.map((day) => (
-              <span key={day} className={`size-2.5 overflow-hidden rounded-[3px] ${day < 2 ? "day" : ""} bg-white/20`}>
-                {day < 2 && <span className={`block h-full bg-[var(--hours-note)] ${day === 1 ? "w-1/4" : ""}`} />}
-              </span>
-            ))}
-          </div>
-          <h2 id="hours" className="mt-3 text-balance text-[22px] font-bold leading-[26px] tracking-[-0.03em] lg:text-[24px] lg:leading-7">
+          <h2 id="hours" className="text-balance text-[22px] font-bold leading-[26px] tracking-[-0.03em] lg:text-[24px] lg:leading-7">
             {hoursBack.title}
           </h2>
           <p className="mt-1.5 text-[16px] leading-[22px]">{hoursBack.text}</p>
-          <p className="mt-1 text-[16px] font-semibold leading-[22px] text-[var(--hours-note)]">{hoursBack.saved}</p>
+          <Figures rows={hoursBack.figures} className="mt-3 [&_dd]:text-[var(--hours-note)]" />
           <Link
             href="/ai-work"
-            className="press mt-3.5 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-[16px] font-semibold text-ink"
+            className="press mt-2 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-[16px] font-semibold text-ink"
           >
             See my AI work
             <IoArrowForward size={18} aria-hidden />
           </Link>
         </section>
 
-        {/* The certificate is the highlight, so it is the only cream tile. */}
-        <a
-          href={claudeCertificate.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="press widget shine col-span-2 flex items-center gap-3.5 tile-cert p-3.5 lg:gap-4 lg:p-5"
-        >
-          <AppIcon name="claude" size={54} decorative />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[min(18px,4.6vw)] font-bold leading-[1.2] tracking-[-0.025em] lg:text-[23px]">
-              {claudeCertificate.name}
-            </span>
-            <span className="mt-1 flex items-center gap-1.5 text-[15px] leading-5 opacity-85">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/icons/anthropic.svg" alt="" className="size-4 [filter:var(--cert-mark)]" />
-              {claudeCertificate.proof}
-            </span>
-          </span>
-          <IoChevronForward size={18} className="shrink-0" aria-hidden />
-        </a>
-
-        {certificates.map(({ name, from, href }) => {
-          const className = "widget glass flex items-start gap-2 p-3.5 lg:items-center lg:gap-3 lg:px-5";
-          const text = (
-            <>
-              <IoRibbon size={20} className="shrink-0" aria-hidden />
-              <span className="flex-1">
-                <span className="block text-[15px] font-semibold leading-5">{name}</span>
-                <span className="block text-[15px] leading-5 text-on/85">{from}</span>
+        {/* One list, as in Settings. The Claude certificate leads it, so its row is larger. */}
+        <section aria-label="Certificates" className="widget shine tile-cert col-span-2 px-4 lg:px-5">
+          <a
+            href={claudeCertificate.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="press flex items-center gap-3 py-3.5"
+          >
+            <AppIcon name="claude" size={46} decorative />
+            <span className="min-w-0 flex-1">
+              <span className="block text-balance text-[min(18px,4.6vw)] font-bold leading-[22px] tracking-[-0.02em] lg:text-[20px]">
+                {claudeCertificate.name}
               </span>
-              {href && <IoChevronForward size={16} className="hidden shrink-0 text-on/60 lg:block" aria-hidden />}
-            </>
-          );
-          return href ? (
-            <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={`press ${className}`}>
-              {text}
-            </a>
-          ) : (
-            <div key={name} className={className}>
-              {text}
-            </div>
-          );
-        })}
+              <span className="mt-0.5 flex items-center gap-1.5 text-[15px] leading-5 opacity-80">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/icons/anthropic.svg" alt="" className="size-4 [filter:var(--cert-mark)]" />
+                {claudeCertificate.proof}
+              </span>
+            </span>
+            <IoChevronForward size={18} className="shrink-0 opacity-50" aria-hidden />
+          </a>
+          {certificates.map(({ name, from, href }, i) => {
+            const row = (
+              <>
+                <span className="grid w-[46px] shrink-0 place-items-center">
+                  <span className={`app-icon size-[30px] text-white ${certificateIcons[i]}`} aria-hidden>
+                    <IoRibbon size={17} />
+                  </span>
+                </span>
+                <span className="flex min-h-14 min-w-0 flex-1 items-center gap-3 border-t-[0.5px] border-current/20 py-2">
+                  <span className="flex-1">
+                    <span className="block text-[16px] font-semibold leading-[21px]">{name}</span>
+                    <span className="block text-[15px] leading-5 opacity-80">{from}</span>
+                  </span>
+                  {href && <IoChevronForward size={18} className="shrink-0 opacity-50" aria-hidden />}
+                </span>
+              </>
+            );
+            return href ? (
+              <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="press flex items-center gap-3">
+                {row}
+              </a>
+            ) : (
+              <div key={name} className="flex items-center gap-3">
+                {row}
+              </div>
+            );
+          })}
+        </section>
 
-        <section aria-labelledby="bt" className="widget glass col-span-2 p-4 lg:p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 id="bt" className="text-[17px] font-bold leading-6 tracking-[-0.015em]">
-                {bt.title}
-              </h2>
-              <p className="text-[15px] leading-5 text-on/85">{bt.when}</p>
-            </div>
-            <AppIcon name="bt" size={34} decorative />
-          </div>
-          <Points items={btPoints} className="mt-4 space-y-3.5" />
+        <section aria-labelledby="bt" className="widget glass col-span-2 px-4 pb-1 pt-4 lg:px-5 lg:pb-2 lg:pt-5">
+          <JobHeader id="bt" icon="bt" title={bt.title} lines={[bt.what, bt.when]} />
+          <Points items={btPoints} className="mt-1.5" />
         </section>
 
         <section aria-labelledby="technologies" className="widget glass col-span-2 p-4 lg:p-5">
