@@ -6,7 +6,7 @@ const rows = [
   { icon: "call", label: "Phone", value: PHONE, href: PHONE_URL },
 ] as const;
 
-/** The last tile on each page: what to hand over, then how. Written out so it can be copied. */
+/** The last tile on each page: what working together looks like, then how to get in touch. Written out so it can be copied. */
 export default function ContactCard() {
   return (
     <footer className="widget glass px-4 pb-1 pt-4 lg:px-5 lg:pt-5">

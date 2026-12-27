@@ -20,7 +20,7 @@ export const SITE_URL = "https://my-portfolio-website-flax-pi.vercel.app";
 
 export const profile = {
   title: "Technical Project Manager, Data\u00a0&\u00a0AI",
-  text: "I lead 12 to 15 engineers on data and AI projects for US Fortune 500 clients. When reports eat up our week, I build AI to do them.",
+  text: "I run data and AI projects for US Fortune 500 clients: the plan, the budget, the client calls and a team of 12 to 15 engineers. I also build AI agents for the reports and checks.",
   // What recruiters look for first. All three are in the resume.
   facts: [
     { value: "6+ years", label: "in IT" },
@@ -41,20 +41,20 @@ export const phData = {
   // The result in as few words as possible, then how it came about.
   points: {
     growth: {
-      value: "$750K+ of new work",
-      text: "Three Fortune 500 clients came back after I ran their data migrations.",
+      value: "$750K+ in repeat work",
+      text: "After I ran their data migrations, three Fortune 500 clients gave us more data, analytics and AI work.",
     },
     promoted: {
-      value: "Promoted in January 2025",
-      text: "From junior to Project Manager, after running large client projects.",
+      value: "Promoted to Project Manager",
+      text: "In January 2025, for running large client projects and keeping those clients happy.",
     },
     billing: {
-      value: "10 hours cut to under 30 minutes",
-      text: "I built an AI agent that runs the 17 checks in our monthly billing review.",
+      value: "Billing review in under 30 minutes",
+      text: "It took 10 hours every month, until I built an AI agent to run the 17 checks.",
     },
     award: {
       value: "AI Champion Award",
-      text: "I taught our 80\u2011person project office to use Claude and Glean.",
+      text: "I taught the 80 people in our project office to use Claude and Glean.",
     },
   },
 };
@@ -69,7 +69,7 @@ export const accountDashboard = {
   image: "/work/account-dashboard.webp",
   home: {
     title: "We found new deals with a dashboard I built",
-    text: "We used to dig through all five apps before a client meeting. Now Claude puts it on one page, and the account has grown.",
+    text: "We used to dig through five apps before a client meeting. Now Claude puts the whole account on one page, and that account has grown.",
   },
   more: {
     title: "Account dashboard",
@@ -83,10 +83,10 @@ export const accountDashboard = {
 // $300K then values an hour at about $17 to $25.
 export const hoursBack = {
   title: "100 to 150 colleagues use the AI agents I built",
-  text: "They draft client updates, set up projects and track blockers.",
+  text: "One drafts the weekly client update, one sets up new projects, one shows what\u2019s stuck.",
   figures: [
-    { label: "Per person", value: "About 10 hours a month" },
-    { label: "All together", value: "1,000+ hours a month" },
+    { label: "Each person saves", value: "~10 hours a month" },
+    { label: "Everyone together", value: "1,000+ hours a month" },
     { label: "Estimated savings", value: "$200K–$300K a year" },
   ],
 };
@@ -109,19 +109,19 @@ export const bt = {
   when: "Aug 2020 to Nov 2022",
   points: {
     changes: {
-      value: "50+ live IT changes a year",
-      text: "No service disruption. I checked the risks and kept a way to undo each one.",
+      value: "50+ changes a year, no disruption",
+      text: "On live networks and servers. I checked the risks and had a way to undo each one.",
     },
     promoted: {
       value: "Promoted within 18 months",
-      text: "I had moved over from a non-tech role.",
+      text: "I started in a non-tech role and moved into tech.",
     },
   },
 };
 
 export const handover = {
-  title: "Need someone to run a client project?",
-  text: "I can take over the plan, the budget, the client calls and the weekly report.",
+  title: "If I ran your project",
+  text: "You\u2019d get one short update every week. If a date was at risk, you\u2019d hear about it early, with options to choose from.",
 };
 
 // The name is as shown on the Credly page.

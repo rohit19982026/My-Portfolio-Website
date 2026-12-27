@@ -42,8 +42,8 @@ import {
 
 const phDataPoints: Point[] = [
   { Icon: IoTrendingUp, tile: "[background:var(--i1)]", ...phData.points.growth },
-  { Icon: IoRocket, tile: "[background:var(--i2)]", ...phData.points.promoted },
   { Icon: IoReceipt, tile: "[background:var(--i3)]", ...phData.points.billing },
+  { Icon: IoRocket, tile: "[background:var(--i2)]", ...phData.points.promoted },
   { Icon: IoTrophy, tile: "[background:var(--i4)]", ...phData.points.award },
 ];
 

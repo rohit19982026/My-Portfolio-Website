@@ -167,8 +167,8 @@ export default function AiWork() {
             Online store
           </h2>
           <p className="mt-1 max-w-[36rem] text-[16px] leading-[22px] text-white/80">
-            A live shop with a product catalog, checkout and its own domain. I built it with Claude Code, Supabase and
-            Vercel.
+            I built and launched a real shop, with a product catalog, checkout and its own domain. Made with Claude Code,
+            Supabase and Vercel.
           </p>
         </section>
 
