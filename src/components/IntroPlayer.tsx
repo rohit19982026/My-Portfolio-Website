@@ -88,8 +88,9 @@ export default function IntroPlayer() {
   }, []);
 
   return (
-    <div ref={root} data-home={home || undefined}>
+    <div ref={root} data-home={home || undefined} data-still={!INTRO_READY || undefined}>
       <GlassLens />
+      <div className="scroll-edge" aria-hidden />
 
       <div className="traveller" data-docked={docked || undefined} data-open={open || undefined} inert={hidden}>
         <div className={`grow relative size-full ${hidden ? "opacity-0" : ""}`}>
