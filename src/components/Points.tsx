@@ -7,10 +7,7 @@ export type Point = { Icon: IconType; tile: string; value: string; text: string 
 export default function Points({ items, className = "" }: { items: Point[]; className?: string }) {
   return (
     <div className={className}>
-      {/* A label, not a button, so it has no shadow and nothing to press. */}
-      <h3 className="mt-1.5 inline-flex h-7 items-center rounded-full bg-current/8 px-3 text-[13px] font-semibold">
-        Achievements
-      </h3>
+      <h3 className="mt-1.5 text-[15px] font-bold tracking-[-0.01em]">Achievements</h3>
       <ul>
         {items.map(({ Icon, tile, value, text }, i) => (
           <li key={value} className="flex gap-3">
