@@ -19,6 +19,12 @@ export default function GlassLens() {
       >
         <feImage href={RIM_MAP} x="0" y="0" width="248" height="64" preserveAspectRatio="none" result="map" />
         <feDisplacementMap in="SourceGraphic" in2="map" scale="34" xChannelSelector="R" yChannelSelector="G" />
+        {/* The blur has to happen here. It fades out towards the edges, which let the page show
+            through sharp, so the last step makes the result solid again. */}
+        <feGaussianBlur stdDeviation="9" />
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="0" intercept="1" />
+        </feComponentTransfer>
       </filter>
     </svg>
   );

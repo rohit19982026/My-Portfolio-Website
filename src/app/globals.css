@@ -196,7 +196,7 @@ button {
    The second test keeps Safari out: it reads url() here but draws nothing. */
 @supports (corner-shape: squircle) and (not (font: -apple-system-body)) {
   .dock-glass {
-    backdrop-filter: url("#lens") blur(9px) saturate(180%);
+    backdrop-filter: url("#lens") saturate(180%);
     background: linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.34));
     box-shadow:
       0 0 0 0.5px rgb(var(--shade) / 0.3),
@@ -233,6 +233,20 @@ button {
 }
 .tile-white {
   background: linear-gradient(#fff, rgb(255 255 255 / 0.86));
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tile-white {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tile-white {
+    background: #fff;
+  }
 }
 /* Dark glass catches less light, or its edges would look grey. */
 .tile-hours,
