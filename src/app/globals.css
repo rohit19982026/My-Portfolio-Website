@@ -161,115 +161,34 @@ button {
   }
 }
 
-/* ---- Achievement cards ----
-   One tinted card for each, all on show. Wins.tsx adds data-in as each is scrolled to. */
+/* ---- Achievement rows ----
+   One plain list, like iPhone Settings: a dark symbol, the result, one line on how, and a
+   hairline between rows. Wins.tsx adds data-in to each row the first time it is seen. */
 .win {
-  position: relative;
   display: flex;
   gap: 12px;
-  overflow: hidden;
-  border-radius: 18px;
-  padding: 12px;
-  background: color-mix(in srgb, var(--tone) 9%, #fff);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 24%, transparent);
-}
-@supports (corner-shape: squircle) {
-  .win {
-    border-radius: 26px;
-    corner-shape: superellipse(1.6);
-  }
-}
-.win-teal {
-  --tone: #0c8a7e;
-  --deep: #06645a;
-  --tile: var(--i1);
-}
-.win-blue {
-  --tone: #3f62d0;
-  --deep: #2a459c;
-  --tile: var(--i3);
-}
-.win-orange {
-  --tone: #dd661c;
-  --deep: #98400a;
-  --tile: var(--i2);
-}
-.win-gold {
-  --tone: #d69411;
-  --deep: #7a5103;
-  --tile: var(--i4);
-}
-.win-value {
-  color: var(--deep);
 }
 .win-icon {
-  background: var(--tile);
+  margin-top: 12px;
+  background: linear-gradient(#3a3a40, #17171a);
 }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .win:not([data-in]) {
-    transform: translateX(44px) scale(0.94);
+.win-body {
+  padding-block: 12px;
+}
+.win + .win .win-body {
+  border-top: 0.5px solid rgb(60 60 67 / 0.2);
+}
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .win {
+    opacity: 0;
+    transform: translateY(14px);
   }
   .win[data-in] {
-    animation: win-in 820ms var(--spring) var(--wait) backwards;
-  }
-  /* A band of the card's own colour sweeps across it. */
-  .win[data-in]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(105deg, transparent 36%, color-mix(in srgb, var(--tone) 30%, transparent) 50%, transparent 64%) no-repeat;
-    background-size: 260% 100%;
-    background-position: -60% 0;
-    animation: win-sweep 1100ms calc(var(--wait) + 260ms) cubic-bezier(0.4, 0, 0.2, 1) both;
-  }
-  .win[data-in] .win-icon svg {
-    animation: win-pop 760ms calc(var(--wait) + 380ms) var(--soft-spring) backwards;
-  }
-  /* The rising line and the rocket fly out of their tiles and back in from below. */
-  .win-teal[data-in] .win-icon svg,
-  .win-orange[data-in] .win-icon svg {
-    animation: win-launch 900ms calc(var(--wait) + 450ms) cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .win-gold[data-in] .win-icon svg {
-    animation: win-wiggle 1000ms calc(var(--wait) + 450ms) ease-in-out;
-  }
-}
-@keyframes win-in {
-  from {
-    transform: translateX(44px) scale(0.94);
-  }
-}
-@keyframes win-sweep {
-  from {
-    background-position: 160% 0;
-  }
-}
-@keyframes win-pop {
-  from {
-    transform: scale(0.3) rotate(-18deg);
-  }
-}
-@keyframes win-launch {
-  40% {
-    transform: translate(26px, -26px);
-  }
-  41% {
-    transform: translate(-26px, 26px);
-  }
-}
-@keyframes win-wiggle {
-  20% {
-    transform: rotate(-20deg) scale(1.2);
-  }
-  40% {
-    transform: rotate(16deg) scale(1.2);
-  }
-  60% {
-    transform: rotate(-10deg) scale(1.1);
-  }
-  80% {
-    transform: rotate(5deg);
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 600ms var(--ease-out) var(--wait),
+      transform 800ms var(--ease-out) var(--wait);
   }
 }
 

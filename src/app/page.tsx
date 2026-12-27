@@ -41,15 +41,15 @@ import {
 } from "@/lib/content";
 
 const phDataWins: Win[] = [
-  { icon: <IoTrendingUp size={21} />, tone: "teal", ...phData.points.growth, count: true },
-  { icon: <IoReceipt size={21} />, tone: "blue", ...phData.points.billing },
-  { icon: <IoRocket size={21} />, tone: "orange", ...phData.points.promoted },
-  { icon: <IoTrophy size={21} />, tone: "gold", ...phData.points.award },
+  { icon: <IoTrendingUp size={21} />, ...phData.points.growth },
+  { icon: <IoReceipt size={21} />, ...phData.points.billing },
+  { icon: <IoRocket size={21} />, ...phData.points.promoted },
+  { icon: <IoTrophy size={21} />, ...phData.points.award },
 ];
 
 const btWins: Win[] = [
-  { icon: <IoServer size={21} />, tone: "blue", ...bt.points.changes, count: true },
-  { icon: <IoRocket size={21} />, tone: "orange", ...bt.points.promoted, count: true },
+  { icon: <IoServer size={21} />, ...bt.points.changes },
+  { icon: <IoRocket size={21} />, ...bt.points.promoted },
 ];
 
 const certificateIcons = ["[background:var(--i3)]", "[background:var(--i1)]"];
