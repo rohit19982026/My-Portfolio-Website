@@ -9,6 +9,6 @@ Downloaded from open icon packs on GitHub:
 
 The phData mark (`phdata.svg`) is redrawn from a company banner Rohit supplied.
 
-LinkedIn, mail and document icons come from [react-icons](https://github.com/react-icons/react-icons).
+LinkedIn, mail, document, Zoom, Google Drive and Salesforce icons come from [react-icons](https://github.com/react-icons/react-icons).
 
 The logos belong to their owners. Tile colours are set in `src/components/AppIcon.tsx`.

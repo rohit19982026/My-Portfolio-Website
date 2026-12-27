@@ -1,5 +1,6 @@
-import { FaLinkedinIn } from "react-icons/fa6";
+import { FaGoogleDrive, FaLinkedinIn, FaSalesforce } from "react-icons/fa6";
 import { IoCall, IoDocumentText, IoMail } from "react-icons/io5";
+import { SiZoom } from "react-icons/si";
 
 /** How each logo sits on its tile. The files are in public/icons, credits in the README there. */
 const tiles = {
@@ -17,12 +18,15 @@ const tiles = {
   bt: { label: "BT", tile: "bg-linear-to-b from-[#7a2be0] to-[#5514b4]", logo: "size-[66%]" },
 } as const;
 
-/** Single-colour icons, from react-icons (Font Awesome and Ionicons). */
+/** Single-colour icons, from react-icons (Font Awesome, Ionicons and Simple Icons). */
 const glyphs = {
   linkedin: { tile: "bg-linear-to-b from-[#1b7ddb] to-[#0a5cb0] text-white", Glyph: FaLinkedinIn },
   call: { tile: "bg-linear-to-b from-[#6ff27d] to-[#0fc22f] text-white", Glyph: IoCall },
   mail: { tile: "bg-linear-to-b from-[#3fc3ff] to-[#1476f2] text-white", Glyph: IoMail },
   resume: { tile: "bg-linear-to-b from-white to-[#e6eaf1] text-[#e5482f]", Glyph: IoDocumentText },
+  zoom: { tile: "bg-linear-to-b from-[#3d8bff] to-[#0b5cff] text-white", Glyph: SiZoom },
+  drive: { tile: "bg-white text-[#1a9c5b]", Glyph: FaGoogleDrive },
+  salesforce: { tile: "bg-white text-[#00a1e0]", Glyph: FaSalesforce },
 };
 
 export type AppName = keyof typeof tiles;

@@ -40,8 +40,6 @@
   --hours: linear-gradient(135deg, #0c7a71, #085a61);
   --hours-ink: #fff;
   --hours-note: #ffe08a;
-  --people: linear-gradient(135deg, #d5f4e8, #a3e2ce);
-  --people-ink: #2a1c10;
   --i1: linear-gradient(#24b8a2, #0c8a7e);
   --i2: linear-gradient(#ff9a52, #e26a1f);
   --i3: linear-gradient(#6d8df0, #3f62d0);
@@ -261,10 +259,6 @@ button {
   background: var(--hours);
   color: var(--hours-ink);
 }
-.tile-people {
-  background: var(--people);
-  color: var(--people-ink);
-}
 
 .press {
   transition: transform 200ms var(--ease-out);
@@ -300,10 +294,6 @@ button {
   .widget :is(li, .app-icon, .day):nth-child(4) {
     --nth: 3;
   }
-  /* The hands of the clock go round once. */
-  .widget[data-in] .clock {
-    animation: clock 1.1s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--wait) + 700ms) backwards;
-  }
   /* The billing chart on /ai-work draws itself from the left. */
   .widget[data-in] .bar {
     animation: bar 1s var(--ease-out) calc(var(--wait) + 250ms) backwards;
@@ -331,11 +321,6 @@ button {
 @keyframes icon-in {
   from {
     scale: 0;
-  }
-}
-@keyframes clock {
-  from {
-    rotate: -360deg;
   }
 }
 @keyframes bar {
@@ -381,130 +366,6 @@ button {
   bottom: var(--floor);
   width: var(--dock-w);
 }
-/* ---- Welcome notification ----
-   It opens where it stands, like the Dynamic Island: a photo bubble pops up in the
-   middle of the screen, stretches into the message, and later folds back into the
-   bubble and goes. Nothing flies across the page. Welcome.tsx decides when it leaves. */
-.welcome {
-  --bubble: 68px;
-  --photo: 52px;
-  position: fixed;
-  z-index: 50;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0 16px;
-  pointer-events: none;
-}
-.welcome-note {
-  position: relative;
-  width: 100%;
-  max-width: 372px;
-  padding: 15px 18px 16px 80px;
-  cursor: pointer;
-  user-select: none;
-  touch-action: none;
-  pointer-events: auto;
-  animation: note-pop 520ms var(--spring) 1s both;
-}
-/* The glass is its own layer, so it can grow without squeezing the words. */
-.welcome-glass {
-  position: absolute !important;
-  inset: 0;
-  border-radius: calc(var(--bubble) / 2);
-  background: linear-gradient(rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.86));
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow:
-    0 0 0 0.5px rgb(var(--shade) / 0.22),
-    0 2px 6px rgb(var(--shade) / 0.12),
-    0 22px 48px -10px rgb(var(--shade) / 0.42);
-  animation: note-open 620ms var(--soft-spring) 1.34s both;
-}
-.welcome-photo {
-  position: absolute;
-  top: calc(50% - var(--photo) / 2);
-  left: 14px;
-  width: var(--photo);
-  height: var(--photo);
-  overflow: hidden;
-  border-radius: 50%;
-  background: #d9dade;
-  animation: photo-aside 620ms var(--soft-spring) 1.34s both;
-}
-.welcome-words {
-  position: relative;
-  animation: words-in 360ms var(--ease-out) 1.56s both;
-}
-/* Leaving is the same move backwards, and quicker. */
-.welcome[data-leaving] .welcome-words {
-  animation: words-out 140ms ease-in both;
-}
-.welcome[data-leaving] .welcome-glass {
-  animation: note-close 340ms cubic-bezier(0.4, 0, 0.1, 1) 70ms both;
-}
-.welcome[data-leaving] .welcome-photo {
-  animation: photo-back 340ms cubic-bezier(0.4, 0, 0.1, 1) 70ms both;
-}
-.welcome[data-leaving] .welcome-note {
-  animation: note-gone 220ms cubic-bezier(0.5, 0, 0.8, 0.4) 380ms both;
-}
-@keyframes note-pop {
-  from {
-    transform: scale(0.3);
-    visibility: hidden;
-  }
-}
-@keyframes note-gone {
-  to {
-    transform: scale(0.3);
-    visibility: hidden;
-  }
-}
-@keyframes note-open {
-  from {
-    inset: calc(50% - var(--bubble) / 2);
-  }
-}
-@keyframes note-close {
-  to {
-    inset: calc(50% - var(--bubble) / 2);
-  }
-}
-@keyframes photo-aside {
-  from {
-    left: calc(50% - var(--photo) / 2);
-  }
-}
-@keyframes photo-back {
-  to {
-    left: calc(50% - var(--photo) / 2);
-  }
-}
-@keyframes words-in {
-  from {
-    opacity: 0;
-    filter: blur(6px);
-    transform: translateX(-8px);
-  }
-}
-@keyframes words-out {
-  to {
-    opacity: 0;
-    filter: blur(4px);
-  }
-}
-@keyframes note-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes note-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
 /* The icons hop one after another, as in the Mac dock, so the bar isn't missed at
    the bottom of the screen. Every 7 seconds for about a minute, then it rests. */
 .dock li {
@@ -686,15 +547,6 @@ button {
   .dock li {
     animation: none;
   }
-  .welcome :is(.welcome-glass, .welcome-photo, .welcome-words) {
-    animation: none !important;
-  }
-  .welcome-note {
-    animation: note-fade-in 300ms 1s both;
-  }
-  .welcome[data-leaving] .welcome-note {
-    animation: note-fade-out 200ms both;
-  }
   [data-home] .traveller:not([data-docked]) {
     transform: translate(
       calc(var(--cam) / 2 + var(--edge) - 50vw),
@@ -713,5 +565,34 @@ button {
     [data-home] .traveller:not([data-docked]) {
       transform: none;
     }
+  }
+}
+
+/* ---- Without the intro video ----
+   When INTRO_READY is false the photo has nothing to play, so it stays on the home page.
+   On a phone it scrolls away and the dock stays in the middle. */
+[data-still]:not([data-home]) :is(.traveller, .corner-ui) {
+  display: none;
+}
+@media (max-width: 1023px) {
+  :root:has([data-still]) {
+    --tail: calc(var(--floor) + var(--dock-h) + 20px);
+  }
+  [data-still] .corner-ui {
+    display: none;
+  }
+  [data-still][data-home] .traveller {
+    position: absolute;
+    top: var(--cam-top);
+    right: auto;
+    bottom: auto;
+    left: calc(50% - var(--cam) / 2);
+    transform: none;
+    animation: none;
+  }
+  [data-still] .dock {
+    left: calc(50% - var(--dock-w) / 2);
+    transform: none;
+    animation: none;
   }
 }

@@ -5,7 +5,7 @@ import { IoArrowForward, IoChevronBack } from "react-icons/io5";
 import AppIcon from "@/components/AppIcon";
 import Arrive from "@/components/Arrive";
 import ContactCard from "@/components/ContactCard";
-import { agents, dashboards } from "@/lib/content";
+import { accountDashboard, agents, dashboards } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "AI work",
@@ -28,11 +28,34 @@ export default function AiWork() {
         <AppIcon name="claude" size={56} />
         <h1 className="mt-4 text-[40px] font-bold leading-none tracking-[-0.04em] lg:text-[60px]">AI work</h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-6 text-on/85 lg:text-xl lg:leading-7">
-          I&apos;ve built 15+ agents and automations, mostly with Claude and Glean. They save an estimated $200K to $300K.
+          I&apos;ve built 15+ agents and automations, mostly with Claude and Glean. 100 to 150 colleagues use them.
         </p>
       </header>
 
       <div className="grid gap-2.5 sm:grid-cols-2 lg:gap-3.5">
+        <section aria-labelledby="account" className="widget tile-white p-4 text-ink sm:col-span-2 lg:p-5">
+          <h2 id="account" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">
+            {accountDashboard.more.title}
+          </h2>
+          <p className="mt-1 max-w-[40rem] text-[16px] leading-[22px] text-ink-2">{accountDashboard.more.text}</p>
+          <p className="mt-2 max-w-[40rem] text-[16px] font-medium leading-[22px]">{accountDashboard.more.result}</p>
+          <a href={accountDashboard.href} target="_blank" rel="noopener noreferrer" className="press mt-4 block">
+            <Image
+              src={accountDashboard.image}
+              alt=""
+              width={1280}
+              height={800}
+              sizes="(min-width: 640px) 800px, 88vw"
+              className="w-full rounded-2xl shadow-[0_0_0_0.5px_rgb(var(--shade)/0.18),0_8px_20px_-10px_rgb(var(--shade)/0.35)]"
+            />
+            <span className="mt-3 flex items-center gap-2 text-[17px] font-semibold leading-6">
+              Try the sample
+              <IoArrowForward size={18} className="-rotate-45 text-ink-2" aria-hidden />
+            </span>
+            <span className="block text-[15px] leading-5 text-ink-2">All names and numbers in it are made up.</span>
+          </a>
+        </section>
+
         <section aria-labelledby="billing" className="widget tile-white p-4 text-ink sm:col-span-2 lg:p-5">
           <h2 id="billing" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">
             Month-end billing review
@@ -73,12 +96,12 @@ export default function AiWork() {
 
         <section aria-labelledby="dashboards" className="widget tile-white p-4 text-ink sm:col-span-2 lg:p-5">
           <h2 id="dashboards" className="text-[20px] font-bold leading-6 tracking-[-0.025em]">
-            Dashboards you can open
+            Two more dashboards to try
           </h2>
           <p className="mt-1 text-[16px] leading-[22px] text-ink-2">
             Working copies of the ones I use. All names and numbers in them are made up.
           </p>
-          <ul className="mt-5 grid gap-6 sm:grid-cols-3 sm:gap-4">
+          <ul className="mt-5 grid gap-6 sm:grid-cols-2 sm:gap-4">
             {dashboards.map((d) => (
               <li key={d.name}>
                 <a href={d.href} target="_blank" rel="noopener noreferrer" className="press block">
@@ -87,7 +110,7 @@ export default function AiWork() {
                     alt=""
                     width={1280}
                     height={800}
-                    sizes="(min-width: 640px) 290px, 88vw"
+                    sizes="(min-width: 640px) 400px, 88vw"
                     className="w-full rounded-2xl shadow-[0_0_0_0.5px_rgb(var(--shade)/0.18),0_8px_20px_-10px_rgb(var(--shade)/0.35)]"
                   />
                   <span className="mt-3 flex items-start justify-between gap-3">
