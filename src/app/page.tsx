@@ -20,8 +20,7 @@ import Figures from "@/components/Figures";
 import JobHeader from "@/components/JobHeader";
 import LinkIcons from "@/components/LinkIcons";
 import PlayButton from "@/components/PlayButton";
-import NotificationStack, { type Note } from "@/components/NotificationStack";
-import Points, { type Point } from "@/components/Points";
+import Wins, { type Win } from "@/components/Wins";
 import WorldClock from "@/components/WorldClock";
 import {
   accountDashboard,
@@ -41,16 +40,16 @@ import {
   technologies,
 } from "@/lib/content";
 
-const phDataNotes: Note[] = [
-  { icon: <IoTrendingUp size={21} />, tile: "[background:var(--i1)]", ...phData.points.growth },
-  { icon: <IoReceipt size={21} />, tile: "[background:var(--i3)]", ...phData.points.billing },
-  { icon: <IoRocket size={21} />, tile: "[background:var(--i2)]", ...phData.points.promoted },
-  { icon: <IoTrophy size={21} />, tile: "[background:var(--i4)]", ...phData.points.award },
+const phDataWins: Win[] = [
+  { icon: <IoTrendingUp size={21} />, ...phData.points.growth },
+  { icon: <IoReceipt size={21} />, ...phData.points.billing },
+  { icon: <IoRocket size={21} />, ...phData.points.promoted },
+  { icon: <IoTrophy size={21} />, ...phData.points.award },
 ];
 
-const btPoints: Point[] = [
-  { Icon: IoServer, tile: "[background:var(--i3)]", ...bt.points.changes },
-  { Icon: IoRocket, tile: "[background:var(--i2)]", ...bt.points.promoted },
+const btWins: Win[] = [
+  { icon: <IoServer size={21} />, ...bt.points.changes },
+  { icon: <IoRocket size={21} />, ...bt.points.promoted },
 ];
 
 const certificateIcons = ["[background:var(--i3)]", "[background:var(--i1)]"];
@@ -116,7 +115,7 @@ export default function Home() {
         >
           <JobHeader id="phdata" icon="phdata" title={phData.title} lines={[phData.what, phData.when]} />
           <div className="mt-3">
-            <NotificationStack items={phDataNotes} />
+            <Wins items={phDataWins} />
           </div>
         </section>
 
@@ -221,7 +220,9 @@ export default function Home() {
 
         <section aria-labelledby="bt" className="widget glass col-span-2 px-4 pb-1 pt-4 lg:px-5 lg:pb-2 lg:pt-5">
           <JobHeader id="bt" icon="bt" title={bt.title} lines={[bt.what, bt.when]} />
-          <Points items={btPoints} className="mt-1.5" />
+          <div className="mt-3">
+            <Wins items={btWins} />
+          </div>
         </section>
 
         <section aria-labelledby="technologies" className="widget glass col-span-2 p-4 lg:p-5">

@@ -161,115 +161,34 @@ button {
   }
 }
 
-/* ---- Notifications ----
-   The phData achievements, stacked as on an iPhone's Lock Screen. Without scripting they
-   are a plain list; NotificationStack.tsx moves them. */
-.notes {
-  display: grid;
-  gap: 8px;
+/* ---- Achievement rows ----
+   One plain list, like iPhone Settings: a dark symbol, the result, one line on how, and a
+   hairline between rows. Wins.tsx adds data-in to each row the first time it is seen. */
+.win {
+  display: flex;
+  gap: 12px;
 }
-.note {
-  position: relative;
-  border-radius: 22px;
-  background: linear-gradient(#fff, #fcf8f2);
-  padding: 14px;
-  box-shadow:
-    0 0 0 0.5px rgb(var(--shade) / 0.14),
-    0 6px 16px rgb(var(--shade) / 0.12);
+.win-icon {
+  margin-top: 12px;
+  background: linear-gradient(#3a3a40, #17171a);
 }
-@supports (corner-shape: squircle) {
-  .note {
-    border-radius: 32px;
-    corner-shape: superellipse(1.6);
-  }
+.win-body {
+  padding-block: 12px;
 }
-@media (scripting: enabled) {
-  .notes:not([data-open]) {
-    padding-bottom: 16px;
-  }
-  .notes:not([data-open]) .note {
-    grid-area: 1 / 1;
-    /* Cards share the tallest one's height, so a short one sits in the middle of it. */
-    display: grid;
-    align-content: center;
-    z-index: 3;
-    transform-origin: bottom;
-    touch-action: pan-y;
-    cursor: grab;
-    user-select: none;
-    transition:
-      transform 460ms var(--soft-spring),
-      opacity 240ms ease;
-  }
-  .notes:not([data-open]) .note[data-depth="1"] {
-    z-index: 2;
-    background: #f7f0e5;
-    transform: translateY(8px) scale(0.95);
-  }
-  .notes:not([data-open]) .note[data-depth="2"] {
-    z-index: 1;
-    background: #efe6d7;
-    transform: translateY(16px) scale(0.9);
-  }
-  .notes:not([data-open]) .note[data-depth="3"] {
-    z-index: 0;
-    transform: translateY(16px) scale(0.9);
+.win + .win .win-body {
+  border-top: 0.5px solid rgb(60 60 67 / 0.2);
+}
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .win {
     opacity: 0;
+    transform: translateY(14px);
   }
-  /* Only the front card shows its words; the others are edges behind it. */
-  .notes:not([data-open]) .note:not([data-depth="0"]) .note-body {
-    opacity: 0;
-  }
-  .notes:not([data-open]) .note[data-leaving] {
-    opacity: 0;
-    transition:
-      transform 230ms ease-in,
-      opacity 230ms ease-in;
-  }
-  .note[data-leaving="left"] {
-    transform: translateX(-115%) rotate(-7deg) !important;
-  }
-  .note[data-leaving="right"] {
-    transform: translateX(115%) rotate(7deg) !important;
-  }
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .notes:not([data-open]) .note[data-arrive] {
-    animation: note-drop 620ms var(--spring) backwards;
-  }
-  .notes:not([data-open]) .note[data-nudge] {
-    animation: note-nudge 900ms ease-in-out;
-  }
-  .notes[data-open] .note {
-    animation: note-spread 520ms var(--soft-spring) calc(var(--i) * 55ms) backwards;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .note {
-    transition: none !important;
-  }
-}
-@keyframes note-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-64px) scale(1.04);
-  }
-  35% {
+  .win[data-in] {
     opacity: 1;
-  }
-}
-@keyframes note-nudge {
-  35% {
-    transform: translateX(-30px) rotate(-1deg);
-  }
-  70% {
-    transform: translateX(6px);
-  }
-}
-@keyframes note-spread {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--i) * -40px)) scale(0.95);
+    transform: none;
+    transition:
+      opacity 600ms var(--ease-out) var(--wait),
+      transform 800ms var(--ease-out) var(--wait);
   }
 }
 
