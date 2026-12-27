@@ -2,6 +2,7 @@ import {
   IoArrowForward,
   IoChevronForward,
   IoDownloadOutline,
+  IoLocationSharp,
   IoMail,
   IoReceipt,
   IoRibbon,
@@ -20,6 +21,7 @@ import JobHeader from "@/components/JobHeader";
 import LinkIcons from "@/components/LinkIcons";
 import PlayButton from "@/components/PlayButton";
 import Points, { type Point } from "@/components/Points";
+import WorldClock from "@/components/WorldClock";
 import {
   accountDashboard,
   bt,
@@ -67,28 +69,16 @@ export default function Home() {
           <p className="mx-auto on-wallpaper mt-1.5 max-w-[20rem] text-balance text-[17px] leading-[23px] text-on/85 lg:text-[15px] lg:leading-[21px]">
             {profile.text}
           </p>
-          {/* One card, as in Contacts. The computer's panel is glass already, so there it has no glass of its own. */}
-          <div className="relative mt-4 px-4 pb-1.5 pt-3 lg:mt-5 lg:p-0">
+          {/* Where and when, as a widget. The computer's panel is glass already, so there it has no glass of its own. */}
+          <div className="relative mt-4 px-3 pb-3 pt-3 lg:mt-5 lg:p-0">
             <div className="widget glass absolute! inset-0 lg:hidden" aria-hidden />
             <div className="relative">
-              <dl className="-mx-2 flex justify-center divide-x-[0.5px] divide-on/30 pb-3">
-                {profile.facts.map(({ value, label }) => (
-                  <div key={label} className="flex flex-1 flex-col-reverse justify-end whitespace-nowrap px-1">
-                    <dt className="text-[min(14px,3.7vw)] leading-[18px] text-on/80 lg:text-[12px]">{label}</dt>
-                    <dd className="text-[min(20px,4.9vw)] font-bold leading-6 tracking-[-0.035em] lg:text-[16px]">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <dl className="text-left text-[min(15px,3.95vw)] leading-5 lg:text-[13px]">
-                {profile.details.map(({ label, value }) => (
-                  <div key={label} className="flex gap-2 border-t-[0.5px] border-on/20 py-2 lg:py-1.5">
-                    <dt className="w-[4.6em] shrink-0 text-on/75">{label}</dt>
-                    <dd className="font-semibold tracking-[-0.01em]">{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <p className="flex items-center justify-center gap-1.5 text-[16px] font-bold leading-5 tracking-[-0.015em] lg:text-[14px]">
+                <IoLocationSharp size={16} aria-hidden />
+                {profile.place}
+              </p>
+              <p className="mt-2.5 border-t-[0.5px] border-on/20 pt-2.5 text-[14px] leading-5 text-on/75 lg:text-[12px]">{profile.hours}</p>
+              <WorldClock zones={profile.zones} className="mt-2.5" />
             </div>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2.5 lg:mt-4">

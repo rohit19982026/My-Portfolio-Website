@@ -20,16 +20,15 @@ export const SITE_URL = "https://my-portfolio-website-flax-pi.vercel.app";
 
 export const profile = {
   title: "Technical Project Manager, Data\u00a0&\u00a0AI",
-  text: "Data and AI projects for US Fortune\u00a0500 clients.",
-  // What recruiters look for first. All three are in the resume.
-  facts: [
-    { value: "6+ years", label: "in IT" },
-    { value: "4 to 5", label: "projects at once" },
-    { value: "$500K–$2M", label: "per project" },
-  ],
-  details: [
-    { label: "Based in", value: "Kolkata, India" },
-    { label: "Available", value: "US Eastern and Central, UK, Europe and India hours" },
+  text: "6+ years in IT. Data and AI projects for US Fortune\u00a0500 clients.",
+  place: "Based in Kolkata, India",
+  hours: "Available to work in these time zones",
+  zones: [
+    { name: "Eastern", sub: "US", timeZone: "America/New_York" },
+    { name: "Central", sub: "US", timeZone: "America/Chicago" },
+    { name: "UK", sub: "London", timeZone: "Europe/London" },
+    { name: "Europe", sub: "Berlin", timeZone: "Europe/Berlin" },
+    { name: "India", sub: "Kolkata", timeZone: "Asia/Kolkata" },
   ],
 };
 

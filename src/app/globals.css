@@ -541,7 +541,7 @@ button {
     --panel-w: 320px;
     --panel-top: 40px;
     /* Smaller on a short screen, so the whole panel fits beside the page. */
-    --cam: clamp(128px, calc(100svh - 540px), 224px);
+    --cam: clamp(128px, calc(100svh - 588px), 224px);
     --cam-top: calc(var(--panel-top) + 32px);
     --small: 0.62;
   }
