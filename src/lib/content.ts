@@ -20,7 +20,7 @@ export const SITE_URL = "https://my-portfolio-website-flax-pi.vercel.app";
 
 export const profile = {
   title: "Technical Project Manager, Data\u00a0&\u00a0AI",
-  text: "I run data and AI projects for US Fortune 500 clients. I also build the AI agents our teams use for billing checks and client updates.",
+  text: "I lead 12 to 15 engineers on data and AI projects for US Fortune 500 clients. When reports eat up our week, I build AI to do them.",
   // What recruiters look for first. All three are in the resume.
   facts: [
     { value: "6+ years", label: "in IT" },
@@ -28,7 +28,7 @@ export const profile = {
     { value: "$500K–$2M", label: "per project" },
   ],
   place: "Kolkata, India",
-  hours: "I can work US Eastern, US Central, UK or Europe hours.",
+  hours: "Remote since 2022. I can work US Eastern, US Central, UK or Europe hours.",
 };
 
 // Facts come from the resume in public/resume, so update both together. From Rohit and
@@ -37,24 +37,24 @@ export const profile = {
 export const phData = {
   title: "Project Manager, phData",
   what: "US data and AI consulting firm.",
-  when: "Dec 2022 to now, remote",
+  when: "Dec 2022 to now",
   // The result, then how it came about.
   points: {
     growth: {
-      text: "Three Fortune 500 clients gave us $750K+ more work",
+      text: "Three Fortune 500 clients came back with $750K+ of new work",
       how: "after I ran their data migrations.",
     },
     promoted: {
-      text: "Promoted from Junior Project Manager in January 2025",
-      how: "I was already running large client projects, and the clients were happy.",
+      text: "Promoted to Project Manager in January 2025",
+      how: "after running large client projects as a Junior Project Manager.",
     },
     billing: {
       text: "Monthly billing review takes under 30 minutes, down from 10 hours",
       how: "I built an AI agent that runs 17 checks on timesheets, rates and project setup.",
     },
     award: {
-      text: "Taught Claude and Glean to our 80\u2011person project office",
-      how: "and won the AI Champion Award.",
+      text: "Won the AI Champion Award",
+      how: "I taught our 80\u2011person project office to use Claude and Glean.",
     },
   },
 };
@@ -64,14 +64,14 @@ export const accountDashboard = {
   href: "/demos/program-overview/index.html#intel",
   image: "/work/account-dashboard.webp",
   home: {
-    title: "I built the dashboard we use to plan client accounts",
-    text: "It uses Claude to read our Zoom meetings, Slack, Drive, Salesforce and project tools. Our account team found new deals with it, and the account grew.",
+    title: "We found new deals with a dashboard I built",
+    text: "Before client meetings, we used to dig through Zoom notes, Slack, Drive and Salesforce. Now Claude puts it all on one page, and the account has grown.",
   },
   more: {
     title: "Account dashboard",
-    text: "We used to look through Zoom notes, Slack, Drive and Salesforce to see where an account stood. Now Claude reads them for us and puts the projects, revenue, open deals and client contacts on one page.",
+    text: "One page for a whole client account: every project, the revenue, the open deals and the people to know. Claude fills it in from Zoom, Slack, Drive, Salesforce and our project tools.",
     result:
-      "I planned the account with our sales team and principal architect. We found new deals and the account grew, and getting ready for meetings takes less time.",
+      "I drove this with our sales team and principal architect. We used it to find new deals, and the account grew.",
   },
 };
 
@@ -79,7 +79,7 @@ export const accountDashboard = {
 // $300K then values an hour at about $17 to $25.
 export const hoursBack = {
   title: "100 to 150 colleagues use the AI agents I built",
-  text: "Each of them gets about 10 hours back a month. Together that's 1,000+ hours.",
+  text: "They draft client updates, set up projects and track blockers. Each person gets about 10 hours back a month, 1,000+ in all.",
   saved: "Estimated savings: $200K to $300K",
 };
 
@@ -105,14 +105,14 @@ export const bt = {
     },
     promoted: {
       text: "Promoted within 18 months",
-      how: "I had moved over from a non-tech role.",
+      how: "after moving over from a non-tech role.",
     },
   },
 };
 
 export const handover = {
   title: "Need someone to run a client project?",
-  text: "I can take care of the plan, the budget, the client calls and the weekly report.",
+  text: "I can take over the plan, the budget, the client calls and the weekly report.",
 };
 
 // The name is as shown on the Credly page.
@@ -124,7 +124,7 @@ export const claudeCertificate = {
 
 export const certificates: { name: string; from: string; href?: string }[] = [
   {
-    name: "Professional Scrum Master I",
+    name: "Professional Scrum Master\u00a0I",
     from: "Scrum.org",
     href: "https://www.credly.com/badges/dbedad99-3dcb-4d10-b727-53574049235d",
   },

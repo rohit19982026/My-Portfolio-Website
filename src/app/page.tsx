@@ -64,7 +64,7 @@ export default function Home() {
             {NAME}
           </h1>
           <p className="mt-1 text-balance text-[min(19px,4.9vw)] font-semibold leading-6 lg:text-[17px]">{profile.title}</p>
-          <p className="mx-auto on-wallpaper mt-2 max-w-[23rem] text-[16px] leading-[22px] lg:text-[15px]">
+          <p className="mx-auto on-wallpaper mt-2 max-w-[23rem] text-pretty text-[16px] leading-[22px] lg:text-[15px]">
             {profile.text}
           </p>
           <dl className="mt-4 flex justify-center divide-x divide-on/20 lg:-mx-3">
@@ -77,7 +77,7 @@ export default function Home() {
               </div>
             ))}
           </dl>
-          <p className="mx-auto mt-3.5 max-w-[23rem] text-[15px] leading-5">
+          <p className="mx-auto mt-3.5 max-w-[23rem] text-pretty text-[15px] leading-5">
             <IoLocationSharp size={16} className="-mt-[3px] mr-1 inline" aria-hidden />
             <span className="font-semibold">{profile.place}.</span> {profile.hours}
           </p>

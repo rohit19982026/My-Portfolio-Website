@@ -28,7 +28,7 @@ export default function AiWork() {
         <AppIcon name="claude" size={56} />
         <h1 className="mt-4 text-[40px] font-bold leading-none tracking-[-0.04em] lg:text-[60px]">AI work</h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-6 text-on/85 lg:text-xl lg:leading-7">
-          I&apos;ve built 15+ agents and automations, mostly with Claude and Glean. 100 to 150 colleagues use them.
+          A lot of project work is reports, checks and looking for things. I&apos;ve built 15+ agents and automations for that part, mostly with Claude and Glean, and 100 to 150 colleagues use them.
         </p>
       </header>
 
